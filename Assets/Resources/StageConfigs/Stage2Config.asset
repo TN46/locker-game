@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd24fcd2e65efc64fad2f48df49dde53, type: 3}
+  m_Name: Stage2Config
+  m_EditorClassIdentifier: Assembly-CSharp::MysteryRoomPuzzle.StageConfig
+  stageNumber: 2
+  stageTitle: Stage 2 - Password Vault
+  sceneName: Stage2_Room
+  puzzleType: 1
+  requiredKeyIds: []
+  keyholeMappings: []
+  targetPassword: 123456
+  objectiveText: Find the clue near the cup and enter the 6-digit password on the locker keypad.
+  hintText: Check the folded clue note right beside the coffee cup on the table. Replace '_' in 123_56.
+  completionMessage: Vault Unlocked! Stage 3 is now unlocked.

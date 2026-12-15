@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd24fcd2e65efc64fad2f48df49dde53, type: 3}
+  m_Name: Stage3Config
+  m_EditorClassIdentifier: Assembly-CSharp::MysteryRoomPuzzle.StageConfig
+  stageNumber: 3
+  stageTitle: Stage 3 - Twin-Key Study
+  sceneName: Stage3_Room
+  puzzleType: 2
+  requiredKeyIds:
+  - key_stage3_fan
+  - key_stage3_bookshelf
+  keyholeMappings:
+  - keyholeId: top_keyhole
+    slotLabel: Top Keyhole
+    requiredKeyId: key_stage3_fan
+  - keyholeId: bottom_keyhole
+    slotLabel: Bottom Keyhole
+    requiredKeyId: key_stage3_bookshelf
+  targetPassword: 
+  objectiveText: Discover BOTH hidden keys (bookshelf & ceiling fan) and unlock both keyholes!
+  hintText: Fan Key unlocks the TOP keyhole. Bookshelf Key unlocks the BOTTOM keyhole.
+  completionMessage: All three currently available stages are completed!

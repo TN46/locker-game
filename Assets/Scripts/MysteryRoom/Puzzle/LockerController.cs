@@ -1,0 +1,132 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace MysteryRoomPuzzle
+{
+    /// <summary>
+    /// Coordinates locker unlocking across SingleKey, Password, and TwoKeys modes.
+    /// Never opens until all required conditions are satisfied.
+    /// </summary>
+    public class LockerController : InteractiveObject
+    {
+        [Header("Locker Setup")]
+        [SerializeField] private PuzzleType puzzleMode = PuzzleType.SingleKey;
+        [SerializeField] private Transform doorPivot;
+        [SerializeField] private float openAngleY = -108f;
+        [SerializeField] private float openDuration = 1.05f;
+        [SerializeField] private List<KeyholeController> keyholes = new List<KeyholeController>();
+        [SerializeField] private PasswordLockController passwordLock;
+
+        private bool isUnlocked;
+        private bool isOpen;
+
+        public bool IsUnlocked => isUnlocked;
+        public bool IsOpen => isOpen;
+        public override string ActionLabel => isOpen ? "Locker Open" : (puzzleMode == PuzzleType.Password ? "Enter Password" : "Inspect Locker");
+
+        public event Action OnLockerOpened;
+
+        public void ConfigureLocker(PuzzleType mode, Transform pivot, List<KeyholeController> holeList, PasswordLockController passCtrl)
+        {
+            puzzleMode = mode;
+            doorPivot = pivot;
+            keyholes = holeList ?? new List<KeyholeController>();
+            passwordLock = passCtrl;
+            objectName = "Mystery Locker";
+            canInspect = false;
+            maxInteractDistance = 3.4f;
+        }
+
+        public override void Interact(InteractionManager manager)
+        {
+            if (isOpen)
+            {
+                UIManager.Instance?.ShowToast("The locker is open!", false);
+                return;
+            }
+
+            if (puzzleMode == PuzzleType.Password && passwordLock != null)
+            {
+                passwordLock.Interact(manager);
+                return;
+            }
+
+            int remaining = CountLockedKeyholes();
+            AudioManager.Instance?.PlaySfx(SfxType.WrongAction);
+            if (puzzleMode == PuzzleType.TwoKeys)
+            {
+                UIManager.Instance?.ShowToast($"Locked! {remaining} keyhole(s) still need their matching key.", true);
+            }
+            else
+            {
+                UIManager.Instance?.ShowToast("Locked! Aim at the top keyhole with the matching key selected.", true);
+            }
+        }
+
+        public void NotifyKeyholeUnlocked(KeyholeController keyhole)
+        {
+            if (isOpen) return;
+
+            int remaining = CountLockedKeyholes();
+            if (remaining == 0 && keyholes.Count > 0)
+            {
+                UnlockAndOpen();
+            }
+            else if (puzzleMode == PuzzleType.TwoKeys)
+            {
+                UIManager.Instance?.ShowToast($"{keyhole.ObjectName} unlocked! Now unlock the remaining keyhole.", false);
+            }
+        }
+
+        public void NotifyPasswordUnlocked()
+        {
+            if (isOpen) return;
+            if (passwordLock != null && passwordLock.IsUnlocked)
+            {
+                UnlockAndOpen();
+            }
+        }
+
+        private int CountLockedKeyholes()
+        {
+            int count = 0;
+            for (int i = 0; i < keyholes.Count; i++)
+            {
+                if (keyholes[i] != null && !keyholes[i].IsUnlocked) count++;
+            }
+            return count;
+        }
+
+        private void UnlockAndOpen()
+        {
+            if (isUnlocked) return;
+            isUnlocked = true;
+            StartCoroutine(OpenDoorRoutine());
+        }
+
+        private IEnumerator OpenDoorRoutine()
+        {
+            isOpen = true;
+            AudioManager.Instance?.PlaySfx(SfxType.LockerUnlock);
+
+            if (doorPivot != null)
+            {
+                Quaternion startRot = doorPivot.localRotation;
+                Quaternion endRot = startRot * Quaternion.Euler(0f, openAngleY, 0f);
+                float t = 0f;
+                while (t < openDuration)
+                {
+                    t += Time.deltaTime;
+                    float u = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t / openDuration));
+                    doorPivot.localRotation = Quaternion.Slerp(startRot, endRot, u);
+                    yield return null;
+                }
+                doorPivot.localRotation = endRot;
+            }
+
+            OnLockerOpened?.Invoke();
+        }
+    }
+}
