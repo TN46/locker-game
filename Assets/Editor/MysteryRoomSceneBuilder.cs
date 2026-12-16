@@ -13,7 +13,7 @@ using UnityEngine.UI;
 
 namespace MysteryRoomPuzzle.Editor
 {
-    public static class MysteryRoomSceneBuilder
+    public static partial class MysteryRoomSceneBuilder
     {
         private const string ModelsRoot = "Assets/Models/MysteryRoom";
         private const string TexRoot = "Assets/Textures/MysteryRoom";
@@ -32,7 +32,7 @@ namespace MysteryRoomPuzzle.Editor
             CreateStageConfigs();
             BuildMainMenuScene(mats);
             BuildStage1Scene(mats);
-            UpdateBuildSettings(includeStage2: false, includeStage3: false);
+            UpdateBuildSettings(1);
             AssetDatabase.SaveAssets();
             Debug.Log("[MysteryRoomSceneBuilder] MainMenu and Stage 1 built successfully.");
         }
@@ -44,7 +44,7 @@ namespace MysteryRoomPuzzle.Editor
             var mats = CreateOrUpdateMaterials();
             CreateStageConfigs();
             BuildStage2Scene(mats);
-            UpdateBuildSettings(includeStage2: true, includeStage3: false);
+            UpdateBuildSettings(2);
             AssetDatabase.SaveAssets();
             Debug.Log("[MysteryRoomSceneBuilder] Stage 2 built successfully.");
         }
@@ -56,17 +56,94 @@ namespace MysteryRoomPuzzle.Editor
             var mats = CreateOrUpdateMaterials();
             CreateStageConfigs();
             BuildStage3Scene(mats);
-            UpdateBuildSettings(includeStage2: true, includeStage3: true);
+            UpdateBuildSettings(3);
             AssetDatabase.SaveAssets();
             Debug.Log("[MysteryRoomSceneBuilder] Stage 3 built successfully.");
         }
 
-        [MenuItem("MysteryRoom/Build All (Stages 1-3 + MainMenu)")]
+        [MenuItem("MysteryRoom/4. Build Stage 4 (Vase Hidden Key)")]
+        public static void BuildStage4Only()
+        {
+            EnsureFolders();
+            var mats = CreateOrUpdateMaterials();
+            CreateStageConfigs();
+            BuildStage4Scene(mats);
+            UpdateBuildSettings(4);
+            AssetDatabase.SaveAssets();
+            Debug.Log("[MysteryRoomSceneBuilder] Stage 4 built successfully.");
+        }
+
+        [MenuItem("MysteryRoom/5. Build Stages 5-10")]
+        public static void BuildStages5To10()
+        {
+            EnsureFolders();
+            ConfigureImportSettings();
+            var mats = CreateOrUpdateMaterials();
+            CreateStageConfigs();
+            BuildStage5Scene(mats);
+            BuildStage6Scene(mats);
+            BuildStage7Scene(mats);
+            BuildStage8Scene(mats);
+            BuildStage9Scene(mats);
+            BuildStage10Scene(mats);
+            UpdateBuildSettings(10);
+            AssetDatabase.SaveAssets();
+            Debug.Log("[MysteryRoomSceneBuilder] Stages 5-10 built successfully.");
+        }
+
+        [MenuItem("MysteryRoom/6. Build Stages 11-20")]
+        public static void BuildStages11To20()
+        {
+            EnsureFolders();
+            ConfigureImportSettings();
+            var mats = CreateOrUpdateMaterials();
+            CreateStageConfigs();
+            BuildStage11Scene(mats);
+            BuildStage12Scene(mats);
+            BuildStage13Scene(mats);
+            BuildStage14Scene(mats);
+            BuildStage15Scene(mats);
+            BuildStage16Scene(mats);
+            BuildStage17Scene(mats);
+            BuildStage18Scene(mats);
+            BuildStage19Scene(mats);
+            BuildStage20Scene(mats);
+            UpdateBuildSettings(20);
+            AssetDatabase.SaveAssets();
+            Debug.Log("[MysteryRoomSceneBuilder] Stages 11-20 built successfully.");
+        }
+
+        [MenuItem("MysteryRoom/Build All (Stages 1-20 + MainMenu)")]
         public static void BuildAll()
         {
-            BuildMainMenuAndStage1();
-            BuildStage2Only();
-            BuildStage3Only();
+            EnsureFolders();
+            ConfigureImportSettings();
+            var mats = CreateOrUpdateMaterials();
+            CreateStageConfigs();
+            BuildMainMenuScene(mats);
+            BuildStage1Scene(mats);
+            BuildStage2Scene(mats);
+            BuildStage3Scene(mats);
+            BuildStage4Scene(mats);
+            BuildStage5Scene(mats);
+            BuildStage6Scene(mats);
+            BuildStage7Scene(mats);
+            BuildStage8Scene(mats);
+            BuildStage9Scene(mats);
+            BuildStage10Scene(mats);
+            BuildStage11Scene(mats);
+            BuildStage12Scene(mats);
+            BuildStage13Scene(mats);
+            BuildStage14Scene(mats);
+            BuildStage15Scene(mats);
+            BuildStage16Scene(mats);
+            BuildStage17Scene(mats);
+            BuildStage18Scene(mats);
+            BuildStage19Scene(mats);
+            BuildStage20Scene(mats);
+            UpdateBuildSettings(20);
+            AssetDatabase.SaveAssets();
+            Debug.Log("[MysteryRoomSceneBuilder] All 20 stages and MainMenu built successfully.");
         }
 
         private static void EnsureFolders()
@@ -196,6 +273,127 @@ namespace MysteryRoomPuzzle.Editor
             MakeMat("Stage3_Ceiling", Palette.Hex("#C6BFA8"), 0f, 0.15f);
             MakeMat("Stage3_Trim", Palette.Stage3Trim, 0f, 0.32f);
 
+            MakeMat("Stage4_Floor", Palette.Hex("#BA936D"), 0f, 0.40f, "tex_wood_oak.png", 4f);
+            MakeMat("Stage4_Wall", Palette.Stage4Wall, 0f, 0.18f, "tex_plaster_cream.png", 3f);
+            MakeMat("Stage4_Ceiling", Palette.Hex("#E3DCCE"), 0f, 0.14f);
+            MakeMat("Stage4_Trim", Palette.Stage4Trim, 0f, 0.30f);
+
+            MakeMat("Stage5_Floor", Palette.Hex("#9B7A62"), 0f, 0.40f, "tex_wood_oak.png", 4f);
+            MakeMat("Stage5_Wall", Palette.Stage5Wall, 0f, 0.18f, "tex_plaster_cream.png", 3f);
+            MakeMat("Stage5_Ceiling", Palette.Hex("#EAE4D6"), 0f, 0.14f);
+            MakeMat("Stage5_Trim", Palette.Stage5Trim, 0f, 0.34f);
+
+            MakeMat("Stage6_Floor", Palette.Stage6Floor, 0.04f, 0.42f, "tex_slate_floor.png", 4f);
+            MakeMat("Stage6_Wall", Palette.Stage6Wall, 0f, 0.22f, "tex_wall_slate_teal.png", 3f);
+            MakeMat("Stage6_Ceiling", Palette.Hex("#DCE4EA"), 0f, 0.14f);
+            MakeMat("Stage6_Trim", Palette.Stage6Trim, 0.15f, 0.35f);
+
+            MakeMat("Stage7_Floor", Palette.Hex("#A87354"), 0f, 0.42f, "tex_wood_mahogany.png", 4f);
+            MakeMat("Stage7_Wall", Palette.Stage7Wall, 0f, 0.20f, "tex_plaster_cream.png", 3f);
+            MakeMat("Stage7_Ceiling", Palette.Hex("#DDD2BE"), 0f, 0.14f);
+            MakeMat("Stage7_Trim", Palette.Stage7Trim, 0f, 0.32f);
+
+            MakeMat("Stage8_Floor", Palette.Stage8Floor, 0.05f, 0.48f, "tex_slate_floor.png", 4f);
+            MakeMat("Stage8_Wall", Palette.Stage8Wall, 0f, 0.24f, "tex_plaster_cream.png", 3f);
+            MakeMat("Stage8_Ceiling", Palette.Hex("#C7BFC9"), 0f, 0.16f);
+            MakeMat("Stage8_Trim", Palette.Stage8Trim, 0.1f, 0.36f);
+
+            MakeMat("Stage9_Floor", Palette.Stage9Floor, 0.1f, 0.50f, "tex_slate_floor.png", 4f);
+            MakeMat("Stage9_Wall", Palette.Stage9Wall, 0.08f, 0.28f, "tex_wall_slate_teal.png", 3f);
+            MakeMat("Stage9_Ceiling", Palette.Hex("#323B46"), 0f, 0.16f);
+            MakeMat("Stage9_Trim", Palette.Stage9Trim, 0.35f, 0.44f);
+
+            MakeMat("Stage10_Floor", Palette.Stage10Floor, 0.06f, 0.58f, "tex_slate_floor.png", 4f);
+            MakeMat("Stage10_Wall", Palette.Stage10Wall, 0f, 0.26f, "tex_wall_slate_teal.png", 3f);
+            MakeMat("Stage10_Ceiling", Palette.Hex("#B5CFE0"), 0f, 0.18f);
+            MakeMat("Stage10_Trim", Palette.Stage10Trim, 0.15f, 0.38f);
+
+            // Stages 11-20 Room Materials
+            MakeMat("Stage11_Floor", Palette.Stage11Floor, 0f, 0.36f, "tex_wood_mahogany.png", 4f);
+            MakeMat("Stage11_Wall", Palette.Stage11Wall, 0f, 0.18f, "tex_plaster_cream.png", 3f);
+            MakeMat("Stage11_Ceiling", Palette.Hex("#DED3BF"), 0f, 0.14f);
+            MakeMat("Stage11_Trim", Palette.Stage11Trim, 0f, 0.30f);
+
+            MakeMat("Stage12_Floor", Palette.Stage12Floor, 0.05f, 0.42f, "tex_slate_floor.png", 4f);
+            MakeMat("Stage12_Wall", Palette.Stage12Wall, 0f, 0.20f, "tex_wall_slate_teal.png", 3f);
+            MakeMat("Stage12_Ceiling", Palette.Hex("#20242D"), 0f, 0.15f);
+            MakeMat("Stage12_Trim", Palette.Stage12Trim, 0.1f, 0.32f);
+
+            MakeMat("Stage13_Floor", Palette.Stage13Floor, 0.08f, 0.52f, "tex_slate_floor.png", 4f);
+            MakeMat("Stage13_Wall", Palette.Stage13Wall, 0.02f, 0.25f, "tex_wall_slate_teal.png", 3f);
+            MakeMat("Stage13_Ceiling", Palette.Hex("#8FA4AE"), 0f, 0.18f);
+            MakeMat("Stage13_Trim", Palette.Stage13Trim, 0.25f, 0.40f);
+
+            MakeMat("Stage14_Floor", Palette.Stage14Floor, 0.15f, 0.56f, "tex_slate_floor.png", 4f);
+            MakeMat("Stage14_Wall", Palette.Stage14Wall, 0.12f, 0.32f, "tex_wall_slate_teal.png", 3f);
+            MakeMat("Stage14_Ceiling", Palette.Hex("#212B39"), 0.1f, 0.22f);
+            MakeMat("Stage14_Trim", Palette.Stage14Trim, 0.4f, 0.50f);
+
+            MakeMat("Stage15_Floor", Palette.Hex("#9A7152"), 0f, 0.40f, "tex_wood_oak.png", 4f);
+            MakeMat("Stage15_Wall", Palette.Stage15Wall, 0f, 0.18f, "tex_plaster_cream.png", 3f);
+            MakeMat("Stage15_Ceiling", Palette.Hex("#EAE1D2"), 0f, 0.14f);
+            MakeMat("Stage15_Trim", Palette.Stage15Trim, 0f, 0.32f);
+
+            MakeMat("Stage16_Floor", Palette.Hex("#784852"), 0f, 0.42f, "tex_wood_mahogany.png", 4f);
+            MakeMat("Stage16_Wall", Palette.Stage16Wall, 0f, 0.20f, "tex_plaster_cream.png", 3f);
+            MakeMat("Stage16_Ceiling", Palette.Hex("#E3D3C8"), 0f, 0.14f);
+            MakeMat("Stage16_Trim", Palette.Stage16Trim, 0f, 0.34f);
+
+            MakeMat("Stage17_Floor", Palette.Stage17Floor, 0f, 0.36f, "tex_wood_oak.png", 4f);
+            MakeMat("Stage17_Wall", Palette.Stage17Wall, 0f, 0.20f, "tex_plaster_cream.png", 3f);
+            MakeMat("Stage17_Ceiling", Palette.Hex("#DDD6C8"), 0f, 0.14f);
+            MakeMat("Stage17_Trim", Palette.Stage17Trim, 0f, 0.32f);
+
+            MakeMat("Stage18_Floor", Palette.Stage18Floor, 0.12f, 0.54f, "tex_slate_floor.png", 4f);
+            MakeMat("Stage18_Wall", Palette.Stage18Wall, 0.08f, 0.28f, "tex_wall_slate_teal.png", 3f);
+            MakeMat("Stage18_Ceiling", Palette.Hex("#2F3D4D"), 0f, 0.20f);
+            MakeMat("Stage18_Trim", Palette.Stage18Trim, 0.3f, 0.45f);
+
+            MakeMat("Stage19_Floor", Palette.Stage19Floor, 0f, 0.24f, "tex_slate_floor.png", 4f);
+            MakeMat("Stage19_Wall", Palette.Stage19Wall, 0f, 0.20f, "tex_plaster_cream.png", 3f);
+            MakeMat("Stage19_Ceiling", Palette.Hex("#8E7757"), 0f, 0.15f);
+            MakeMat("Stage19_Trim", Palette.Stage19Trim, 0f, 0.26f);
+
+            MakeMat("Stage20_Floor", Palette.Stage20Floor, 0.18f, 0.56f, "tex_slate_floor.png", 4f);
+            MakeMat("Stage20_Wall", Palette.Stage20Wall, 0.12f, 0.34f, "tex_wall_slate_teal.png", 3f);
+            MakeMat("Stage20_Ceiling", Palette.Hex("#1E2836"), 0.1f, 0.25f);
+            MakeMat("Stage20_Trim", Palette.Stage20Trim, 0.42f, 0.52f);
+
+            // Stage 7-20 special props
+            MakeMat("BookRed", Palette.BookRed, 0f, 0.32f);
+            MakeMat("BookBlue", Palette.BookBlue, 0f, 0.32f);
+            MakeMat("BookGreen", Palette.BookGreen, 0f, 0.32f);
+            MakeMat("BookYellow", Palette.BookYellow, 0f, 0.32f);
+            MakeMat("BookPurple", Palette.BookPurple, 0f, 0.32f);
+            MakeMat("MirrorGlass", Palette.Hex("#BBD4E8"), 0.92f, 0.96f, null, 1f, new Color(0.08f, 0.11f, 0.14f));
+            MakeMat("FlameGlow", Palette.FlameOrange, 0f, 0.2f, null, 1f, new Color(1.6f, 0.85f, 0.25f));
+            MakeMat("WireGreen", Palette.WireGreen, 0.1f, 0.45f);
+            MakeMat("WireRed", Palette.WireRed, 0.1f, 0.45f);
+            MakeMat("WireBlue", Palette.WireBlue, 0.1f, 0.45f);
+            MakeMat("LedIndicator", Palette.CrimsonAlert, 0.1f, 0.75f);
+
+            Material waterMat = MakeMat("WaterBlue", Palette.WaterBlue, 0.08f, 0.90f, null, 1f, new Color(0.05f, 0.18f, 0.28f));
+            waterMat.SetFloat("_Surface", 1f);
+            waterMat.SetFloat("_Blend", 0f);
+            waterMat.SetOverrideTag("RenderType", "Transparent");
+            waterMat.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.SrcAlpha);
+            waterMat.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+            waterMat.SetInt("_ZWrite", 0);
+            waterMat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+            waterMat.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent;
+            EditorUtility.SetDirty(waterMat);
+
+            Material iceMat = MakeMat("IceCrystal", Palette.IceCrystal, 0.05f, 0.92f, null, 1f, new Color(0.08f, 0.18f, 0.26f));
+            iceMat.SetFloat("_Surface", 1f);
+            iceMat.SetFloat("_Blend", 0f);
+            iceMat.SetOverrideTag("RenderType", "Transparent");
+            iceMat.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.SrcAlpha);
+            iceMat.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+            iceMat.SetInt("_ZWrite", 0);
+            iceMat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+            iceMat.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent;
+            EditorUtility.SetDirty(iceMat);
+
             // Skybox material (palette-derived procedural gradient look)
             Material sky = AssetDatabase.LoadAssetAtPath<Material>($"{MatRoot}/MysterySkybox.mat");
             if (sky == null)
@@ -264,7 +462,115 @@ namespace MysteryRoomPuzzle.Editor
                 "",
                 "Discover BOTH hidden keys (bookshelf & ceiling fan) and unlock both keyholes!",
                 "Fan Key unlocks the TOP keyhole. Bookshelf Key unlocks the BOTTOM keyhole.",
-                "All three currently available stages are completed!");
+                "Stage 3 Cleared! Stage 4 is now unlocked.");
+
+            CreateCfg("Stage4Config", 4, "Stage 4 - The Vase Chamber", "Stage4_Room", PuzzleType.SingleKey,
+                new[] { "key_stage4_vase" },
+                new[] { new KeyholeRequirement { keyholeId = "top_keyhole", slotLabel = "Top Keyhole", requiredKeyId = "key_stage4_vase" } },
+                "",
+                "Search the chamber, check the flower vase on the table, and unlock the locker.",
+                "Approach the flower vase on the wooden table and interact to move it.",
+                "Stage 4 Cleared! Stage 5 is now unlocked.");
+
+            CreateCfg("Stage5Config", 5, "Stage 5 - Clock Secret Room", "Stage5_Room", PuzzleType.Password,
+                new string[0], new KeyholeRequirement[0],
+                "0835",
+                "Inspect the antique wall clock and enter the 4-digit time code on the locker.",
+                "Look closely at the wall clock hands and face — convert the time into 4 digits.",
+                "Stage 5 Cleared! Stage 6 is now unlocked.");
+
+            CreateCfg("Stage6Config", 6, "Stage 6 - Turn The Fan Room", "Stage6_Room", PuzzleType.SingleKey,
+                new[] { "key_stage6_fan" },
+                new[] { new KeyholeRequirement { keyholeId = "top_keyhole", slotLabel = "Top Keyhole", requiredKeyId = "key_stage6_fan" } },
+                "",
+                "Find a way to turn ON the ceiling fan, collect the dropped key, and unlock the locker.",
+                "Locate the wall-mounted fan switch and turn the ceiling fan ON.",
+                "Stage 6 Cleared! Stage 7 is now unlocked.");
+
+            CreateCfg("Stage7Config", 7, "Stage 7 - Book Order Library", "Stage7_Room", PuzzleType.Password,
+                new string[0], new KeyholeRequirement[0],
+                "9247",
+                "Inspect the colorful numbered books and clue paper on the table to unlock the keypad.",
+                "Check all 4 numbered books on the bookshelf and read the order clue on the table.",
+                "Stage 7 Cleared! Stage 8 is now unlocked.");
+
+            CreateCfg("Stage8Config", 8, "Stage 8 - Mirror Password Room", "Stage8_Room", PuzzleType.Password,
+                new string[0], new KeyholeRequirement[0],
+                "5831",
+                "Inspect the wall mirror carefully and enter the true 4-digit reflection code.",
+                "Read the mirror clue in reverse order!",
+                "Stage 8 Cleared! Stage 9 is now unlocked.");
+
+            CreateCfg("Stage9Config", 9, "Stage 9 - Wire Connection Lab", "Stage9_Room", PuzzleType.Password,
+                new string[0], new KeyholeRequirement[0],
+                "2468",
+                "Connect the colored wires in order (Green, Red, Blue) to power the keypad, then unlock.",
+                "Connect Green → Red → Blue on the workbench to power the locker and reveal the clue.",
+                "Stage 9 Cleared! Stage 10 is now unlocked.");
+
+            CreateCfg("Stage10Config", 10, "Stage 10 - Frozen Key Finale", "Stage10_Room", PuzzleType.SingleKey,
+                new[] { "key_stage10_final" },
+                new[] { new KeyholeRequirement { keyholeId = "top_keyhole", slotLabel = "Final Keyhole", requiredKeyId = "key_stage10_final" } },
+                "",
+                "Find the matchbox, light the candle, melt the ice block, and unlock the locker.",
+                "Collect the Matchbox, light & carry the Candle close to the Ice Block to free the Golden Key.",
+                "Stage 10 Cleared! Stage 11 is now unlocked.");
+
+            CreateCfg("Stage11Config", 11, "Stage 11 - Secret Bookshelf", "Stage11_Room", PuzzleType.SingleKey,
+                new[] { "key_stage11_compartment" },
+                new[] { new KeyholeRequirement { keyholeId = "top_keyhole", slotLabel = "Locker Keyhole", requiredKeyId = "key_stage11_compartment" } },
+                "", "", "Arrange the 5 colored books in the clue order to slide open the secret compartment.",
+                "Stage 11 Cleared! Stage 12 is now unlocked.");
+
+            CreateCfg("Stage12Config", 12, "Stage 12 - Shadow & Light", "Stage12_Room", PuzzleType.Password,
+                new string[0], new KeyholeRequirement[0],
+                "4826", "", "Collect & switch ON the flashlight, then align the 3 objects to reveal the code.",
+                "Stage 12 Cleared! Stage 13 is now unlocked.");
+
+            CreateCfg("Stage13Config", 13, "Stage 13 - Water Pipe Utility", "Stage13_Room", PuzzleType.SingleKey,
+                new[] { "key_stage13_water" },
+                new[] { new KeyholeRequirement { keyholeId = "top_keyhole", slotLabel = "Locker Keyhole", requiredKeyId = "key_stage13_water" } },
+                "", "", "Open all water valves to fill the transparent tank and free the Golden Key.",
+                "Stage 13 Cleared! Stage 14 is now unlocked.");
+
+            CreateCfg("Stage14Config", 14, "Stage 14 - Laser Mirror Lab", "Stage14_Room", PuzzleType.SingleKey,
+                new string[0], new KeyholeRequirement[0],
+                "", "", "Activate the laser source and rotate Mirrors 1-4 to strike the receiver.",
+                "Stage 14 Cleared! Stage 15 is now unlocked.");
+
+            CreateCfg("Stage15Config", 15, "Stage 15 - Chess Puzzle Room", "Stage15_Room", PuzzleType.SingleKey,
+                new[] { "key_stage15_chess" },
+                new[] { new KeyholeRequirement { keyholeId = "top_keyhole", slotLabel = "Locker Keyhole", requiredKeyId = "key_stage15_chess" } },
+                "", "", "Move the Knight, Rook, and Bishop to the clue squares on the chessboard.",
+                "Stage 15 Cleared! Stage 16 is now unlocked.");
+
+            CreateCfg("Stage16Config", 16, "Stage 16 - Music Sequence Room", "Stage16_Room", PuzzleType.SingleKey,
+                new[] { "key_stage16_music" },
+                new[] { new KeyholeRequirement { keyholeId = "top_keyhole", slotLabel = "Locker Keyhole", requiredKeyId = "key_stage16_music" } },
+                "", "", "Play the C -> E -> G -> C melody on the grand piano.",
+                "Stage 16 Cleared! Stage 17 is now unlocked.");
+
+            CreateCfg("Stage17Config", 17, "Stage 17 - Weight Balance Room", "Stage17_Room", PuzzleType.SingleKey,
+                new[] { "key_stage17_balance" },
+                new[] { new KeyholeRequirement { keyholeId = "top_keyhole", slotLabel = "Locker Keyhole", requiredKeyId = "key_stage17_balance" } },
+                "", "", "Balance both sides at 7 kg using the weighted objects.",
+                "Stage 17 Cleared! Stage 18 is now unlocked.");
+
+            CreateCfg("Stage18Config", 18, "Stage 18 - Magnetic Maze", "Stage18_Room", PuzzleType.SingleKey,
+                new[] { "key_stage18_maze" },
+                new[] { new KeyholeRequirement { keyholeId = "top_keyhole", slotLabel = "Locker Keyhole", requiredKeyId = "key_stage18_maze" } },
+                "", "", "Drive the steel ball through the glass magnetic maze to the finish goal.",
+                "Stage 18 Cleared! Stage 19 is now unlocked.");
+
+            CreateCfg("Stage19Config", 19, "Stage 19 - Ancient Symbol Temple", "Stage19_Room", PuzzleType.SingleKey,
+                new string[0], new KeyholeRequirement[0],
+                "", "", "Rotate the 3 stone wheels to Moon, Sun, Eye to open the secret stone door.",
+                "Stage 19 Cleared! Stage 20 is now unlocked.");
+
+            CreateCfg("Stage20Config", 20, "Stage 20 - Security Room Finale", "Stage20_Room", PuzzleType.Password,
+                new string[0], new KeyholeRequirement[0],
+                "4729", "", "Inspect all 4 CCTV camera feeds, enter the security code, and open the Final Locker!",
+                "CONGRATULATIONS! You Have Completed All 20 Stages!");
         }
 
         private static GameObject SpawnModel(string modelName, Vector3 pos, Quaternion rot, Vector3 scale,
@@ -325,6 +631,15 @@ namespace MysteryRoomPuzzle.Editor
             go.transform.rotation = savedRot;
         }
 
+        private static void AddHollowShelfCollider(GameObject shelf)
+        {
+            foreach (BoxCollider old in shelf.GetComponentsInChildren<BoxCollider>(true)) Object.DestroyImmediate(old);
+            foreach (MeshRenderer mr in shelf.GetComponentsInChildren<MeshRenderer>(true))
+            {
+                if (mr.GetComponent<MeshCollider>() == null) mr.gameObject.AddComponent<MeshCollider>();
+            }
+        }
+
         private static void SetupLightingAndVolume(int stageNum, Color keyColor, float keyIntensity, float pitchDeg, float yawDeg, Dictionary<string, Material> mats)
         {
             RenderSettings.skybox = mats["MysterySkybox"];
@@ -347,7 +662,7 @@ namespace MysteryRoomPuzzle.Editor
             dir.shadows = LightShadows.Soft;
             dirGo.transform.rotation = Quaternion.Euler(pitchDeg, yawDeg, 0f);
 
-            // Warm interior fill point light
+            // Warm interior fill point light (no shadow pass for smooth mobile FPS)
             GameObject fillGo = new GameObject("Room_CeilingLight");
             fillGo.transform.position = new Vector3(0f, 2.85f, 0f);
             Light fill = fillGo.AddComponent<Light>();
@@ -355,7 +670,7 @@ namespace MysteryRoomPuzzle.Editor
             fill.color = keyColor;
             fill.intensity = 4.5f;
             fill.range = 9.5f;
-            fill.shadows = LightShadows.Soft;
+            fill.shadows = LightShadows.None;
 
             // Global Post-Processing Volume
             string profPath = $"Assets/Settings/MysteryRoom/Stage{stageNum}_VolumeProfile.asset";
@@ -395,12 +710,15 @@ namespace MysteryRoomPuzzle.Editor
             root.AddComponent<SaveManager>();
             var audio = root.AddComponent<AudioManager>();
             AudioClip bgm = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/SourceFiles/SoundFX/Music_Suspenseful.ogg");
+            AudioClip victoryBgm = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/SourceFiles/SoundFX/Music_Ethereal.ogg");
             AudioClip pickup = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/SourceFiles/SoundFX/SFX_PositiveSound01.ogg");
             AudioClip unlock = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/SourceFiles/SoundFX/SFX_AmbienceClose.ogg");
-            audio.SetMusicClip(bgm);
+            audio.SetMusicClip(bgm, victoryBgm);
             audio.SetClipOverrides(pickup, unlock, null);
 
             root.AddComponent<GameManager>();
+            root.AddComponent<CoinManager>();
+            root.AddComponent<ClueManager>();
             if (includeInventory)
             {
                 GameObject invGo = new GameObject("StageInventory");
@@ -467,11 +785,16 @@ namespace MysteryRoomPuzzle.Editor
             Sprite keyGoldSpr = AssetDatabase.LoadAssetAtPath<Sprite>($"{IconsRoot}/icon_key_gold.png");
             Sprite lockSpr = AssetDatabase.LoadAssetAtPath<Sprite>($"{IconsRoot}/icon_lock.png");
             Sprite starSpr = AssetDatabase.LoadAssetAtPath<Sprite>($"{IconsRoot}/icon_star.png");
+            Sprite trophySpr = AssetDatabase.LoadAssetAtPath<Sprite>($"{IconsRoot}/icon_trophy.png");
+            Sprite badge20Spr = AssetDatabase.LoadAssetAtPath<Sprite>($"{IconsRoot}/icon_badge_20.png");
+            Sprite coinSpr = AssetDatabase.LoadAssetAtPath<Sprite>($"{IconsRoot}/icon_coin.png");
+            Sprite bulbSpr = AssetDatabase.LoadAssetAtPath<Sprite>($"{IconsRoot}/icon_clue_bulb.png");
             Sprite joyBgSpr = AssetDatabase.LoadAssetAtPath<Sprite>($"{IconsRoot}/icon_joystick_bg.png");
             Sprite joyKnobSpr = AssetDatabase.LoadAssetAtPath<Sprite>($"{IconsRoot}/icon_joystick_knob.png");
 
             SerializedObject so = new SerializedObject(ui);
             so.FindProperty("defaultKeyIcon").objectReferenceValue = keyGoldSpr;
+            so.FindProperty("coinIconSprite").objectReferenceValue = coinSpr;
 
             // Local UI helper builders
             RectTransform MakeRect(string name, Transform parent, Vector2 anchorMin, Vector2 anchorMax, Vector2 pivot, Vector2 anchoredPos, Vector2 sizeDelta)
@@ -560,46 +883,60 @@ namespace MysteryRoomPuzzle.Editor
             so.FindProperty("exitButton").objectReferenceValue = MakeButton("ExitButton", menuCard.transform, "EXIT", new Color(0.28f, 0.16f, 0.18f, 1f), Palette.IvoryText, 24f,
                 new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -210f), new Vector2(420f, 68f));
 
-            // 2. STAGE SELECT PANEL
+            // 2. STAGE SELECT PANEL (4 rows x 5 columns for Stages 1-20)
             var stageSelect = MakePanel("StageSelectPanel", canvasGo.transform, Palette.ScrimOverlay, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, true);
             so.FindProperty("stageSelectPanel").objectReferenceValue = stageSelect.gameObject;
-            var ssCard = MakePanel("StageSelectCard", stageSelect.transform, Palette.CharcoalCard, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1340f, 720f), true);
-            MakeText("Header", ssCard.transform, "SELECT MYSTERY ROOM", 40f, Palette.BrassAccent, TextAlignmentOptions.Center,
-                new Vector2(0.1f, 0.82f), new Vector2(0.9f, 0.95f), Vector2.zero, Vector2.zero);
+            var ssCard = MakePanel("StageSelectCard", stageSelect.transform, Palette.CharcoalCard, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1680f, 880f), true);
+            MakeText("Header", ssCard.transform, "SELECT MYSTERY ROOM (STAGES 1 - 20)", 34f, Palette.BrassAccent, TextAlignmentOptions.Center,
+                new Vector2(0.08f, 0.89f), new Vector2(0.92f, 0.97f), Vector2.zero, Vector2.zero);
 
-            string[] stageNames = { "STAGE 1\nSingle Key Parlor", "STAGE 2\nPassword Vault", "STAGE 3\nTwin-Key Study" };
+            string[] stageNames =
+            {
+                "STAGE 1\nParlor Key", "STAGE 2\nPassword Vault", "STAGE 3\nTwin-Key Study",
+                "STAGE 4\nVase Chamber", "STAGE 5\nClock Secret", "STAGE 6\nTurn The Fan",
+                "STAGE 7\nBook Order", "STAGE 8\nMirror Code", "STAGE 9\nWire Lab",
+                "STAGE 10\nFrozen Key", "STAGE 11\nSecret Shelf", "STAGE 12\nShadow Light",
+                "STAGE 13\nWater Pipe", "STAGE 14\nLaser Mirror", "STAGE 15\nChess Room",
+                "STAGE 16\nPiano Room", "STAGE 17\nBalance Scale", "STAGE 18\nMagnetic Maze",
+                "STAGE 19\nSymbol Temple", "STAGE 20\nSecurity Finale"
+            };
             SerializedProperty stageBtnsProp = so.FindProperty("stageButtons");
             SerializedProperty stageLocksProp = so.FindProperty("stageLockOverlays");
             SerializedProperty stageBadgesProp = so.FindProperty("stageCompletedBadges");
             SerializedProperty stageStatusProp = so.FindProperty("stageStatusTexts");
+            stageBtnsProp.arraySize = 20;
+            stageLocksProp.arraySize = 20;
+            stageBadgesProp.arraySize = 20;
+            stageStatusProp.arraySize = 20;
 
-            for (int i = 0; i < 3; i++)
+            for (int i = 0; i < 20; i++)
             {
-                float x = (i - 1) * 410f;
-                var cardBtn = MakeButton($"Stage{i + 1}Button", ssCard.transform, "", Palette.SlateSurface, Palette.IvoryText, 24f,
-                    new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(x, 10f), new Vector2(360f, 380f));
+                int col = i % 5;
+                int row = i / 5;
+                float x = (col - 2f) * 320f;
+                float y = 258f - row * 158f;
+                var cardBtn = MakeButton($"Stage{i + 1}Button", ssCard.transform, "", Palette.SlateSurface, Palette.IvoryText, 20f,
+                    new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(x, y), new Vector2(298f, 142f));
                 stageBtnsProp.GetArrayElementAtIndex(i).objectReferenceValue = cardBtn;
 
-                MakeText("StageTitle", cardBtn.transform, stageNames[i], 28f, Palette.IvoryText, TextAlignmentOptions.Center,
-                    new Vector2(0.08f, 0.50f), new Vector2(0.92f, 0.90f), Vector2.zero, Vector2.zero);
-                var statusTxt = MakeText("Status", cardBtn.transform, "UNLOCKED", 18f, Palette.BrassHighlight, TextAlignmentOptions.Center,
-                    new Vector2(0.08f, 0.10f), new Vector2(0.92f, 0.30f), Vector2.zero, Vector2.zero);
+                MakeText("StageTitle", cardBtn.transform, stageNames[i], 19f, Palette.IvoryText, TextAlignmentOptions.Center,
+                    new Vector2(0.05f, 0.50f), new Vector2(0.95f, 0.94f), Vector2.zero, Vector2.zero);
+                var statusTxt = MakeText("Status", cardBtn.transform, "UNLOCKED", 13f, Palette.BrassHighlight, TextAlignmentOptions.Center,
+                    new Vector2(0.05f, 0.04f), new Vector2(0.95f, 0.25f), Vector2.zero, Vector2.zero);
                 stageStatusProp.GetArrayElementAtIndex(i).objectReferenceValue = statusTxt;
 
-                // Completed Badge
-                var badge = MakePanel("CompletedBadge", cardBtn.transform, Palette.EmeraldSuccess, new Vector2(0.5f, 0.40f), new Vector2(0.5f, 0.40f), Vector2.zero, new Vector2(210f, 40f), false);
-                MakeText("Txt", badge.transform, "COMPLETED", 16f, Palette.ObsidianBg, TextAlignmentOptions.Center, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+                var badge = MakePanel("CompletedBadge", cardBtn.transform, Palette.EmeraldSuccess, new Vector2(0.5f, 0.34f), new Vector2(0.5f, 0.34f), Vector2.zero, new Vector2(150f, 24f), false);
+                MakeText("Txt", badge.transform, "COMPLETED", 12f, Palette.ObsidianBg, TextAlignmentOptions.Center, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
                 stageBadgesProp.GetArrayElementAtIndex(i).objectReferenceValue = badge.gameObject;
 
-                // Lock Overlay
                 var lockOv = MakePanel("LockOverlay", cardBtn.transform, new Color(0.06f, 0.08f, 0.11f, 0.78f), Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, false);
-                var lockIconImg = MakePanel("LockIcon", lockOv.transform, Color.white, new Vector2(0.5f, 0.58f), new Vector2(0.5f, 0.58f), Vector2.zero, new Vector2(84f, 84f), false);
+                var lockIconImg = MakePanel("LockIcon", lockOv.transform, Color.white, new Vector2(0.5f, 0.62f), new Vector2(0.5f, 0.62f), Vector2.zero, new Vector2(44f, 44f), false);
                 lockIconImg.sprite = lockSpr;
                 lockIconImg.preserveAspect = true;
                 stageLocksProp.GetArrayElementAtIndex(i).objectReferenceValue = lockOv.gameObject;
             }
-            so.FindProperty("stageSelectBackButton").objectReferenceValue = MakeButton("BackButton", ssCard.transform, "BACK", Palette.ObsidianBg, Palette.IvoryText, 24f,
-                new Vector2(0.5f, 0.10f), new Vector2(0.5f, 0.10f), Vector2.zero, new Vector2(260f, 64f));
+            so.FindProperty("stageSelectBackButton").objectReferenceValue = MakeButton("BackButton", ssCard.transform, "BACK", Palette.ObsidianBg, Palette.IvoryText, 22f,
+                new Vector2(0.5f, 0.065f), new Vector2(0.5f, 0.065f), Vector2.zero, new Vector2(260f, 52f));
 
             // 3. IN-GAME HUD PANEL
             var hud = MakePanel("HUDPanel", canvasGo.transform, Color.clear, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, false);
@@ -608,21 +945,30 @@ namespace MysteryRoomPuzzle.Editor
             // Crosshair
             var crosshair = MakePanel("Crosshair", hud.transform, new Color(1f, 1f, 1f, 0.85f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(10f, 10f), false);
 
-            // Top-Left Stage Badge
+            // Top-Left Stage Badge (Stage number & name only — clean, no explanation clutter)
             var topLeft = MakePanel("TopLeftStageCard", hud.transform, new Color(Palette.ObsidianBg.r, Palette.ObsidianBg.g, Palette.ObsidianBg.b, 0.82f),
-                new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(290f, -72f), new Vector2(520f, 98f), false);
-            so.FindProperty("stageHeaderText").objectReferenceValue = MakeText("StageHeader", topLeft.transform, "STAGE 1", 24f, Palette.BrassAccent, TextAlignmentOptions.Left,
-                new Vector2(0.05f, 0.52f), new Vector2(0.95f, 0.94f), Vector2.zero, Vector2.zero);
-            so.FindProperty("objectiveText").objectReferenceValue = MakeText("Objective", topLeft.transform, "Explore the room...", 16f, Palette.IvoryText, TextAlignmentOptions.Left,
-                new Vector2(0.05f, 0.06f), new Vector2(0.95f, 0.52f), Vector2.zero, Vector2.zero);
+                new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(236f, -44f), new Vector2(432f, 56f), false);
+            so.FindProperty("stageHeaderText").objectReferenceValue = MakeText("StageHeader", topLeft.transform, "STAGE 1", 23f, Palette.BrassAccent, TextAlignmentOptions.MidlineLeft,
+                new Vector2(0.05f, 0.08f), new Vector2(0.95f, 0.92f), Vector2.zero, Vector2.zero);
+            so.FindProperty("objectiveText").objectReferenceValue = null;
 
-            // Top-Right Utility Buttons
-            so.FindProperty("hintButton").objectReferenceValue = MakeButton("HintButton", hud.transform, "HINT", Palette.CharcoalCard, Palette.BrassHighlight, 20f,
-                new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-330f, -54f), new Vector2(126f, 58f));
-            so.FindProperty("hudSettingsButton").objectReferenceValue = MakeButton("HudSettingsButton", hud.transform, "SETTINGS", Palette.CharcoalCard, Palette.IvoryText, 18f,
-                new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-194f, -54f), new Vector2(128f, 58f));
-            so.FindProperty("pauseButton").objectReferenceValue = MakeButton("PauseButton", hud.transform, "PAUSE", Palette.CharcoalCard, Palette.IvoryText, 20f,
-                new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-68f, -54f), new Vector2(110f, 58f));
+            // Top-Right Utility Buttons + Clue Purchase Button (clear of Top-Right CoinCounterBadge)
+            var clueBtn = MakeButton("ClueButton", hud.transform, "    CLUE - 100 COINS", Palette.CharcoalCard, Palette.BrassHighlight, 17f,
+                new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-348f, -44f), new Vector2(244f, 56f));
+            var clueBorder = MakePanel("ClueBorder", clueBtn.transform, new Color(Palette.BrassAccent.r, Palette.BrassAccent.g, Palette.BrassAccent.b, 0.35f),
+                Vector2.zero, Vector2.one, Vector2.zero, new Vector2(-4f, -4f), false);
+            clueBorder.transform.SetAsFirstSibling();
+            var clueBtnIcon = MakePanel("BulbIcon", clueBtn.transform, Color.white,
+                new Vector2(0.06f, 0.16f), new Vector2(0.20f, 0.84f), Vector2.zero, Vector2.zero, false);
+            clueBtnIcon.sprite = bulbSpr;
+            clueBtnIcon.preserveAspect = true;
+            so.FindProperty("clueButton").objectReferenceValue = clueBtn;
+
+            so.FindProperty("pauseButton").objectReferenceValue = MakeButton("PauseButton", hud.transform, "PAUSE", Palette.CharcoalCard, Palette.IvoryText, 18f,
+                new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-70f, -110f), new Vector2(112f, 48f));
+            so.FindProperty("hudSettingsButton").objectReferenceValue = MakeButton("HudSettingsButton", hud.transform, "SETTINGS", Palette.CharcoalCard, Palette.IvoryText, 16f,
+                new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-194f, -110f), new Vector2(120f, 48f));
+            so.FindProperty("hintButton").objectReferenceValue = null;
 
             // Bottom-Left Mobile Joystick
             var joyBgImg = MakePanel("MobileJoystick", hud.transform, Color.white, new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(170f, 170f), new Vector2(220f, 220f), true);
@@ -788,10 +1134,12 @@ namespace MysteryRoomPuzzle.Editor
                 starsProp.GetArrayElementAtIndex(s).objectReferenceValue = starImg.rectTransform;
             }
 
-            so.FindProperty("completeMessageText").objectReferenceValue = MakeText("CompleteMsg", compCard.transform, "Stage unlocked!", 24f, Palette.IvoryText, TextAlignmentOptions.Center,
-                new Vector2(0.08f, 0.36f), new Vector2(0.92f, 0.54f), Vector2.zero, Vector2.zero);
-            so.FindProperty("completeStatsText").objectReferenceValue = MakeText("CompleteStats", compCard.transform, "Clear Time: 00:00", 20f, Palette.PewterText, TextAlignmentOptions.Center,
-                new Vector2(0.08f, 0.24f), new Vector2(0.92f, 0.36f), Vector2.zero, Vector2.zero);
+            so.FindProperty("completeMessageText").objectReferenceValue = MakeText("CompleteMsg", compCard.transform, "Stage unlocked!", 23f, Palette.IvoryText, TextAlignmentOptions.Center,
+                new Vector2(0.08f, 0.39f), new Vector2(0.92f, 0.55f), Vector2.zero, Vector2.zero);
+            so.FindProperty("completeCoinRewardText").objectReferenceValue = MakeText("CompleteCoins", compCard.transform, "+50 GOLD COINS REWARDED!", 21f, Palette.BrassHighlight, TextAlignmentOptions.Center,
+                new Vector2(0.08f, 0.31f), new Vector2(0.92f, 0.40f), Vector2.zero, Vector2.zero);
+            so.FindProperty("completeStatsText").objectReferenceValue = MakeText("CompleteStats", compCard.transform, "Clear Time: 00:00", 19f, Palette.PewterText, TextAlignmentOptions.Center,
+                new Vector2(0.08f, 0.22f), new Vector2(0.92f, 0.31f), Vector2.zero, Vector2.zero);
 
             var nextBtn = MakeButton("NextStageButton", compCard.transform, "NEXT STAGE", Palette.EmeraldSuccess, Palette.ObsidianBg, 24f,
                 new Vector2(0.5f, 0.12f), new Vector2(0.5f, 0.12f), new Vector2(-180f, 0f), new Vector2(240f, 66f));
@@ -801,6 +1149,131 @@ namespace MysteryRoomPuzzle.Editor
                 new Vector2(0.5f, 0.12f), new Vector2(0.5f, 0.12f), new Vector2(60f, 0f), new Vector2(180f, 66f));
             so.FindProperty("completeMainMenuButton").objectReferenceValue = MakeButton("CompleteMenuButton", compCard.transform, "MENU", Palette.ObsidianBg, Palette.IvoryText, 22f,
                 new Vector2(0.5f, 0.12f), new Vector2(0.5f, 0.12f), new Vector2(260f, 0f), new Vector2(160f, 66f));
+
+            // 10. WIRE PUZZLE PANEL (Stage 9)
+            var wirePanel = MakePanel("WirePuzzlePanel", canvasGo.transform, Palette.ScrimOverlay, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, true);
+            so.FindProperty("wirePuzzlePanel").objectReferenceValue = wirePanel.gameObject;
+            var wireCard = MakePanel("WireCard", wirePanel.transform, Palette.CharcoalCard, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(680f, 520f), true);
+            MakeText("WireHeader", wireCard.transform, "ELECTRICAL WORKBENCH", 34f, Palette.BrassAccent, TextAlignmentOptions.Center,
+                new Vector2(0.06f, 0.80f), new Vector2(0.94f, 0.94f), Vector2.zero, Vector2.zero);
+            so.FindProperty("wireSequenceText").objectReferenceValue = MakeText("WireSeq", wireCard.transform, "Connected: None", 22f, Palette.IvoryText, TextAlignmentOptions.Center,
+                new Vector2(0.06f, 0.65f), new Vector2(0.94f, 0.77f), Vector2.zero, Vector2.zero);
+            so.FindProperty("wireStatusText").objectReferenceValue = MakeText("WireStatus", wireCard.transform, "Connect wires in order", 21f, Palette.PewterText, TextAlignmentOptions.Center,
+                new Vector2(0.06f, 0.52f), new Vector2(0.94f, 0.63f), Vector2.zero, Vector2.zero);
+
+            so.FindProperty("wireGreenButton").objectReferenceValue = MakeButton("WireGreenBtn", wireCard.transform, "GREEN WIRE", Palette.WireGreen, Palette.ObsidianBg, 22f,
+                new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-190f, -20f), new Vector2(175f, 88f));
+            so.FindProperty("wireRedButton").objectReferenceValue = MakeButton("WireRedBtn", wireCard.transform, "RED WIRE", Palette.WireRed, Palette.IvoryText, 22f,
+                new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -20f), new Vector2(175f, 88f));
+            so.FindProperty("wireBlueButton").objectReferenceValue = MakeButton("WireBlueBtn", wireCard.transform, "BLUE WIRE", Palette.WireBlue, Palette.IvoryText, 22f,
+                new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(190f, -20f), new Vector2(175f, 88f));
+
+            so.FindProperty("wireResetButton").objectReferenceValue = MakeButton("WireResetBtn", wireCard.transform, "RESET", Palette.SlateSurface, Palette.IvoryText, 22f,
+                new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-120f, -165f), new Vector2(210f, 64f));
+            so.FindProperty("wireCloseButton").objectReferenceValue = MakeButton("WireCloseBtn", wireCard.transform, "CLOSE", Palette.ObsidianBg, Palette.IvoryText, 22f,
+                new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(120f, -165f), new Vector2(210f, 64f));
+
+            // 11. FINAL VICTORY PANEL (Stage 20)
+            var victory = MakePanel("FinalVictoryPanel", canvasGo.transform, Palette.ScrimOverlay, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, true);
+            so.FindProperty("finalVictoryPanel").objectReferenceValue = victory.gameObject;
+            var confettiRoot = MakeRect("VictoryConfettiRoot", victory.transform, Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
+            so.FindProperty("victoryConfettiRoot").objectReferenceValue = confettiRoot;
+
+            var vicCard = MakePanel("VictoryCard", victory.transform, Palette.CharcoalCard, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1220f, 800f), true);
+            MakeText("VicTitle", vicCard.transform, "CONGRATULATIONS!", 52f, Palette.BrassAccent, TextAlignmentOptions.Center,
+                new Vector2(0.06f, 0.84f), new Vector2(0.94f, 0.96f), Vector2.zero, Vector2.zero);
+            MakeText("VicSubtitle", vicCard.transform, "You Have Completed All 20 Stages!", 28f, Palette.IvoryText, TextAlignmentOptions.Center,
+                new Vector2(0.06f, 0.74f), new Vector2(0.94f, 0.83f), Vector2.zero, Vector2.zero);
+            so.FindProperty("victoryCoinsText").objectReferenceValue = MakeText("VicCoins", vicCard.transform, "Total Gold Coins: 0", 24f, Palette.BrassHighlight, TextAlignmentOptions.Center,
+                new Vector2(0.06f, 0.66f), new Vector2(0.94f, 0.74f), Vector2.zero, Vector2.zero);
+
+            var trophyImg = MakePanel("FinalRewardTrophy", vicCard.transform, Palette.BrassAccent,
+                new Vector2(0.5f, 0.55f), new Vector2(0.5f, 0.55f), new Vector2(-85f, 0f), new Vector2(118f, 118f), false);
+            trophyImg.sprite = trophySpr;
+            trophyImg.preserveAspect = true;
+
+            var badge20Img = MakePanel("MasterBadge20", vicCard.transform, Color.white,
+                new Vector2(0.5f, 0.55f), new Vector2(0.5f, 0.55f), new Vector2(85f, 0f), new Vector2(118f, 118f), false);
+            badge20Img.sprite = badge20Spr;
+            badge20Img.preserveAspect = true;
+            MakeText("Badge20Num", badge20Img.transform, "20", 30f, Palette.BrassHighlight, TextAlignmentOptions.Center, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+
+            SerializedProperty vicIconsProp = so.FindProperty("victoryStageIcons");
+            vicIconsProp.arraySize = 20;
+            for (int v = 0; v < 20; v++)
+            {
+                int col = v % 10;
+                int row = v / 10;
+                float x = (col - 4.5f) * 98f;
+                float y = (row == 0) ? -48f : -124f;
+                var stIcon = MakePanel($"StageIcon_{v + 1}", vicCard.transform, Palette.BrassAccent,
+                    new Vector2(0.5f, 0.44f), new Vector2(0.5f, 0.44f), new Vector2(x, y), new Vector2(68f, 68f), false);
+                stIcon.sprite = starSpr;
+                stIcon.preserveAspect = true;
+                MakeText("Num", stIcon.transform, (v + 1).ToString(), 20f, Palette.ObsidianBg, TextAlignmentOptions.Center,
+                    Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+                vicIconsProp.GetArrayElementAtIndex(v).objectReferenceValue = stIcon.rectTransform;
+            }
+
+            so.FindProperty("victoryReplayButton").objectReferenceValue = MakeButton("VictoryReplayBtn", vicCard.transform, "REPLAY GAME", Palette.EmeraldSuccess, Palette.ObsidianBg, 24f,
+                new Vector2(0.5f, 0.10f), new Vector2(0.5f, 0.10f), new Vector2(-175f, 0f), new Vector2(280f, 68f));
+            so.FindProperty("victoryMainMenuButton").objectReferenceValue = MakeButton("VictoryMenuBtn", vicCard.transform, "MAIN MENU", Palette.BrassAccent, Palette.ObsidianBg, 24f,
+                new Vector2(0.5f, 0.10f), new Vector2(0.5f, 0.10f), new Vector2(175f, 0f), new Vector2(280f, 68f));
+
+            // 12. CLUE PURCHASE CONFIRM & REVEAL POPUPS (All Stages)
+            var clueConfirm = MakePanel("ClueConfirmPanel", canvasGo.transform, Palette.ScrimOverlay, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, true);
+            var clueCard = MakePanel("ClueConfirmCard", clueConfirm.transform, Palette.CharcoalCard, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(620f, 470f), true);
+            var confirmBulb = MakePanel("ClueIcon", clueCard.transform, Color.white, new Vector2(0.5f, 0.84f), new Vector2(0.5f, 0.84f), Vector2.zero, new Vector2(64f, 64f), false);
+            confirmBulb.sprite = bulbSpr;
+            confirmBulb.preserveAspect = true;
+            MakeText("ClueTitle", clueCard.transform, "CLUE AVAILABLE", 34f, Palette.BrassAccent, TextAlignmentOptions.Center,
+                new Vector2(0.08f, 0.66f), new Vector2(0.92f, 0.77f), Vector2.zero, Vector2.zero);
+            var clueCostTxt = MakeText("ClueCostText", clueCard.transform, "Cost: 100 Coins", 24f, Palette.IvoryText, TextAlignmentOptions.Center,
+                new Vector2(0.08f, 0.54f), new Vector2(0.92f, 0.64f), Vector2.zero, Vector2.zero);
+            var clueBalTxt = MakeText("ClueBalanceText", clueCard.transform, "Your Balance: 0 Coins", 23f, Palette.BrassHighlight, TextAlignmentOptions.Center,
+                new Vector2(0.08f, 0.43f), new Vector2(0.92f, 0.53f), Vector2.zero, Vector2.zero);
+            var clueErrTxt = MakeText("ClueErrorText", clueCard.transform, "", 19f, Palette.CrimsonAlert, TextAlignmentOptions.Center,
+                new Vector2(0.06f, 0.30f), new Vector2(0.94f, 0.42f), Vector2.zero, Vector2.zero);
+            var buyClueBtn = MakeButton("BuyClueButton", clueCard.transform, "BUY CLUE - 100 COINS", Palette.BrassAccent, Palette.ObsidianBg, 22f,
+                new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -110f), new Vector2(390f, 64f));
+            var cancelClueBtn = MakeButton("CancelClueButton", clueCard.transform, "CANCEL", Palette.SlateSurface, Palette.IvoryText, 21f,
+                new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -184f), new Vector2(260f, 54f));
+
+            var clueResult = MakePanel("ClueResultPanel", canvasGo.transform, Palette.ScrimOverlay, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, true);
+            var resCard = MakePanel("ClueResultCard", clueResult.transform, Palette.CharcoalCard, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(680f, 430f), true);
+            var resBulb = MakePanel("ResultBulbIcon", resCard.transform, Color.white, new Vector2(0.5f, 0.82f), new Vector2(0.5f, 0.82f), Vector2.zero, new Vector2(68f, 68f), false);
+            resBulb.sprite = bulbSpr;
+            resBulb.preserveAspect = true;
+            MakeText("ResultTitle", resCard.transform, "CLUE UNLOCKED", 32f, Palette.BrassAccent, TextAlignmentOptions.Center,
+                new Vector2(0.08f, 0.62f), new Vector2(0.92f, 0.74f), Vector2.zero, Vector2.zero);
+            var resBodyTxt = MakeText("ResultBody", resCard.transform, "Smart Clue...", 24f, Palette.IvoryText, TextAlignmentOptions.Center,
+                new Vector2(0.08f, 0.28f), new Vector2(0.92f, 0.60f), Vector2.zero, Vector2.zero);
+            var closeResBtn = MakeButton("CloseClueResultBtn", resCard.transform, "CLOSE", Palette.BrassAccent, Palette.ObsidianBg, 22f,
+                new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -155f), new Vector2(240f, 58f));
+
+            CluePurchaseUI cluePurchaseUi = canvasGo.AddComponent<CluePurchaseUI>();
+            cluePurchaseUi.ConfigureUI(clueConfirm.gameObject, clueCostTxt, clueBalTxt, clueErrTxt, buyClueBtn, cancelClueBtn,
+                clueResult.gameObject, resBodyTxt, closeResBtn);
+            so.FindProperty("cluePurchaseUI").objectReferenceValue = cluePurchaseUi;
+
+            // 13. COIN FLIGHT LAYER + PERSISTENT TOP-RIGHT GOLD COIN COUNTER (Visible across Menu, Stage Select & Gameplay)
+            RectTransform flightLayer = MakeRect("CoinFlightLayer", canvasGo.transform, Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
+            so.FindProperty("coinFlightLayer").objectReferenceValue = flightLayer;
+
+            var coinBorder = MakePanel("CoinCounterBadge", canvasGo.transform, Palette.BrassAccent,
+                new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-112f, -44f), new Vector2(196f, 56f), false);
+            var coinBg = MakePanel("CoinInnerBg", coinBorder.transform, Palette.CharcoalCard,
+                Vector2.zero, Vector2.one, Vector2.zero, new Vector2(-4f, -4f), false);
+            var coinIconImg = MakePanel("CoinIcon", coinBg.transform, Color.white,
+                new Vector2(0.07f, 0.14f), new Vector2(0.31f, 0.86f), Vector2.zero, Vector2.zero, false);
+            coinIconImg.sprite = coinSpr;
+            coinIconImg.preserveAspect = true;
+            var coinBalTxt = MakeText("CoinBalanceText", coinBg.transform, "0", 26f, Palette.BrassHighlight, TextAlignmentOptions.Right,
+                new Vector2(0.32f, 0.08f), new Vector2(0.90f, 0.92f), Vector2.zero, Vector2.zero);
+
+            CoinCounterUI coinCounterUi = coinBorder.gameObject.AddComponent<CoinCounterUI>();
+            coinCounterUi.ConfigureCounter(coinBalTxt, coinBorder.rectTransform, coinIconImg.rectTransform);
+            so.FindProperty("coinCounterUI").objectReferenceValue = coinCounterUi;
 
             so.ApplyModifiedPropertiesWithoutUndo();
             return ui;
@@ -860,7 +1333,7 @@ namespace MysteryRoomPuzzle.Editor
             SpawnModel("AreaRug", new Vector3(0f, 0f, 0.25f), Quaternion.identity, Vector3.one, mats);
 
             GameObject table = SpawnModel("WoodenTable", new Vector3(-0.35f, 0f, 0.55f), Quaternion.identity, Vector3.one, mats);
-            AddBoxColliderToBounds(table);
+            AddBoxColliderToBounds(table, false, 0f);
             table.AddComponent<InteractiveObject>().ConfigureBasic("Wooden Table", "Inspect Table", "A sturdy oak parlor table. A ceramic flower vase rests on top.", true, 3.2f, new Vector3(0f, 0.5f, 1.1f));
 
             GameObject vase = SpawnModel("FlowerVase", new Vector3(-0.10f, 0.788f, 0.62f), Quaternion.identity, Vector3.one, mats);
@@ -914,6 +1387,7 @@ namespace MysteryRoomPuzzle.Editor
             GameObject keyModelPrefab = AssetDatabase.LoadAssetAtPath<GameObject>($"{ModelsRoot}/MysteryKey.obj");
             khCtrl.ConfigureKeyhole("top_keyhole", "Top Keyhole", "key_stage1_vase", lockerCtrl, insertAnchor, keyModelPrefab);
             lockerCtrl.ConfigureLocker(PuzzleType.SingleKey, doorPivot.transform, new List<KeyholeController> { khCtrl }, null);
+            AttachLockerCoinReward(1, lockerCtrl, mats);
 
             // StageManager wiring
             GameObject smGo = new GameObject("StageManager");
@@ -943,7 +1417,7 @@ namespace MysteryRoomPuzzle.Editor
             {
                 { "WoodPrimary", "WoodDark" }, { "WoodTrim", "LockerTrim" }
             });
-            AddBoxColliderToBounds(table);
+            AddBoxColliderToBounds(table, false, 0f);
             table.AddComponent<InteractiveObject>().ConfigureBasic("Slate Study Table", "Inspect Table", "A dark mahogany desk holding a coffee cup and a folded clue note.", true, 3.2f, new Vector3(0f, 0.5f, 1.1f));
 
             GameObject cup = SpawnModel("CeramicCup", new Vector3(-1.45f, 0.788f, 0.90f), Quaternion.Euler(0f, -35f, 0f), Vector3.one * 1.15f, mats);
@@ -1004,6 +1478,7 @@ namespace MysteryRoomPuzzle.Editor
             PasswordLockController passCtrl = keypadGo.AddComponent<PasswordLockController>();
             passCtrl.ConfigurePasswordLock("123456", "123_56", lockerCtrl, lcdTmp);
             lockerCtrl.ConfigureLocker(PuzzleType.Password, doorPivot.transform, null, passCtrl);
+            AttachLockerCoinReward(2, lockerCtrl, mats);
 
             GameObject smGo = new GameObject("StageManager");
             StageManager sm = smGo.AddComponent<StageManager>();
@@ -1028,12 +1503,12 @@ namespace MysteryRoomPuzzle.Editor
 
             SpawnModel("AreaRug", new Vector3(0f, 0f, 0.1f), Quaternion.identity, Vector3.one, mats);
 
-            // Bookshelf with Books
+            // Bookshelf with Books (hollow MeshCollider so shelf items/keys remain directly raycastable!)
             GameObject shelf = SpawnModel("Bookshelf", new Vector3(-2.65f, 0f, 1.65f), Quaternion.Euler(0f, 90f, 0f), Vector3.one, mats, new Dictionary<string, string>
             {
                 { "WoodPrimary", "WoodDark" }
             });
-            AddBoxColliderToBounds(shelf);
+            AddHollowShelfCollider(shelf);
             shelf.AddComponent<InteractiveObject>().ConfigureBasic("Wooden Bookshelf", "Inspect Bookshelf", "A tall mahogany bookshelf filled with leather-bound volumes. Check between the books!", true, 3.2f, new Vector3(0f, 0.25f, 1.0f));
 
             string[] bookMats = { "BookCover", "BookCoverAlt1", "BookCoverAlt2" };
@@ -1134,6 +1609,7 @@ namespace MysteryRoomPuzzle.Editor
             topKh.ConfigureKeyhole("top_keyhole", "Top Keyhole", "key_stage3_fan", lockerCtrl, topAnchor, keyModelPrefab);
             botKh.ConfigureKeyhole("bottom_keyhole", "Bottom Keyhole", "key_stage3_bookshelf", lockerCtrl, botAnchor, keyModelPrefab);
             lockerCtrl.ConfigureLocker(PuzzleType.TwoKeys, doorPivot.transform, new List<KeyholeController> { topKh, botKh }, null);
+            AttachLockerCoinReward(3, lockerCtrl, mats);
 
             GameObject smGo = new GameObject("StageManager");
             StageManager sm = smGo.AddComponent<StageManager>();
@@ -1142,16 +1618,691 @@ namespace MysteryRoomPuzzle.Editor
             EditorSceneManager.SaveScene(scene, $"{ScenesRoot}/Stage3_Room.unity");
         }
 
-        private static void UpdateBuildSettings(bool includeStage2, bool includeStage3)
+        private static void BuildStage4Scene(Dictionary<string, Material> mats)
+        {
+            Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            CreateCoreManagers(includeInventory: true);
+            SetupLightingAndVolume(4, Palette.Stage4KeyLight, 1.22f, 44f, 32f, mats);
+            UIManager ui = CreateGameUI(isMainMenu: false);
+            CreatePlayerRig(new Vector3(0f, 0.05f, -2.1f), 0f, ui, out _, out _);
+
+            GameObject room = SpawnModel("RoomShell", Vector3.zero, Quaternion.identity, Vector3.one, mats, new Dictionary<string, string>
+            {
+                { "RoomFloor", "Stage4_Floor" }, { "RoomWall", "Stage4_Wall" }, { "RoomCeiling", "Stage4_Ceiling" }, { "RoomTrim", "Stage4_Trim" }
+            });
+            foreach (MeshRenderer mr in room.GetComponentsInChildren<MeshRenderer>()) mr.gameObject.AddComponent<MeshCollider>();
+
+            SpawnModel("AreaRug", new Vector3(-0.2f, 0f, 0.3f), Quaternion.identity, Vector3.one, mats);
+
+            // Wooden Table
+            GameObject table = SpawnModel("WoodenTable", new Vector3(-0.85f, 0f, 0.75f), Quaternion.Euler(0f, 8f, 0f), Vector3.one, mats);
+            AddBoxColliderToBounds(table);
+            table.AddComponent<InteractiveObject>().ConfigureBasic("Wooden Table", "Inspect Table", "A solid walnut-oak table. A ceramic flower vase sits in the center.", true, 3.2f, new Vector3(0f, 0.5f, 1.1f));
+
+            // Hidden Golden Key placed directly UNDERNEATH the Flower Vase (invisible & non-collectible until vase is moved)
+            Sprite keyGoldSpr = AssetDatabase.LoadAssetAtPath<Sprite>($"{IconsRoot}/icon_key_gold.png");
+            GameObject hiddenKeyGo = SpawnModel("MysteryKey", new Vector3(-0.75f, 0.798f, 0.75f), Quaternion.Euler(0f, 25f, 0f), Vector3.one * 1.15f, mats);
+            hiddenKeyGo.name = "Key_Stage4_Vase";
+            AddBoxColliderToBounds(hiddenKeyGo, false, 0.08f);
+            KeyItem hiddenKey = hiddenKeyGo.AddComponent<KeyItem>();
+            hiddenKey.ConfigureKey("key_stage4_vase", "Golden Key", "A gleaming golden key found underneath the flower vase.", keyGoldSpr, Palette.KeyGold, 3.2f, startRevealed: false, customToast: "Golden Key Collected");
+
+            // Movable Flower Vase resting directly on top of the hidden key
+            GameObject vaseGo = SpawnModel("FlowerVase", new Vector3(-0.75f, 0.788f, 0.75f), Quaternion.identity, Vector3.one, mats);
+            AddBoxColliderToBounds(vaseGo);
+            vaseGo.AddComponent<MovableVase>().ConfigureMovableVase(hiddenKey, new Vector3(-0.34f, 0f, 0.14f));
+
+            // Chair near the table
+            GameObject chair = SpawnModel("Armchair", new Vector3(-2.10f, 0f, 1.55f), Quaternion.Euler(0f, 125f, 0f), Vector3.one, mats);
+            AddBoxColliderToBounds(chair);
+            chair.AddComponent<InteractiveObject>().ConfigureBasic("Wooden Chair", "Inspect Chair", "A cushioned lounge chair angled beside the table.", true, 3.0f, new Vector3(0f, 0.45f, 1.1f));
+
+            // Small Wall Painting
+            GameObject painting = SpawnModel("FramedPicture", new Vector3(0.25f, 1.85f, 3.45f), Quaternion.Euler(0f, 180f, 0f), Vector3.one * 0.72f, mats);
+            AddBoxColliderToBounds(painting);
+            painting.AddComponent<InteractiveObject>().ConfigureBasic("Small Wall Painting", "Inspect Painting", "A framed still-life painting of a porcelain vase on a parlor table.", true, 3.5f, new Vector3(0f, 0.05f, 0.85f));
+
+            // Additional realistic room decorations
+            GameObject cup = SpawnModel("CeramicCup", new Vector3(-1.25f, 0.788f, 0.58f), Quaternion.Euler(0f, 30f, 0f), Vector3.one, mats);
+            AddBoxColliderToBounds(cup, false, 0.04f);
+            cup.AddComponent<InteractiveObject>().ConfigureBasic("Tea Cup", "Inspect Cup", "An empty ceramic teacup sitting near the edge of the table.", true, 3.0f, new Vector3(0f, 0.2f, 0.55f));
+
+            GameObject lamp = SpawnModel("FloorLamp", new Vector3(-2.65f, 0f, 2.55f), Quaternion.identity, Vector3.one, mats);
+            AddBoxColliderToBounds(lamp);
+            lamp.AddComponent<InteractiveObject>().ConfigureBasic("Floor Lamp", "Inspect Lamp", "A tall brass standing lamp illuminating the corner.", true, 3.0f, new Vector3(0f, 0.45f, 1.0f));
+
+            GameObject shelf = SpawnModel("Bookshelf", new Vector3(-2.75f, 0f, -0.55f), Quaternion.Euler(0f, 90f, 0f), Vector3.one, mats);
+            AddHollowShelfCollider(shelf);
+            shelf.AddComponent<InteractiveObject>().ConfigureBasic("Bookshelf", "Inspect Bookshelf", "A tidy wooden bookcase holding several volumes.", true, 3.2f, new Vector3(0f, 0.25f, 1.0f));
+
+            string[] bookMats = { "BookCover", "BookCoverAlt1", "BookCoverAlt2" };
+            for (int b = 0; b < 4; b++)
+            {
+                GameObject book = SpawnModel("Book", new Vector3(-2.70f, 1.06f, -0.78f + b * 0.11f), Quaternion.Euler(0f, 90f, 0f), Vector3.one, mats, new Dictionary<string, string>
+                {
+                    { "BookCover", bookMats[b % bookMats.Length] }
+                });
+                AddBoxColliderToBounds(book, false, 0.02f);
+                book.AddComponent<InteractiveObject>().ConfigureBasic($"Volume #{b + 1}", "Inspect Book", "An old hardcover volume from the chamber library.", true, 3.0f, new Vector3(0f, 0.15f, 0.55f));
+            }
+
+            // Stage 4 Locker (Single Keyhole)
+            GameObject lockerRoot = new GameObject("Stage4_Locker");
+            lockerRoot.transform.position = new Vector3(2.10f, 0f, 2.20f);
+            lockerRoot.transform.rotation = Quaternion.Euler(0f, 200f, 0f);
+            SpawnModel("LockerBody", Vector3.zero, Quaternion.identity, Vector3.one, mats, null, lockerRoot.transform);
+            BoxCollider l4Col = lockerRoot.AddComponent<BoxCollider>();
+            l4Col.center = new Vector3(0f, 0.94f, -0.02f);
+            l4Col.size = new Vector3(0.76f, 1.88f, 0.52f);
+
+            GameObject doorPivot = new GameObject("DoorPivot");
+            doorPivot.transform.SetParent(lockerRoot.transform, false);
+            doorPivot.transform.localPosition = new Vector3(-0.35f, 0f, 0.275f);
+            SpawnModel("LockerDoor", Vector3.zero, Quaternion.identity, Vector3.one, mats, null, doorPivot.transform);
+
+            GameObject keyholeGo = SpawnModel("KeyholePlate", new Vector3(0.54f, 1.38f, 0.036f), Quaternion.identity, Vector3.one * 1.18f, mats, null, doorPivot.transform);
+            keyholeGo.name = "TopKeyhole";
+            keyholeGo.AddComponent<BoxCollider>().size = new Vector3(0.22f, 0.28f, 0.14f);
+            Transform insertAnchor = new GameObject("KeyInsertAnchor").transform;
+            insertAnchor.SetParent(keyholeGo.transform, false);
+            insertAnchor.localPosition = new Vector3(0f, 0.012f, 0.012f);
+
+            LockerController lockerCtrl = lockerRoot.AddComponent<LockerController>();
+            KeyholeController khCtrl = keyholeGo.AddComponent<KeyholeController>();
+            GameObject keyModelPrefab = AssetDatabase.LoadAssetAtPath<GameObject>($"{ModelsRoot}/MysteryKey.obj");
+            khCtrl.ConfigureKeyhole("top_keyhole", "Locker Keyhole", "key_stage4_vase", lockerCtrl, insertAnchor, keyModelPrefab);
+            lockerCtrl.ConfigureLocker(PuzzleType.SingleKey, doorPivot.transform, new List<KeyholeController> { khCtrl }, null);
+            AttachLockerCoinReward(4, lockerCtrl, mats);
+
+            GameObject smGo = new GameObject("StageManager");
+            StageManager sm = smGo.AddComponent<StageManager>();
+            sm.Configure(AssetDatabase.LoadAssetAtPath<StageConfig>($"{ConfigRoot}/Stage4Config.asset"), lockerCtrl);
+
+            EditorSceneManager.SaveScene(scene, $"{ScenesRoot}/Stage4_Room.unity");
+        }
+
+        private static void BuildStage5Scene(Dictionary<string, Material> mats)
+        {
+            Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            CreateCoreManagers(includeInventory: true);
+            SetupLightingAndVolume(5, Palette.Stage5KeyLight, 1.20f, 42f, -30f, mats);
+            UIManager ui = CreateGameUI(isMainMenu: false);
+            CreatePlayerRig(new Vector3(0f, 0.05f, -2.1f), 0f, ui, out _, out _);
+
+            GameObject room = SpawnModel("RoomShell", Vector3.zero, Quaternion.identity, Vector3.one, mats, new Dictionary<string, string>
+            {
+                { "RoomFloor", "Stage5_Floor" }, { "RoomWall", "Stage5_Wall" }, { "RoomCeiling", "Stage5_Ceiling" }, { "RoomTrim", "Stage5_Trim" }
+            });
+            foreach (MeshRenderer mr in room.GetComponentsInChildren<MeshRenderer>()) mr.gameObject.AddComponent<MeshCollider>();
+
+            SpawnModel("AreaRug", new Vector3(0f, 0f, 0.3f), Quaternion.identity, Vector3.one, mats);
+
+            // Large Wall Clock displaying 08:35
+            GameObject clockGo = SpawnModel("WallClock", new Vector3(-0.35f, 1.98f, 3.43f), Quaternion.Euler(0f, 180f, 0f), Vector3.one * 1.45f, mats);
+            AddBoxColliderToBounds(clockGo, false, 0.08f);
+            GameObject dialTextGo = new GameObject("ClockDialText");
+            dialTextGo.transform.SetParent(clockGo.transform, false);
+            dialTextGo.transform.localPosition = new Vector3(0f, -0.13f, 0.042f);
+            dialTextGo.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
+            TextMeshPro dialTmp = dialTextGo.AddComponent<TextMeshPro>();
+            dialTmp.fontSize = 0.70f;
+            dialTmp.alignment = TextAlignmentOptions.Center;
+            dialTmp.color = Palette.ObsidianBg;
+            dialTmp.rectTransform.sizeDelta = new Vector2(0.32f, 0.12f);
+            clockGo.AddComponent<WallClockController>().ConfigureClock("08:35", dialTmp);
+
+            GameObject table = SpawnModel("WoodenTable", new Vector3(-0.95f, 0f, 0.70f), Quaternion.identity, Vector3.one, mats);
+            AddBoxColliderToBounds(table);
+            table.AddComponent<InteractiveObject>().ConfigureBasic("Wooden Table", "Inspect Table", "A polished oak table facing the wall clock.", true, 3.2f, new Vector3(0f, 0.5f, 1.1f));
+
+            GameObject chair = SpawnModel("Armchair", new Vector3(-2.15f, 0f, 1.40f), Quaternion.Euler(0f, 120f, 0f), Vector3.one, mats);
+            AddBoxColliderToBounds(chair);
+            chair.AddComponent<InteractiveObject>().ConfigureBasic("Study Chair", "Inspect Chair", "A comfortable reading armchair.", true, 3.0f, new Vector3(0f, 0.45f, 1.1f));
+
+            GameObject shelf = SpawnModel("Bookshelf", new Vector3(-2.65f, 0f, -0.55f), Quaternion.Euler(0f, 90f, 0f), Vector3.one, mats);
+            AddHollowShelfCollider(shelf);
+            shelf.AddComponent<InteractiveObject>().ConfigureBasic("Bookshelf", "Inspect Bookshelf", "A tall wooden bookcase with classic volumes.", true, 3.2f, new Vector3(0f, 0.25f, 1.0f));
+
+            GameObject lamp = SpawnModel("FloorLamp", new Vector3(2.45f, 0f, -1.80f), Quaternion.identity, Vector3.one, mats);
+            AddBoxColliderToBounds(lamp);
+            lamp.AddComponent<InteractiveObject>().ConfigureBasic("Floor Lamp", "Inspect Lamp", "A warm brass standing lamp.", true, 3.0f, new Vector3(0f, 0.45f, 1.0f));
+
+            // Digital 4-digit Password Locker (0835, never shown on locker!)
+            var lockerCtrl = CreatePasswordLocker(5, new Vector3(2.05f, 0f, 2.25f), 198f, mats, "0835", "____", "Enter 4-Digit Password", "Incorrect Password. Try Again.");
+
+            GameObject smGo = new GameObject("StageManager");
+            smGo.AddComponent<StageManager>().Configure(AssetDatabase.LoadAssetAtPath<StageConfig>($"{ConfigRoot}/Stage5Config.asset"), lockerCtrl);
+            EditorSceneManager.SaveScene(scene, $"{ScenesRoot}/Stage5_Room.unity");
+        }
+
+        private static void BuildStage6Scene(Dictionary<string, Material> mats)
+        {
+            Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            CreateCoreManagers(includeInventory: true);
+            SetupLightingAndVolume(6, Palette.Stage6KeyLight, 1.22f, 46f, 35f, mats);
+            UIManager ui = CreateGameUI(isMainMenu: false);
+            CreatePlayerRig(new Vector3(0f, 0.05f, -2.1f), 0f, ui, out _, out _);
+
+            GameObject room = SpawnModel("RoomShell", Vector3.zero, Quaternion.identity, Vector3.one, mats, new Dictionary<string, string>
+            {
+                { "RoomFloor", "Stage6_Floor" }, { "RoomWall", "Stage6_Wall" }, { "RoomCeiling", "Stage6_Ceiling" }, { "RoomTrim", "Stage6_Trim" }
+            });
+            foreach (MeshRenderer mr in room.GetComponentsInChildren<MeshRenderer>()) mr.gameObject.AddComponent<MeshCollider>();
+
+            SpawnModel("AreaRug", new Vector3(0f, 0f, 0.4f), Quaternion.identity, Vector3.one, mats);
+
+            // Wooden Table beneath ceiling fan so falling key lands cleanly on it
+            GameObject table = SpawnModel("WoodenTable", new Vector3(0f, 0f, 0.70f), Quaternion.identity, Vector3.one, mats);
+            AddBoxColliderToBounds(table);
+            table.AddComponent<InteractiveObject>().ConfigureBasic("Wooden Table", "Inspect Table", "A wooden table positioned right beneath the ceiling fan.", true, 3.2f, new Vector3(0f, 0.5f, 1.1f));
+
+            // Ceiling Fan starting OFF
+            GameObject fanHub = SpawnModel("CeilingFanHub", new Vector3(0f, 3.28f, 0.70f), Quaternion.identity, Vector3.one, mats);
+            GameObject fanBlades = SpawnModel("CeilingFanBlades", Vector3.zero, Quaternion.identity, Vector3.one, mats, null, fanHub.transform);
+            BoxCollider fanCol = fanHub.AddComponent<BoxCollider>();
+            fanCol.center = new Vector3(0f, -0.32f, 0f);
+            fanCol.size = new Vector3(0.42f, 0.44f, 0.42f);
+            CeilingFanSpinner fanSpinner = fanHub.AddComponent<CeilingFanSpinner>();
+            fanSpinner.ConfigureFan(fanBlades.transform, 195f, startRunning: false, wallSwitchOnly: true,
+                customDesc: "The ceiling fan is turned OFF. Look around the walls for a power switch.");
+
+            // Hidden Golden Key perched near the fan; drops onto table when fan switches ON
+            Sprite keyGoldSpr = AssetDatabase.LoadAssetAtPath<Sprite>($"{IconsRoot}/icon_key_gold.png");
+            GameObject fanKeyGo = SpawnModel("MysteryKey", new Vector3(0.22f, 2.75f, 0.70f), Quaternion.Euler(0f, 35f, 0f), Vector3.one * 1.22f, mats);
+            fanKeyGo.name = "Key_Stage6_Fan";
+            AddBoxColliderToBounds(fanKeyGo, false, 0.10f);
+            KeyItem fanKey = fanKeyGo.AddComponent<KeyItem>();
+            fanKey.ConfigureKey("key_stage6_fan", "Golden Key", "A golden key shaken loose by the ceiling fan.", keyGoldSpr, Palette.KeyGold, 3.2f, startRevealed: false, customToast: "Golden Key Collected");
+
+            DroppingKeyController dropper = fanHub.AddComponent<DroppingKeyController>();
+            dropper.ConfigureDrop(fanKey, new Vector3(0.22f, 2.75f, 0.70f), new Vector3(0.22f, 0.805f, 0.70f));
+
+            // Wall-mounted Fan Switch
+            GameObject switchGo = SpawnModel("WallSwitch", new Vector3(-2.10f, 1.38f, 3.45f), Quaternion.Euler(0f, 180f, 0f), Vector3.one * 1.35f, mats);
+            switchGo.name = "FanWallSwitch";
+            AddBoxColliderToBounds(switchGo, false, 0.10f);
+            Transform rocker = switchGo.transform.Find("WallSwitch_BrassAccent");
+            switchGo.AddComponent<FanSwitchController>().ConfigureSwitch(fanSpinner, dropper, rocker);
+
+            // Chairs & decorations
+            GameObject chair1 = SpawnModel("Armchair", new Vector3(-2.0f, 0f, 0.9f), Quaternion.Euler(0f, 105f, 0f), Vector3.one, mats);
+            AddBoxColliderToBounds(chair1);
+            chair1.AddComponent<InteractiveObject>().ConfigureBasic("Lounge Chair", "Inspect Chair", "A cushioned chair beside the wall.", true, 3.0f, new Vector3(0f, 0.45f, 1.1f));
+
+            GameObject chair2 = SpawnModel("Armchair", new Vector3(2.15f, 0f, -0.8f), Quaternion.Euler(0f, -110f, 0f), Vector3.one, mats);
+            AddBoxColliderToBounds(chair2);
+            chair2.AddComponent<InteractiveObject>().ConfigureBasic("Corner Chair", "Inspect Chair", "A quiet reading chair in the corner.", true, 3.0f, new Vector3(0f, 0.45f, 1.1f));
+
+            GameObject painting = SpawnModel("FramedPicture", new Vector3(0f, 1.92f, 3.45f), Quaternion.Euler(0f, 180f, 0f), Vector3.one, mats);
+            AddBoxColliderToBounds(painting);
+            painting.AddComponent<InteractiveObject>().ConfigureBasic("Framed Painting", "Inspect Painting", "A calm architectural sketch.", true, 3.5f, new Vector3(0f, 0.05f, 0.9f));
+
+            var lockerCtrl = CreateKeyholeLocker(6, "Stage6_Locker", new Vector3(2.10f, 0f, 2.25f), 200f, mats, "top_keyhole", "Locker Keyhole", "key_stage6_fan");
+
+            GameObject smGo = new GameObject("StageManager");
+            smGo.AddComponent<StageManager>().Configure(AssetDatabase.LoadAssetAtPath<StageConfig>($"{ConfigRoot}/Stage6Config.asset"), lockerCtrl);
+            EditorSceneManager.SaveScene(scene, $"{ScenesRoot}/Stage6_Room.unity");
+        }
+
+        private static void BuildStage7Scene(Dictionary<string, Material> mats)
+        {
+            Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            CreateCoreManagers(includeInventory: true);
+            SetupLightingAndVolume(7, Palette.Stage7KeyLight, 1.18f, 40f, -38f, mats);
+            UIManager ui = CreateGameUI(isMainMenu: false);
+            CreatePlayerRig(new Vector3(0f, 0.05f, -2.1f), 0f, ui, out _, out _);
+
+            GameObject room = SpawnModel("RoomShell", Vector3.zero, Quaternion.identity, Vector3.one, mats, new Dictionary<string, string>
+            {
+                { "RoomFloor", "Stage7_Floor" }, { "RoomWall", "Stage7_Wall" }, { "RoomCeiling", "Stage7_Ceiling" }, { "RoomTrim", "Stage7_Trim" }
+            });
+            foreach (MeshRenderer mr in room.GetComponentsInChildren<MeshRenderer>()) mr.gameObject.AddComponent<MeshCollider>();
+
+            SpawnModel("AreaRug", new Vector3(0f, 0f, 0.2f), Quaternion.identity, Vector3.one, mats);
+
+            // Large Wooden Bookshelf (hollow MeshCollider so books on shelf are cleanly clickable & movable!)
+            GameObject shelf = SpawnModel("Bookshelf", new Vector3(-2.55f, 0f, 1.50f), Quaternion.Euler(0f, 90f, 0f), Vector3.one * 1.1f, mats);
+            AddHollowShelfCollider(shelf);
+            shelf.AddComponent<InteractiveObject>().ConfigureBasic("Library Bookshelf", "Inspect Bookshelf", "A tall library bookshelf holding four distinctly colored numbered books.", true, 3.2f, new Vector3(0f, 0.35f, 1.1f));
+
+            // Four colourful movable numbered books: Red=4, Blue=7, Green=2, Yellow=9
+            // Rotated -90 around Y so spines & big bold numbers face outward (+X) right toward the player!
+            var bookSpecs = new[]
+            {
+                new { name = "Red", mat = "BookRed", num = 4, z = 1.14f },
+                new { name = "Blue", mat = "BookBlue", num = 7, z = 1.36f },
+                new { name = "Green", mat = "BookGreen", num = 2, z = 1.58f },
+                new { name = "Yellow", mat = "BookYellow", num = 9, z = 1.80f }
+            };
+            foreach (var spec in bookSpecs)
+            {
+                GameObject bookGo = SpawnModel("Book", new Vector3(-2.40f, 1.15f, spec.z), Quaternion.Euler(0f, -90f, 0f), Vector3.one * 1.25f, mats, new Dictionary<string, string>
+                {
+                    { "BookCover", spec.mat }
+                });
+                bookGo.name = $"Book_{spec.name}";
+                AddBoxColliderToBounds(bookGo, false, 0.05f);
+
+                GameObject numTxtGo = new GameObject("BookNumberText");
+                numTxtGo.transform.SetParent(bookGo.transform, false);
+                numTxtGo.transform.localPosition = new Vector3(0f, 0.135f, -0.102f);
+                numTxtGo.transform.localRotation = Quaternion.identity;
+                TextMeshPro numTmp = numTxtGo.AddComponent<TextMeshPro>();
+                numTmp.fontSize = 0.85f;
+                numTmp.fontStyle = FontStyles.Bold;
+                numTmp.alignment = TextAlignmentOptions.Center;
+                numTmp.color = Palette.IvoryText;
+                numTmp.rectTransform.sizeDelta = new Vector2(0.08f, 0.12f);
+
+                bookGo.AddComponent<NumberedBook>().ConfigureBook(spec.name, spec.num, numTmp);
+            }
+
+            // Wooden Table + Clue Paper
+            GameObject table = SpawnModel("WoodenTable", new Vector3(-0.35f, 0f, 0.45f), Quaternion.identity, Vector3.one, mats);
+            AddBoxColliderToBounds(table, false, 0f);
+            table.AddComponent<InteractiveObject>().ConfigureBasic("Library Table", "Inspect Table", "A reading table with a handwritten sequence clue.", true, 3.2f, new Vector3(0f, 0.5f, 1.1f));
+
+            GameObject clueGo = SpawnModel("ClueNote", new Vector3(-0.30f, 0.790f, 0.45f), Quaternion.Euler(0f, -12f, 0f), Vector3.one * 1.3f, mats);
+            AddBoxColliderToBounds(clueGo, false, 0.06f);
+            GameObject clueTxtGo = new GameObject("BookOrderClueText");
+            clueTxtGo.transform.SetParent(clueGo.transform, false);
+            clueTxtGo.transform.localPosition = new Vector3(0f, 0.014f, 0f);
+            clueTxtGo.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
+            TextMeshPro clueTmp = clueTxtGo.AddComponent<TextMeshPro>();
+            clueTmp.fontSize = 0.16f;
+            clueTmp.alignment = TextAlignmentOptions.Center;
+            clueTmp.color = Palette.ObsidianBg;
+            clueTmp.rectTransform.sizeDelta = new Vector2(0.16f, 0.18f);
+            clueGo.AddComponent<ClueObject>().ConfigureClue(
+                "Order Clue Paper",
+                "Yellow -> Red\n-> Green -> Blue",
+                "Arrange the books in this order:\nYellow → Red → Green → Blue",
+                clueTmp);
+
+            GameObject lamp = SpawnModel("FloorLamp", new Vector3(2.45f, 0f, -1.80f), Quaternion.identity, Vector3.one, mats);
+            AddBoxColliderToBounds(lamp);
+            lamp.AddComponent<InteractiveObject>().ConfigureBasic("Library Lamp", "Inspect Lamp", "A warm brass reading lamp.", true, 3.0f, new Vector3(0f, 0.45f, 1.0f));
+
+            // Password Locker (9247)
+            var lockerCtrl = CreatePasswordLocker(7, new Vector3(2.10f, 0f, 2.25f), 200f, mats, "9247", "____", "Enter 4-Digit Library Code", "Wrong Password. Try Again.");
+
+            GameObject smGo = new GameObject("StageManager");
+            smGo.AddComponent<StageManager>().Configure(AssetDatabase.LoadAssetAtPath<StageConfig>($"{ConfigRoot}/Stage7Config.asset"), lockerCtrl);
+            EditorSceneManager.SaveScene(scene, $"{ScenesRoot}/Stage7_Room.unity");
+        }
+
+        private static void BuildStage8Scene(Dictionary<string, Material> mats)
+        {
+            Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            CreateCoreManagers(includeInventory: true);
+            SetupLightingAndVolume(8, Palette.Stage8KeyLight, 1.22f, 44f, 30f, mats);
+            UIManager ui = CreateGameUI(isMainMenu: false);
+            CreatePlayerRig(new Vector3(0f, 0.05f, -2.1f), 0f, ui, out _, out _);
+
+            GameObject room = SpawnModel("RoomShell", Vector3.zero, Quaternion.identity, Vector3.one, mats, new Dictionary<string, string>
+            {
+                { "RoomFloor", "Stage8_Floor" }, { "RoomWall", "Stage8_Wall" }, { "RoomCeiling", "Stage8_Ceiling" }, { "RoomTrim", "Stage8_Trim" }
+            });
+            foreach (MeshRenderer mr in room.GetComponentsInChildren<MeshRenderer>()) mr.gameObject.AddComponent<MeshCollider>();
+
+            SpawnModel("AreaRug", new Vector3(0f, 0f, 0.3f), Quaternion.identity, Vector3.one, mats);
+
+            // Large Wall Mirror displaying mirror-reversed "1385"
+            GameObject mirrorGo = SpawnModel("WallMirror", new Vector3(-0.35f, 1.85f, 3.43f), Quaternion.Euler(0f, 180f, 0f), Vector3.one * 1.15f, mats);
+            AddBoxColliderToBounds(mirrorGo, false, 0.08f);
+            GameObject mirrorTxtGo = new GameObject("MirrorReversedText");
+            mirrorTxtGo.transform.SetParent(mirrorGo.transform, false);
+            mirrorTxtGo.transform.localPosition = new Vector3(0f, 0.06f, 0.025f);
+            mirrorTxtGo.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
+            mirrorTxtGo.transform.localScale = new Vector3(-1f, 1f, 1f); // Mirror-reversed horizontally!
+            TextMeshPro mirrorTmp = mirrorTxtGo.AddComponent<TextMeshPro>();
+            mirrorTmp.fontSize = 1.15f;
+            mirrorTmp.alignment = TextAlignmentOptions.Center;
+            mirrorTmp.color = Palette.ObsidianBg;
+            mirrorTmp.rectTransform.sizeDelta = new Vector2(0.95f, 0.42f);
+            mirrorGo.AddComponent<WallMirrorController>().ConfigureMirror("1385", mirrorTmp);
+
+            // Mirror hint plaque beside the mirror
+            GameObject hintNote = SpawnModel("ClueNote", new Vector3(-1.45f, 1.55f, 3.44f), Quaternion.Euler(90f, 180f, 0f), Vector3.one * 1.4f, mats);
+            hintNote.name = "MirrorHintPlaque";
+            AddBoxColliderToBounds(hintNote, false, 0.06f);
+            GameObject plaqueTxtGo = new GameObject("PlaqueText");
+            plaqueTxtGo.transform.SetParent(hintNote.transform, false);
+            plaqueTxtGo.transform.localPosition = new Vector3(0f, 0.015f, 0f);
+            plaqueTxtGo.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
+            TextMeshPro plaqueTmp = plaqueTxtGo.AddComponent<TextMeshPro>();
+            plaqueTmp.fontSize = 0.14f;
+            plaqueTmp.alignment = TextAlignmentOptions.Center;
+            plaqueTmp.color = Palette.ObsidianBg;
+            plaqueTmp.rectTransform.sizeDelta = new Vector2(0.16f, 0.18f);
+            hintNote.AddComponent<ClueObject>().ConfigureClue(
+                "Mirror Plaque",
+                "Look carefully\nat the reflection.",
+                "Things are not always what they appear to be. Look carefully at the reflection.",
+                plaqueTmp);
+
+            GameObject table = SpawnModel("WoodenTable", new Vector3(-1.15f, 0f, 0.70f), Quaternion.identity, Vector3.one, mats);
+            AddBoxColliderToBounds(table);
+            table.AddComponent<InteractiveObject>().ConfigureBasic("Wooden Table", "Inspect Table", "A dark lacquered table facing the wall mirror.", true, 3.2f, new Vector3(0f, 0.5f, 1.1f));
+
+            GameObject chair = SpawnModel("Armchair", new Vector3(2.05f, 0f, -0.85f), Quaternion.Euler(0f, -125f, 0f), Vector3.one, mats);
+            AddBoxColliderToBounds(chair);
+            chair.AddComponent<InteractiveObject>().ConfigureBasic("Parlor Chair", "Inspect Chair", "A velvet chair facing the mirror.", true, 3.0f, new Vector3(0f, 0.45f, 1.1f));
+
+            GameObject lamp = SpawnModel("FloorLamp", new Vector3(-2.60f, 0f, 2.40f), Quaternion.identity, Vector3.one, mats);
+            AddBoxColliderToBounds(lamp);
+            lamp.AddComponent<InteractiveObject>().ConfigureBasic("Floor Lamp", "Inspect Lamp", "A brass floor lamp.", true, 3.0f, new Vector3(0f, 0.45f, 1.0f));
+
+            // Password Locker (5831)
+            var lockerCtrl = CreatePasswordLocker(8, new Vector3(2.10f, 0f, 2.25f), 200f, mats, "5831", "____", "Enter 4-Digit Mirror Code", "Incorrect Password. Try Again.");
+
+            GameObject smGo = new GameObject("StageManager");
+            smGo.AddComponent<StageManager>().Configure(AssetDatabase.LoadAssetAtPath<StageConfig>($"{ConfigRoot}/Stage8Config.asset"), lockerCtrl);
+            EditorSceneManager.SaveScene(scene, $"{ScenesRoot}/Stage8_Room.unity");
+        }
+
+        private static void BuildStage9Scene(Dictionary<string, Material> mats)
+        {
+            Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            CreateCoreManagers(includeInventory: true);
+            SetupLightingAndVolume(9, Palette.Stage9KeyLight, 1.24f, 48f, 38f, mats);
+            UIManager ui = CreateGameUI(isMainMenu: false);
+            CreatePlayerRig(new Vector3(0f, 0.05f, -2.1f), 0f, ui, out _, out _);
+
+            GameObject room = SpawnModel("RoomShell", Vector3.zero, Quaternion.identity, Vector3.one, mats, new Dictionary<string, string>
+            {
+                { "RoomFloor", "Stage9_Floor" }, { "RoomWall", "Stage9_Wall" }, { "RoomCeiling", "Stage9_Ceiling" }, { "RoomTrim", "Stage9_Trim" }
+            });
+            foreach (MeshRenderer mr in room.GetComponentsInChildren<MeshRenderer>()) mr.gameObject.AddComponent<MeshCollider>();
+
+            // Electronic Workbench
+            GameObject bench = SpawnModel("WoodenTable", new Vector3(-0.75f, 0f, 0.85f), Quaternion.identity, Vector3.one, mats, new Dictionary<string, string>
+            {
+                { "WoodPrimary", "LockerSteel" }, { "WoodTrim", "LockerTrim" }
+            });
+            bench.name = "ElectronicWorkbench";
+            AddBoxColliderToBounds(bench, false, 0f);
+            bench.AddComponent<InteractiveObject>().ConfigureBasic("Workbench", "Inspect Workbench", "An electronics workbench with a wire terminal box and battery pack.", true, 3.2f, new Vector3(0f, 0.5f, 1.1f));
+
+            // Wiring Order Manual Note (visible)
+            GameObject manualGo = SpawnModel("ClueNote", new Vector3(-1.25f, 0.790f, 0.85f), Quaternion.Euler(0f, 10f, 0f), Vector3.one * 1.2f, mats);
+            manualGo.name = "WireOrderNote";
+            AddBoxColliderToBounds(manualGo, false, 0.06f);
+            GameObject manTxtGo = new GameObject("WireManualText");
+            manTxtGo.transform.SetParent(manualGo.transform, false);
+            manTxtGo.transform.localPosition = new Vector3(0f, 0.014f, 0f);
+            manTxtGo.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
+            TextMeshPro manTmp = manTxtGo.AddComponent<TextMeshPro>();
+            manTmp.fontSize = 0.16f;
+            manTmp.alignment = TextAlignmentOptions.Center;
+            manTmp.color = Palette.ObsidianBg;
+            manTmp.rectTransform.sizeDelta = new Vector2(0.16f, 0.18f);
+            manualGo.AddComponent<ClueObject>().ConfigureClue(
+                "Wiring Diagram",
+                "1. GREEN\n2. RED\n3. BLUE",
+                "Wiring Sequence:\n1. Green\n2. Red\n3. Blue",
+                manTmp);
+
+            // Electronic Password Locker (starts OFFLINE until wires activate power)
+            var lockerCtrl = CreatePasswordLocker(9, new Vector3(2.10f, 0f, 2.25f), 200f, mats, "2468", "____",
+                "Enter 4-Digit Power Code", "Wrong Password. Try Again.", startPowered: false, offlineMsg: "Keypad offline! Connect Green → Red → Blue wires on the workbench.");
+            PasswordLockController passCtrl = lockerCtrl.GetComponentInChildren<PasswordLockController>();
+
+            // Hidden Clue Paper revealing 2468 ONLY after power activates
+            GameObject clueGo = SpawnModel("ClueNote", new Vector3(-0.22f, 0.790f, 0.85f), Quaternion.Euler(0f, -15f, 0f), Vector3.one * 1.25f, mats);
+            clueGo.name = "PowerCodeCluePaper";
+            AddBoxColliderToBounds(clueGo, false, 0.06f);
+            GameObject clueTxtGo = new GameObject("PowerCodeText");
+            clueTxtGo.transform.SetParent(clueGo.transform, false);
+            clueTxtGo.transform.localPosition = new Vector3(0f, 0.014f, 0f);
+            clueTxtGo.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
+            TextMeshPro clueTmp = clueTxtGo.AddComponent<TextMeshPro>();
+            clueTmp.fontSize = 0.22f;
+            clueTmp.alignment = TextAlignmentOptions.Center;
+            clueTmp.color = Palette.ObsidianBg;
+            clueTmp.rectTransform.sizeDelta = new Vector2(0.16f, 0.18f);
+            clueGo.AddComponent<ClueObject>().ConfigureClue("Power Code Clue", "POWER:\n2468", "Electronic Access Code: 2468", clueTmp);
+
+            // Wire Terminal Box + Battery
+            GameObject wireBox = SpawnModel("WireTerminalBox", new Vector3(-0.75f, 0.788f, 0.85f), Quaternion.identity, Vector3.one, mats);
+            AddBoxColliderToBounds(wireBox, false, 0.08f);
+            Renderer ledRend = wireBox.transform.Find("WireTerminalBox_LedIndicator")?.GetComponent<Renderer>();
+            Renderer[] wireRends =
+            {
+                wireBox.transform.Find("WireTerminalBox_WireGreen")?.GetComponent<Renderer>(),
+                wireBox.transform.Find("WireTerminalBox_WireRed")?.GetComponent<Renderer>(),
+                wireBox.transform.Find("WireTerminalBox_WireBlue")?.GetComponent<Renderer>()
+            };
+            wireBox.AddComponent<WirePuzzleController>().ConfigureWirePuzzle(passCtrl, clueGo, ledRend, wireRends);
+
+            GameObject lamp = SpawnModel("FloorLamp", new Vector3(-2.55f, 0f, 2.35f), Quaternion.identity, Vector3.one, mats);
+            AddBoxColliderToBounds(lamp);
+            lamp.AddComponent<InteractiveObject>().ConfigureBasic("Lab Lamp", "Inspect Lamp", "A bright workshop lamp.", true, 3.0f, new Vector3(0f, 0.45f, 1.0f));
+
+            GameObject smGo = new GameObject("StageManager");
+            smGo.AddComponent<StageManager>().Configure(AssetDatabase.LoadAssetAtPath<StageConfig>($"{ConfigRoot}/Stage9Config.asset"), lockerCtrl);
+            EditorSceneManager.SaveScene(scene, $"{ScenesRoot}/Stage9_Room.unity");
+        }
+
+        private static void BuildStage10Scene(Dictionary<string, Material> mats)
+        {
+            Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            CreateCoreManagers(includeInventory: true);
+            SetupLightingAndVolume(10, Palette.Stage10KeyLight, 1.18f, 42f, -35f, mats);
+            UIManager ui = CreateGameUI(isMainMenu: false);
+            CreatePlayerRig(new Vector3(0f, 0.05f, -2.1f), 0f, ui, out _, out _);
+
+            GameObject room = SpawnModel("RoomShell", Vector3.zero, Quaternion.identity, Vector3.one, mats, new Dictionary<string, string>
+            {
+                { "RoomFloor", "Stage10_Floor" }, { "RoomWall", "Stage10_Wall" }, { "RoomCeiling", "Stage10_Ceiling" }, { "RoomTrim", "Stage10_Trim" }
+            });
+            foreach (MeshRenderer mr in room.GetComponentsInChildren<MeshRenderer>()) mr.gameObject.AddComponent<MeshCollider>();
+
+            SpawnModel("AreaRug", new Vector3(0f, 0f, 0.35f), Quaternion.identity, Vector3.one, mats);
+
+            // Wooden Table holding Candle + Ice Block
+            GameObject table = SpawnModel("WoodenTable", new Vector3(-0.55f, 0f, 0.85f), Quaternion.identity, Vector3.one, mats);
+            AddBoxColliderToBounds(table);
+            table.AddComponent<InteractiveObject>().ConfigureBasic("Wooden Table", "Inspect Table", "A heavy oak table holding an unlit candle and a frozen ice block.", true, 3.2f, new Vector3(0f, 0.5f, 1.1f));
+
+            // Matchbox on side bookshelf (must be collected manually first! Hollow MeshCollider ensures Matchbox is raycastable)
+            GameObject shelf = SpawnModel("Bookshelf", new Vector3(-2.65f, 0f, 0.25f), Quaternion.Euler(0f, 90f, 0f), Vector3.one, mats);
+            AddHollowShelfCollider(shelf);
+            shelf.AddComponent<InteractiveObject>().ConfigureBasic("Side Bookshelf", "Inspect Bookshelf", "A frosted wooden bookshelf. Check the middle shelf!", true, 3.2f, new Vector3(0f, 0.25f, 1.0f));
+
+            Sprite matchSpr = AssetDatabase.LoadAssetAtPath<Sprite>($"{IconsRoot}/icon_matchbox.png");
+            GameObject matchGo = SpawnModel("Matchbox", new Vector3(-2.55f, 1.06f, 0.25f), Quaternion.Euler(0f, 25f, 0f), Vector3.one * 1.45f, mats);
+            AddBoxColliderToBounds(matchGo, false, 0.08f);
+            matchGo.AddComponent<KeyItem>().ConfigureKey(CandleController.MatchboxItemId, "Matchbox", "A box of dry strike-anywhere matches.", matchSpr, Palette.BookRed, 3.2f, startRevealed: true, customToast: "Matchbox Collected");
+
+            // Unlit Candle on the left side of the table
+            GameObject candleGo = SpawnModel("Candle", new Vector3(-0.98f, 0.788f, 0.78f), Quaternion.identity, Vector3.one * 1.25f, mats);
+            AddBoxColliderToBounds(candleGo, false, 0.08f);
+            GameObject flameGo = SpawnModel("CandleFlame", new Vector3(0f, 0.208f, 0f), Quaternion.identity, Vector3.one, mats, null, candleGo.transform);
+            GameObject flameLightGo = new GameObject("CandleFlameLight");
+            flameLightGo.transform.SetParent(candleGo.transform, false);
+            flameLightGo.transform.localPosition = new Vector3(0f, 0.26f, 0f);
+            Light flameLight = flameLightGo.AddComponent<Light>();
+            flameLight.type = LightType.Point;
+            flameLight.color = Palette.FlameOrange;
+            flameLight.range = 4.2f;
+            flameLight.intensity = 2.4f;
+            flameLight.shadows = LightShadows.None;
+            CandleController candleCtrl = candleGo.AddComponent<CandleController>();
+            candleCtrl.ConfigureCandle(flameGo, flameLight);
+
+            // Trapped Golden Key inside the Ice Block (visible, NOT collectible until melted!)
+            Sprite keyGoldSpr = AssetDatabase.LoadAssetAtPath<Sprite>($"{IconsRoot}/icon_key_gold.png");
+            GameObject frozenKeyGo = SpawnModel("MysteryKey", new Vector3(-0.18f, 0.94f, 0.85f), Quaternion.Euler(12f, 40f, 10f), Vector3.one * 1.2f, mats);
+            frozenKeyGo.name = "Key_Stage10_Final";
+            AddBoxColliderToBounds(frozenKeyGo, false, 0.08f);
+            KeyItem frozenKey = frozenKeyGo.AddComponent<KeyItem>();
+            frozenKey.ConfigureKey("key_stage10_final", "Golden Key", "The final Golden Key freed from the ice.", keyGoldSpr, Palette.KeyGold, 3.2f, startRevealed: false, customToast: "Golden Key Collected");
+
+            // Translucent Ice Block surrounding the Golden Key
+            GameObject iceGo = SpawnModel("IceBlock", new Vector3(-0.18f, 0.788f, 0.85f), Quaternion.identity, Vector3.one, mats);
+            AddBoxColliderToBounds(iceGo, false, 0.04f);
+            iceGo.AddComponent<IceBlockController>().ConfigureIceBlock(candleCtrl, frozenKey);
+
+            // Decorative Chair & Floor Lamp
+            GameObject chair = SpawnModel("Armchair", new Vector3(2.15f, 0f, -1.10f), Quaternion.Euler(0f, -120f, 0f), Vector3.one, mats);
+            AddBoxColliderToBounds(chair);
+            chair.AddComponent<InteractiveObject>().ConfigureBasic("Study Chair", "Inspect Chair", "A cold velvet chair.", true, 3.0f, new Vector3(0f, 0.45f, 1.1f));
+
+            GameObject lamp = SpawnModel("FloorLamp", new Vector3(-2.55f, 0f, 2.45f), Quaternion.identity, Vector3.one, mats);
+            AddBoxColliderToBounds(lamp);
+            lamp.AddComponent<InteractiveObject>().ConfigureBasic("Floor Lamp", "Inspect Lamp", "A brass floor lamp.", true, 3.0f, new Vector3(0f, 0.45f, 1.0f));
+
+            // Final Golden-Trimmed Locker with glowing Trophy reward + 50 Gold Coins inside
+            var lockerCtrl = CreateKeyholeLocker(10, "Stage10_FinalLocker", new Vector3(2.10f, 0f, 2.25f), 200f, mats, "top_keyhole", "Final Keyhole", "key_stage10_final", stage10CoinOffset: true);
+            GameObject rewardGo = SpawnModel("FinalReward", new Vector3(-0.14f, 0.96f, 0.0f), Quaternion.identity, Vector3.one, mats, null, lockerCtrl.transform);
+            GameObject rewardGlowGo = new GameObject("FinalRewardLight");
+            rewardGlowGo.transform.SetParent(rewardGo.transform, false);
+            rewardGlowGo.transform.localPosition = new Vector3(0f, 0.25f, 0.12f);
+            Light rewardLight = rewardGlowGo.AddComponent<Light>();
+            rewardLight.type = LightType.Point;
+            rewardLight.color = Palette.BrassHighlight;
+            rewardLight.intensity = 3.0f;
+            rewardLight.range = 2.4f;
+            rewardLight.shadows = LightShadows.None;
+
+            GameObject smGo = new GameObject("StageManager");
+            smGo.AddComponent<StageManager>().Configure(AssetDatabase.LoadAssetAtPath<StageConfig>($"{ConfigRoot}/Stage10Config.asset"), lockerCtrl);
+            EditorSceneManager.SaveScene(scene, $"{ScenesRoot}/Stage10_Room.unity");
+        }
+
+        private static void AttachLockerCoinReward(int stageId, LockerController lockerCtrl, Dictionary<string, Material> mats, bool besideFinalReward = false)
+        {
+            if (lockerCtrl == null) return;
+            Vector3 localPos = besideFinalReward ? new Vector3(0.15f, 0.96f, 0.05f) : new Vector3(0f, 0.96f, 0.04f);
+            GameObject coinPile = SpawnModel("GoldCoinPile", localPos, Quaternion.identity, Vector3.one, mats, null, lockerCtrl.transform);
+            coinPile.name = $"LockerCoinPile_Stage{stageId}";
+            CoinRewardController rewardCtrl = lockerCtrl.gameObject.AddComponent<CoinRewardController>();
+            rewardCtrl.ConfigureReward(stageId, lockerCtrl, coinPile, coinPile.transform);
+        }
+
+        private static LockerController CreateKeyholeLocker(int stageId, string lockerName, Vector3 pos, float yaw, Dictionary<string, Material> mats,
+            string keyholeId, string keyholeLabel, string requiredKeyId, bool stage10CoinOffset = false)
+        {
+            GameObject lockerRoot = new GameObject(lockerName);
+            lockerRoot.transform.position = pos;
+            lockerRoot.transform.rotation = Quaternion.Euler(0f, yaw, 0f);
+            SpawnModel("LockerBody", Vector3.zero, Quaternion.identity, Vector3.one, mats, null, lockerRoot.transform);
+            BoxCollider col = lockerRoot.AddComponent<BoxCollider>();
+            col.center = new Vector3(0f, 0.94f, -0.02f);
+            col.size = new Vector3(0.76f, 1.88f, 0.52f);
+
+            GameObject doorPivot = new GameObject("DoorPivot");
+            doorPivot.transform.SetParent(lockerRoot.transform, false);
+            doorPivot.transform.localPosition = new Vector3(-0.35f, 0f, 0.275f);
+            SpawnModel("LockerDoor", Vector3.zero, Quaternion.identity, Vector3.one, mats, null, doorPivot.transform);
+
+            GameObject keyholeGo = SpawnModel("KeyholePlate", new Vector3(0.54f, 1.38f, 0.036f), Quaternion.identity, Vector3.one * 1.18f, mats, null, doorPivot.transform);
+            keyholeGo.name = "TopKeyhole";
+            keyholeGo.AddComponent<BoxCollider>().size = new Vector3(0.22f, 0.28f, 0.14f);
+            Transform insertAnchor = new GameObject("KeyInsertAnchor").transform;
+            insertAnchor.SetParent(keyholeGo.transform, false);
+            insertAnchor.localPosition = new Vector3(0f, 0.012f, 0.012f);
+
+            LockerController lockerCtrl = lockerRoot.AddComponent<LockerController>();
+            KeyholeController khCtrl = keyholeGo.AddComponent<KeyholeController>();
+            GameObject keyModelPrefab = AssetDatabase.LoadAssetAtPath<GameObject>($"{ModelsRoot}/MysteryKey.obj");
+            khCtrl.ConfigureKeyhole(keyholeId, keyholeLabel, requiredKeyId, lockerCtrl, insertAnchor, keyModelPrefab);
+            lockerCtrl.ConfigureLocker(PuzzleType.SingleKey, doorPivot.transform, new List<KeyholeController> { khCtrl }, null);
+            AttachLockerCoinReward(stageId, lockerCtrl, mats, stage10CoinOffset);
+            return lockerCtrl;
+        }
+
+        private static LockerController CreatePasswordLocker(int stageId, Vector3 pos, float yaw, Dictionary<string, Material> mats,
+            string password, string mask, string promptLabel, string wrongMsg, bool startPowered = true, string offlineMsg = null)
+        {
+            GameObject lockerRoot = new GameObject("PasswordLocker");
+            lockerRoot.transform.position = pos;
+            lockerRoot.transform.rotation = Quaternion.Euler(0f, yaw, 0f);
+            SpawnModel("LockerBody", Vector3.zero, Quaternion.identity, Vector3.one, mats, null, lockerRoot.transform);
+            BoxCollider col = lockerRoot.AddComponent<BoxCollider>();
+            col.center = new Vector3(0f, 0.94f, -0.02f);
+            col.size = new Vector3(0.76f, 1.88f, 0.52f);
+
+            GameObject doorPivot = new GameObject("DoorPivot");
+            doorPivot.transform.SetParent(lockerRoot.transform, false);
+            doorPivot.transform.localPosition = new Vector3(-0.35f, 0f, 0.275f);
+            SpawnModel("LockerDoor", Vector3.zero, Quaternion.identity, Vector3.one, mats, null, doorPivot.transform);
+
+            GameObject keypadGo = SpawnModel("KeypadUnit", new Vector3(0.46f, 1.22f, 0.042f), Quaternion.identity, Vector3.one * 1.25f, mats, null, doorPivot.transform);
+            keypadGo.AddComponent<BoxCollider>().size = new Vector3(0.30f, 0.38f, 0.14f);
+
+            GameObject lcdTextGo = new GameObject("KeypadWorldDisplay");
+            lcdTextGo.transform.SetParent(keypadGo.transform, false);
+            lcdTextGo.transform.localPosition = new Vector3(0f, 0.095f, 0.027f);
+            lcdTextGo.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
+            TextMeshPro lcdTmp = lcdTextGo.AddComponent<TextMeshPro>();
+            lcdTmp.fontSize = 0.32f;
+            lcdTmp.alignment = TextAlignmentOptions.Center;
+            lcdTmp.rectTransform.sizeDelta = new Vector2(0.18f, 0.06f);
+
+            LockerController lockerCtrl = lockerRoot.AddComponent<LockerController>();
+            PasswordLockController passCtrl = keypadGo.AddComponent<PasswordLockController>();
+            passCtrl.ConfigurePasswordLock(password, mask, lockerCtrl, lcdTmp, promptLabel, wrongMsg, startPowered, offlineMsg);
+            lockerCtrl.ConfigureLocker(PuzzleType.Password, doorPivot.transform, null, passCtrl);
+            AttachLockerCoinReward(stageId, lockerCtrl, mats);
+            return lockerCtrl;
+        }
+
+        private static void UpdateBuildSettings(int maxStage)
         {
             var scenes = new List<EditorBuildSettingsScene>
             {
-                new EditorBuildSettingsScene($"{ScenesRoot}/MainMenu.unity", true),
-                new EditorBuildSettingsScene($"{ScenesRoot}/Stage1_Room.unity", true)
+                new EditorBuildSettingsScene($"{ScenesRoot}/MainMenu.unity", true)
             };
-            if (includeStage2) scenes.Add(new EditorBuildSettingsScene($"{ScenesRoot}/Stage2_Room.unity", true));
-            if (includeStage3) scenes.Add(new EditorBuildSettingsScene($"{ScenesRoot}/Stage3_Room.unity", true));
+            for (int s = 1; s <= maxStage; s++)
+            {
+                scenes.Add(new EditorBuildSettingsScene($"{ScenesRoot}/Stage{s}_Room.unity", true));
+            }
             EditorBuildSettings.scenes = scenes.ToArray();
+        }
+
+        [MenuItem("MysteryRoom/Build Android APK")]
+        public static void BuildAndroidApk()
+        {
+            Directory.CreateDirectory("Builds");
+            UpdateBuildSettings(20);
+
+            PlayerSettings.productName = "Mystery Room Locker Puzzle";
+            PlayerSettings.companyName = "MysteryRoomStudio";
+            PlayerSettings.SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Android, "com.mysteryroom.lockerpuzzle");
+            PlayerSettings.defaultInterfaceOrientation = UIOrientation.LandscapeLeft;
+            PlayerSettings.allowedAutorotateToPortrait = false;
+            PlayerSettings.allowedAutorotateToPortraitUpsideDown = false;
+            PlayerSettings.allowedAutorotateToLandscapeLeft = true;
+            PlayerSettings.allowedAutorotateToLandscapeRight = true;
+
+            PlayerSettings.SetScriptingBackend(UnityEditor.Build.NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
+            PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
+            PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel24;
+            PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.Android, false);
+            PlayerSettings.SetGraphicsAPIs(BuildTarget.Android, new[] { GraphicsDeviceType.OpenGLES3 });
+            EditorUserBuildSettings.buildAppBundle = false;
+            EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Android, BuildTarget.Android);
+
+            var scenePaths = new List<string> { $"{ScenesRoot}/MainMenu.unity" };
+            for (int s = 1; s <= 20; s++) scenePaths.Add($"{ScenesRoot}/Stage{s}_Room.unity");
+
+            string apkPath = "Builds/MysteryRoom_LockerPuzzle.apk";
+            var opts = new BuildPlayerOptions
+            {
+                scenes = scenePaths.ToArray(),
+                locationPathName = apkPath,
+                target = BuildTarget.Android,
+                options = BuildOptions.None
+            };
+
+            UnityEditor.Build.Reporting.BuildReport report = BuildPipeline.BuildPlayer(opts);
+            if (report.summary.result != UnityEditor.Build.Reporting.BuildResult.Succeeded)
+            {
+                throw new System.Exception($"Android APK build failed: {report.summary.result} (errors: {report.summary.totalErrors})");
+            }
+            Debug.Log($"[MysteryRoomSceneBuilder] Android APK built successfully at {Path.GetFullPath(apkPath)} ({report.summary.totalSize} bytes)");
         }
     }
 }

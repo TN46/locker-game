@@ -12,11 +12,14 @@ namespace MysteryRoomPuzzle
         Paused,
         Inspecting,
         Keypad,
+        WirePuzzle,
+        ClueModal,
+        PuzzleModal,
         StageCompleted
     }
 
     /// <summary>
-    /// Top-level coordinator for game state, scene loading, and stage unlock boundaries (Stages 1-3).
+    /// Top-level coordinator for game state, scene loading, and stage unlock boundaries.
     /// </summary>
     public class GameManager : MonoBehaviour
     {
@@ -63,10 +66,14 @@ namespace MysteryRoomPuzzle
 
         private void SyncStateFromSceneName(string active)
         {
-            if (active.StartsWith("Stage") && active.Length >= 6 && int.TryParse(active.Substring(5, 1), out int parsed))
+            if (active.StartsWith("Stage") && active.EndsWith("_Room"))
             {
-                CurrentStageNumber = Mathf.Clamp(parsed, 1, SaveManager.MaxSupportedStages);
-                SetState(GameState.Playing);
+                string numPart = active.Substring(5, active.Length - 10);
+                if (int.TryParse(numPart, out int parsed))
+                {
+                    CurrentStageNumber = Mathf.Clamp(parsed, 1, SaveManager.MaxSupportedStages);
+                    SetState(GameState.Playing);
+                }
             }
             else if (active == "MainMenu")
             {
@@ -96,7 +103,8 @@ namespace MysteryRoomPuzzle
         {
             if (stageNumber < 1 || stageNumber > SaveManager.MaxSupportedStages)
             {
-                Debug.LogWarning($"Requested unsupported stage {stageNumber}. Only Stages 1-3 exist.");
+                Debug.LogWarning($"Stage {stageNumber} scene is not yet available (playable stages: 1-{SaveManager.MaxSupportedStages}).");
+                UIManager.Instance?.ShowToast($"Stage {stageNumber} is unlocked! Coming in the next update.", false);
                 return;
             }
             if (SaveManager.Instance != null && !SaveManager.Instance.IsStageUnlocked(stageNumber))
@@ -127,6 +135,11 @@ namespace MysteryRoomPuzzle
             {
                 LoadMainMenu();
             }
+        }
+
+        public void ReplayGameFromStageOne()
+        {
+            LoadStage(1);
         }
 
         public void QuitGame()

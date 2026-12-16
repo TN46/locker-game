@@ -28,16 +28,27 @@ namespace MysteryRoomPuzzle.Tests
             Assert.IsNotNull(UIManager.Instance, "UIManager missing in MainMenu");
             Assert.AreEqual(GameState.MainMenu, GameManager.Instance.CurrentState);
 
-            // Verify initial lock progression: Stage 1 unlocked, Stage 2 & 3 locked
+            // Verify initial lock progression: Stage 1 unlocked, Stages 2-20 locked
             Assert.IsTrue(SaveManager.Instance.IsStageUnlocked(1));
-            Assert.IsFalse(SaveManager.Instance.IsStageUnlocked(2));
-            Assert.IsFalse(SaveManager.Instance.IsStageUnlocked(3));
+            for (int s = 2; s <= 20; s++)
+            {
+                Assert.IsFalse(SaveManager.Instance.IsStageUnlocked(s), $"Stage {s} should be locked initially");
+            }
 
-            // Verify Main Menu buttons exist
-            Assert.IsNotNull(GameObject.Find("PlayButton"), "PlayButton missing");
+            // Verify Main Menu buttons exist and Play opens Stage Select with Stages 1-20
+            var playBtnGo = GameObject.Find("PlayButton");
+            Assert.IsNotNull(playBtnGo, "PlayButton missing");
             Assert.IsNotNull(GameObject.Find("SettingsButton"), "SettingsButton missing");
             Assert.IsNotNull(GameObject.Find("ProfileButton"), "ProfileButton missing");
             Assert.IsNotNull(GameObject.Find("ExitButton"), "ExitButton missing");
+
+            playBtnGo.GetComponent<UnityEngine.UI.Button>().onClick.Invoke();
+            yield return null;
+            Assert.IsTrue(GameObject.Find("Stage1Button").GetComponent<UnityEngine.UI.Button>().interactable, "Stage 1 should be interactable");
+            for (int s = 2; s <= 20; s++)
+            {
+                Assert.IsFalse(GameObject.Find($"Stage{s}Button").GetComponent<UnityEngine.UI.Button>().interactable, $"Stage {s} should be locked");
+            }
 
             // Load Stage 1 via GameManager
             GameManager.Instance.LoadStage(1);

@@ -11,8 +11,12 @@ namespace MysteryRoomPuzzle
         public string playerId = "local_player";
         public string playerName = "Detective";
         public int highestUnlockedStage = 1;
-        public bool[] completedStages = new bool[3];
-        public float[] bestCompletionTimes = new float[3];
+        public bool[] completedStages = new bool[20];
+        public float[] bestCompletionTimes = new float[20];
+        public int coinBalance = 0;
+        public bool[] stageRewardsClaimed = new bool[20];
+        public StageRewardData[] stageRewardRecords = new StageRewardData[20];
+        public int totalCluesPurchased = 0;
         public float musicVolume = 0.7f;
         public float sfxVolume = 0.85f;
         public float lookSensitivity = 1.0f;
@@ -118,7 +122,9 @@ namespace MysteryRoomPuzzle
     /// </summary>
     public class SaveManager : MonoBehaviour
     {
-        public const int MaxSupportedStages = 3;
+        public const int MaxSupportedStages = 20;
+        public const int MaxTrackableUnlockStage = 20;
+        public const int MaxRewardStages = 20;
         private const string SaveFileName = "mystery_room_save.json";
         private const string PrefsFallbackKey = "MysteryRoom_SaveJson";
 
@@ -170,20 +176,42 @@ namespace MysteryRoomPuzzle
 
         private void NormalizeData()
         {
-            if (Data.completedStages == null || Data.completedStages.Length < MaxSupportedStages)
+            if (Data.completedStages == null || Data.completedStages.Length < MaxRewardStages)
             {
-                bool[] resized = new bool[MaxSupportedStages];
+                bool[] resized = new bool[MaxRewardStages];
                 if (Data.completedStages != null)
-                    Array.Copy(Data.completedStages, resized, Mathf.Min(Data.completedStages.Length, MaxSupportedStages));
+                    Array.Copy(Data.completedStages, resized, Mathf.Min(Data.completedStages.Length, MaxRewardStages));
                 Data.completedStages = resized;
             }
-            if (Data.bestCompletionTimes == null || Data.bestCompletionTimes.Length < MaxSupportedStages)
+            if (Data.bestCompletionTimes == null || Data.bestCompletionTimes.Length < MaxRewardStages)
             {
-                float[] resized = new float[MaxSupportedStages];
+                float[] resized = new float[MaxRewardStages];
                 if (Data.bestCompletionTimes != null)
-                    Array.Copy(Data.bestCompletionTimes, resized, Mathf.Min(Data.bestCompletionTimes.Length, MaxSupportedStages));
+                    Array.Copy(Data.bestCompletionTimes, resized, Mathf.Min(Data.bestCompletionTimes.Length, MaxRewardStages));
                 Data.bestCompletionTimes = resized;
             }
+            if (Data.stageRewardsClaimed == null || Data.stageRewardsClaimed.Length < MaxRewardStages)
+            {
+                bool[] resized = new bool[MaxRewardStages];
+                if (Data.stageRewardsClaimed != null)
+                    Array.Copy(Data.stageRewardsClaimed, resized, Mathf.Min(Data.stageRewardsClaimed.Length, MaxRewardStages));
+                Data.stageRewardsClaimed = resized;
+            }
+            if (Data.stageRewardRecords == null || Data.stageRewardRecords.Length < MaxRewardStages)
+            {
+                StageRewardData[] resized = new StageRewardData[MaxRewardStages];
+                if (Data.stageRewardRecords != null)
+                    Array.Copy(Data.stageRewardRecords, resized, Mathf.Min(Data.stageRewardRecords.Length, MaxRewardStages));
+                Data.stageRewardRecords = resized;
+            }
+            for (int i = 0; i < MaxRewardStages; i++)
+            {
+                Data.stageRewardRecords[i].stageId = i + 1;
+                if (Data.stageRewardRecords[i].rewardClaimed) Data.stageRewardsClaimed[i] = true;
+                else Data.stageRewardRecords[i].rewardClaimed = Data.stageRewardsClaimed[i];
+            }
+            Data.coinBalance = Mathf.Max(0, Data.coinBalance);
+            Data.totalCluesPurchased = Mathf.Max(0, Data.totalCluesPurchased);
 
             // Completed stages must never cause earlier or unlocked stages to re-lock.
             int impliedUnlocked = 1;
@@ -191,10 +219,10 @@ namespace MysteryRoomPuzzle
             {
                 if (Data.completedStages[i])
                 {
-                    impliedUnlocked = Mathf.Max(impliedUnlocked, Mathf.Min(MaxSupportedStages, i + 2));
+                    impliedUnlocked = Mathf.Max(impliedUnlocked, Mathf.Min(MaxTrackableUnlockStage, i + 2));
                 }
             }
-            Data.highestUnlockedStage = Mathf.Clamp(Mathf.Max(Data.highestUnlockedStage, impliedUnlocked), 1, MaxSupportedStages);
+            Data.highestUnlockedStage = Mathf.Clamp(Mathf.Max(Data.highestUnlockedStage, impliedUnlocked), 1, MaxTrackableUnlockStage);
         }
 
         public void Save()
@@ -218,7 +246,7 @@ namespace MysteryRoomPuzzle
 
         public bool IsStageUnlocked(int stageNumber)
         {
-            if (stageNumber < 1 || stageNumber > MaxSupportedStages) return false;
+            if (stageNumber < 1 || stageNumber > MaxTrackableUnlockStage) return false;
             if (stageNumber == 1) return true;
             if (IsStageCompleted(stageNumber) || IsStageCompleted(stageNumber - 1)) return true;
             return stageNumber <= Data.highestUnlockedStage;
@@ -241,11 +269,62 @@ namespace MysteryRoomPuzzle
                 Data.bestCompletionTimes[idx] = elapsedSeconds;
             }
 
-            if (stageNumber < MaxSupportedStages)
+            if (stageNumber < MaxTrackableUnlockStage)
             {
                 Data.highestUnlockedStage = Mathf.Max(Data.highestUnlockedStage, stageNumber + 1);
             }
             Save();
+        }
+
+        public int GetCoinBalance()
+        {
+            return Data != null ? Mathf.Max(0, Data.coinBalance) : 0;
+        }
+
+        public bool IsStageRewardClaimed(int stageNumber)
+        {
+            int idx = stageNumber - 1;
+            if (Data == null || idx < 0 || idx >= MaxRewardStages) return false;
+            return Data.stageRewardsClaimed[idx] || Data.stageRewardRecords[idx].rewardClaimed;
+        }
+
+        /// <summary>
+        /// Atomically claims the coin reward for a stage once and saves immediately.
+        /// Returns false if already claimed or invalid stage ID.
+        /// </summary>
+        public bool TryClaimStageReward(int stageNumber, int rewardAmount)
+        {
+            int idx = stageNumber - 1;
+            if (Data == null || idx < 0 || idx >= MaxRewardStages || rewardAmount <= 0) return false;
+            if (IsStageRewardClaimed(stageNumber)) return false;
+
+            Data.stageRewardsClaimed[idx] = true;
+            Data.stageRewardRecords[idx].stageId = stageNumber;
+            Data.stageRewardRecords[idx].rewardClaimed = true;
+            Data.coinBalance = Mathf.Max(0, Data.coinBalance) + rewardAmount;
+            Save();
+            return true;
+        }
+
+        public bool TrySpendCoins(int cost, int stageNumber = 0, string purchasedClueText = null)
+        {
+            if (Data == null || cost <= 0) return false;
+            if (Data.coinBalance < cost) return false;
+
+            Data.coinBalance -= cost;
+            Data.totalCluesPurchased++;
+            int idx = stageNumber - 1;
+            if (idx >= 0 && idx < MaxRewardStages)
+            {
+                Data.stageRewardRecords[idx].stageId = stageNumber;
+                Data.stageRewardRecords[idx].cluePurchasesCount++;
+                if (!string.IsNullOrEmpty(purchasedClueText))
+                {
+                    Data.stageRewardRecords[idx].lastPurchasedClue = purchasedClueText;
+                }
+            }
+            Save();
+            return true;
         }
 
         public void SetSettings(float musicVol, float sfxVol, float lookSens)
@@ -281,13 +360,19 @@ namespace MysteryRoomPuzzle
             if (remote != null)
             {
                 // Merge monotonically so completed stages are never lost
-                for (int i = 0; i < MaxSupportedStages; i++)
+                for (int i = 0; i < MaxRewardStages; i++)
                 {
                     if (remote.completedStages != null && i < remote.completedStages.Length && remote.completedStages[i])
                     {
                         Data.completedStages[i] = true;
                     }
+                    if (remote.stageRewardsClaimed != null && i < remote.stageRewardsClaimed.Length && remote.stageRewardsClaimed[i])
+                    {
+                        Data.stageRewardsClaimed[i] = true;
+                        Data.stageRewardRecords[i].rewardClaimed = true;
+                    }
                 }
+                Data.coinBalance = Mathf.Max(Data.coinBalance, remote.coinBalance);
                 Data.highestUnlockedStage = Mathf.Max(Data.highestUnlockedStage, remote.highestUnlockedStage);
                 Save();
             }

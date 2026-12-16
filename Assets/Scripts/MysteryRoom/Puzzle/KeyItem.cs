@@ -13,14 +13,24 @@ namespace MysteryRoomPuzzle
         [SerializeField] private Sprite keyIcon;
         [SerializeField] private Color keyTint = Color.white;
         [SerializeField] private bool gentleGlint = true;
+        [SerializeField] private bool isRevealed = true;
+        [SerializeField] private string pickupNotification = "";
 
         private bool collected;
         private float glintPhase;
 
         public string KeyId => keyId;
-        public override string ActionLabel => $"Pick Up {objectName}";
+        public bool IsRevealed => isRevealed;
+        public override string ActionLabel => isRevealed ? $"Pick Up {objectName}" : "";
 
-        public void ConfigureKey(string id, string displayName, string description, Sprite icon, Color tint, float interactDist = 3.2f)
+        protected override void Awake()
+        {
+            base.Awake();
+            ApplyVisibility(isRevealed);
+        }
+
+        public void ConfigureKey(string id, string displayName, string description, Sprite icon, Color tint,
+            float interactDist = 3.2f, bool startRevealed = true, string customToast = "")
         {
             keyId = id;
             objectName = displayName;
@@ -30,11 +40,32 @@ namespace MysteryRoomPuzzle
             keyTint = tint;
             canInspect = false;
             maxInteractDistance = interactDist;
+            pickupNotification = customToast;
+            SetRevealed(startRevealed);
+        }
+
+        public void SetRevealed(bool revealed)
+        {
+            isRevealed = revealed;
+            ApplyVisibility(revealed);
+        }
+
+        private void ApplyVisibility(bool visible)
+        {
+            bool enable = visible && !collected;
+            foreach (Renderer r in GetComponentsInChildren<Renderer>(true))
+            {
+                r.enabled = enable;
+            }
+            foreach (Collider c in GetComponentsInChildren<Collider>(true))
+            {
+                c.enabled = enable;
+            }
         }
 
         private void Update()
         {
-            if (collected || !gentleGlint) return;
+            if (collected || !isRevealed || !gentleGlint) return;
             glintPhase += Time.deltaTime * 2.2f;
             float pulse = 0.04f + 0.06f * (0.5f + 0.5f * Mathf.Sin(glintPhase));
             ApplyHighlight(keyTint * pulse);
@@ -42,7 +73,7 @@ namespace MysteryRoomPuzzle
 
         public override void Interact(InteractionManager manager)
         {
-            if (collected) return;
+            if (!isRevealed || collected) return;
             if (InventoryManager.Instance == null) return;
 
             KeyData data = new KeyData
@@ -61,7 +92,8 @@ namespace MysteryRoomPuzzle
                 if (AudioManager.Instance != null) AudioManager.Instance.PlaySfx(SfxType.PickupKey);
                 if (UIManager.Instance != null)
                 {
-                    UIManager.Instance.ShowToast($"Collected: {objectName}", false);
+                    string msg = string.IsNullOrEmpty(pickupNotification) ? $"Collected: {objectName}" : pickupNotification;
+                    UIManager.Instance.ShowToast(msg, false);
                 }
                 StartCoroutine(PickupAnimationRoutine());
             }

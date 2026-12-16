@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd24fcd2e65efc64fad2f48df49dde53, type: 3}
+  m_Name: Stage12Config
+  m_EditorClassIdentifier: MysteryRoom.Runtime::MysteryRoomPuzzle.StageConfig
+  stageNumber: 12
+  stageTitle: Stage 12 - Shadow & Light
+  sceneName: Stage12_Room
+  puzzleType: 1
+  requiredKeyIds: []
+  keyholeMappings: []
+  targetPassword: 4826
+  objectiveText: 
+  hintText: Collect & switch ON the flashlight, then align the 3 objects to reveal the code.
+  completionMessage: Stage 12 Cleared! Stage 13 is now unlocked.

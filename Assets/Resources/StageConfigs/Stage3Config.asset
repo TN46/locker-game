@@ -29,4 +29,4 @@ MonoBehaviour:
   targetPassword: 
   objectiveText: Discover BOTH hidden keys (bookshelf & ceiling fan) and unlock both keyholes!
   hintText: Fan Key unlocks the TOP keyhole. Bookshelf Key unlocks the BOTTOM keyhole.
-  completionMessage: All three currently available stages are completed!
+  completionMessage: Stage 3 Cleared! Stage 4 is now unlocked.

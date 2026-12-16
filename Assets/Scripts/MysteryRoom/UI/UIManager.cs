@@ -23,7 +23,9 @@ namespace MysteryRoomPuzzle
         [SerializeField] private GameObject profilePanel;
         [SerializeField] private GameObject inspectPanel;
         [SerializeField] private GameObject keypadPanel;
+        [SerializeField] private GameObject wirePuzzlePanel;
         [SerializeField] private GameObject stageCompletePanel;
+        [SerializeField] private GameObject finalVictoryPanel;
 
         [Header("Main Menu Buttons")]
         [SerializeField] private UnityEngine.UI.Button playButton;
@@ -32,10 +34,10 @@ namespace MysteryRoomPuzzle
         [SerializeField] private UnityEngine.UI.Button exitButton;
 
         [Header("Stage Select UI")]
-        [SerializeField] private UnityEngine.UI.Button[] stageButtons = new UnityEngine.UI.Button[3];
-        [SerializeField] private GameObject[] stageLockOverlays = new GameObject[3];
-        [SerializeField] private GameObject[] stageCompletedBadges = new GameObject[3];
-        [SerializeField] private TextMeshProUGUI[] stageStatusTexts = new TextMeshProUGUI[3];
+        [SerializeField] private UnityEngine.UI.Button[] stageButtons = new UnityEngine.UI.Button[20];
+        [SerializeField] private GameObject[] stageLockOverlays = new GameObject[20];
+        [SerializeField] private GameObject[] stageCompletedBadges = new GameObject[20];
+        [SerializeField] private TextMeshProUGUI[] stageStatusTexts = new TextMeshProUGUI[20];
         [SerializeField] private UnityEngine.UI.Button stageSelectBackButton;
 
         [Header("HUD Elements")]
@@ -47,12 +49,20 @@ namespace MysteryRoomPuzzle
         [SerializeField] private GameObject inventoryDrawer;
         [SerializeField] private Transform inventorySlotsRoot;
         [SerializeField] private UnityEngine.UI.Button hintButton;
+        [SerializeField] private UnityEngine.UI.Button clueButton;
         [SerializeField] private UnityEngine.UI.Button pauseButton;
         [SerializeField] private UnityEngine.UI.Button hudSettingsButton;
         [SerializeField] private MobileJoystick mobileJoystick;
         [SerializeField] private GameObject toastBanner;
         [SerializeField] private UnityEngine.UI.Image toastBackground;
         [SerializeField] private TextMeshProUGUI toastText;
+
+        [Header("Coin & Clue System UI")]
+        [SerializeField] private CoinCounterUI coinCounterUI;
+        [SerializeField] private CluePurchaseUI cluePurchaseUI;
+        [SerializeField] private RectTransform coinFlightLayer;
+        [SerializeField] private Sprite coinIconSprite;
+        [SerializeField] private TextMeshProUGUI completeCoinRewardText;
 
         [Header("Inspect UI")]
         [SerializeField] private TextMeshProUGUI inspectTitleText;
@@ -98,17 +108,37 @@ namespace MysteryRoomPuzzle
         [SerializeField] private UnityEngine.UI.Button replayStageButton;
         [SerializeField] private UnityEngine.UI.Button completeMainMenuButton;
 
+        [Header("Wire Puzzle UI (Stage 9)")]
+        [SerializeField] private TextMeshProUGUI wireStatusText;
+        [SerializeField] private TextMeshProUGUI wireSequenceText;
+        [SerializeField] private UnityEngine.UI.Button wireGreenButton;
+        [SerializeField] private UnityEngine.UI.Button wireRedButton;
+        [SerializeField] private UnityEngine.UI.Button wireBlueButton;
+        [SerializeField] private UnityEngine.UI.Button wireResetButton;
+        [SerializeField] private UnityEngine.UI.Button wireCloseButton;
+
+        [Header("Final Victory UI (Stage 20)")]
+        [SerializeField] private RectTransform[] victoryStageIcons = new RectTransform[20];
+        [SerializeField] private TextMeshProUGUI victoryCoinsText;
+        [SerializeField] private RectTransform victoryConfettiRoot;
+        [SerializeField] private UnityEngine.UI.Button victoryReplayButton;
+        [SerializeField] private UnityEngine.UI.Button victoryMainMenuButton;
+
         [Header("Inventory Slot Styling")]
         [SerializeField] private Sprite defaultKeyIcon;
 
         private readonly List<GameObject> spawnedInventorySlots = new List<GameObject>();
         private PasswordLockController activePasswordLock;
+        private WirePuzzleController activeWirePuzzle;
         private string keypadBuffer = "";
         private Coroutine toastCoroutine;
+        private Coroutine confettiCoroutine;
         private bool settingsOpenedFromPause;
         private bool inventoryExpanded = true;
 
         public MobileJoystick Joystick => mobileJoystick;
+        public CoinCounterUI CoinCounter => coinCounterUI;
+        public CluePurchaseUI CluePopup => cluePurchaseUI;
 
         private void Awake()
         {
@@ -172,7 +202,8 @@ namespace MysteryRoomPuzzle
 
             BindClick(interactButton, () => InteractionManager.Instance?.TriggerCurrentInteraction());
             BindClick(inventoryToggleButton, ToggleInventoryDrawer);
-            BindClick(hintButton, OnHintClicked);
+            if (hintButton != null) hintButton.gameObject.SetActive(false);
+            BindClick(clueButton, () => cluePurchaseUI?.OpenConfirmation());
             BindClick(pauseButton, OpenPause);
             BindClick(hudSettingsButton, () => OpenSettings(false));
 
@@ -221,6 +252,15 @@ namespace MysteryRoomPuzzle
             });
             BindClick(replayStageButton, () => GameManager.Instance?.RestartCurrentStage());
             BindClick(completeMainMenuButton, () => GameManager.Instance?.LoadMainMenu());
+
+            BindClick(wireGreenButton, () => OnWireButtonClicked("Green"));
+            BindClick(wireRedButton, () => OnWireButtonClicked("Red"));
+            BindClick(wireBlueButton, () => OnWireButtonClicked("Blue"));
+            BindClick(wireResetButton, OnWireResetClicked);
+            BindClick(wireCloseButton, CloseWirePuzzlePanel);
+
+            BindClick(victoryReplayButton, () => GameManager.Instance?.ReplayGameFromStageOne());
+            BindClick(victoryMainMenuButton, () => GameManager.Instance?.LoadMainMenu());
         }
 
         private static void BindClick(UnityEngine.UI.Button btn, UnityEngine.Events.UnityAction action)
@@ -238,7 +278,7 @@ namespace MysteryRoomPuzzle
         {
             if (stage == null || stage.Config == null) return;
             if (stageHeaderText != null) stageHeaderText.text = stage.Config.stageTitle;
-            if (objectiveText != null) objectiveText.text = stage.Config.objectiveText;
+            if (objectiveText != null) objectiveText.gameObject.SetActive(false);
             ShowRootContext(false);
         }
 
@@ -252,8 +292,11 @@ namespace MysteryRoomPuzzle
             SetActiveSafe(profilePanel, false);
             SetActiveSafe(inspectPanel, false);
             SetActiveSafe(keypadPanel, false);
+            SetActiveSafe(wirePuzzlePanel, false);
             SetActiveSafe(stageCompletePanel, false);
+            SetActiveSafe(finalVictoryPanel, false);
             SetActiveSafe(toastBanner, false);
+            if (cluePurchaseUI != null) cluePurchaseUI.HideAll();
             if (inventoryDrawer != null) inventoryDrawer.SetActive(inventoryExpanded);
         }
 
@@ -441,10 +484,65 @@ namespace MysteryRoomPuzzle
             SetActiveSafe(keypadPanel, true);
             if (keypadFeedbackText != null)
             {
-                keypadFeedbackText.text = $"Locker Clue: {passwordLock.DisplayMask}";
+                keypadFeedbackText.text = passwordLock.PromptLabel;
                 keypadFeedbackText.color = Palette.PewterText;
             }
             RefreshKeypadReadout();
+        }
+
+        public void ShowWirePuzzlePanel(WirePuzzleController wirePuzzle)
+        {
+            activeWirePuzzle = wirePuzzle;
+            SetActiveSafe(wirePuzzlePanel, true);
+            RefreshWirePanelUI("Connect wires in order (1 → 2 → 3)", Palette.PewterText);
+        }
+
+        public void CloseWirePuzzlePanel()
+        {
+            SetActiveSafe(wirePuzzlePanel, false);
+            activeWirePuzzle = null;
+            if (GameManager.Instance != null && GameManager.Instance.CurrentState == GameState.WirePuzzle)
+            {
+                GameManager.Instance.SetState(GameState.Playing);
+            }
+        }
+
+        private void OnWireButtonClicked(string colorName)
+        {
+            if (activeWirePuzzle == null) return;
+            bool ok = activeWirePuzzle.TryConnectWire(colorName, out string feedback, out bool wrongOrder);
+            RefreshWirePanelUI(feedback, ok ? (activeWirePuzzle.IsPowerActivated ? Palette.EmeraldSuccess : Palette.BrassHighlight) : Palette.CrimsonAlert);
+            if (wrongOrder)
+            {
+                ShowToast(feedback, true);
+            }
+            else if (activeWirePuzzle.IsPowerActivated)
+            {
+                ShowToast(feedback, false);
+                CloseWirePuzzlePanel();
+            }
+        }
+
+        private void OnWireResetClicked()
+        {
+            if (activeWirePuzzle == null) return;
+            activeWirePuzzle.ResetConnections();
+            RefreshWirePanelUI("Connections reset. Select wire 1.", Palette.PewterText);
+        }
+
+        private void RefreshWirePanelUI(string status, Color col)
+        {
+            if (wireStatusText != null)
+            {
+                wireStatusText.text = status;
+                wireStatusText.color = col;
+            }
+            if (wireSequenceText != null && activeWirePuzzle != null)
+            {
+                wireSequenceText.text = activeWirePuzzle.ConnectedSequence.Count == 0
+                    ? "Connected: None"
+                    : "Connected: " + string.Join(" → ", activeWirePuzzle.ConnectedSequence);
+            }
         }
 
         public void CloseKeypadPanel()
@@ -579,7 +677,10 @@ namespace MysteryRoomPuzzle
             }
             if (profileSummaryText != null)
             {
-                profileSummaryText.text = $"Completed Stages: {doneCount} / {SaveManager.MaxSupportedStages}\nHighest Unlocked: Stage {d.highestUnlockedStage}";
+                string nextNote = d.highestUnlockedStage > SaveManager.MaxSupportedStages
+                    ? $"Stage {d.highestUnlockedStage} (Unlocked!)"
+                    : $"Stage {d.highestUnlockedStage}";
+                profileSummaryText.text = $"Completed Stages: {doneCount} / {SaveManager.MaxSupportedStages}\nHighest Unlocked: {nextNote}\nGold Coins: {d.coinBalance}";
             }
             if (cloudStatusText != null)
             {
@@ -587,22 +688,106 @@ namespace MysteryRoomPuzzle
             }
         }
 
-        public void ShowStageCompleted(StageConfig config, float elapsedSeconds, int hintsUsed)
+        public void PlayCoinRewardFlight(Vector3 worldOrigin, int coinAmount)
+        {
+            if (coinFlightLayer == null || !gameObject.activeInHierarchy) return;
+            StartCoroutine(CoinRewardFlightRoutine(worldOrigin, coinAmount));
+        }
+
+        private IEnumerator CoinRewardFlightRoutine(Vector3 worldOrigin, int coinAmount)
+        {
+            Vector3 startScreen = new Vector3(Screen.width * 0.5f, Screen.height * 0.48f, 0f);
+            Camera cam = Camera.main;
+            if (cam != null)
+            {
+                Vector3 projected = cam.WorldToScreenPoint(worldOrigin);
+                if (projected.z > 0.05f) startScreen = projected;
+            }
+
+            Vector3 targetScreen = new Vector3(Screen.width - 110f, Screen.height - 46f, 0f);
+            if (coinCounterUI != null && coinCounterUI.IconTargetRect != null)
+            {
+                targetScreen = RectTransformUtility.WorldToScreenPoint(null, coinCounterUI.IconTargetRect.position);
+            }
+
+            const int flyingCount = 10;
+            for (int i = 0; i < flyingCount; i++)
+            {
+                Vector3 jitter = startScreen + new Vector3(Random.Range(-55f, 55f), Random.Range(-40f, 40f), 0f);
+                StartCoroutine(SingleFlyingCoinRoutine(jitter, targetScreen, i * 0.045f));
+            }
+            yield return new WaitForSecondsRealtime(0.85f);
+        }
+
+        private IEnumerator SingleFlyingCoinRoutine(Vector3 startScreen, Vector3 targetScreen, float delay)
+        {
+            if (delay > 0f) yield return new WaitForSecondsRealtime(delay);
+
+            GameObject go = new GameObject("FlyingCoin", typeof(RectTransform));
+            go.transform.SetParent(coinFlightLayer, false);
+            RectTransform rt = go.GetComponent<RectTransform>();
+            rt.sizeDelta = new Vector2(44f, 44f);
+            UnityEngine.UI.Image img = go.AddComponent<UnityEngine.UI.Image>();
+            img.sprite = coinIconSprite;
+            img.color = Palette.BrassHighlight;
+            img.preserveAspect = true;
+            img.raycastTarget = false;
+
+            RectTransform layerRt = coinFlightLayer;
+            Vector2 localStart = Vector2.zero;
+            Vector2 localTarget = new Vector2(820f, 460f);
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(layerRt, startScreen, null, out localStart);
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(layerRt, targetScreen, null, out localTarget);
+            Vector2 control = (localStart + localTarget) * 0.5f + new Vector2(Random.Range(-110f, 110f), Random.Range(90f, 180f));
+
+            const float duration = 0.62f;
+            float elapsed = 0f;
+            while (elapsed < duration && go != null)
+            {
+                elapsed += Time.unscaledDeltaTime;
+                float u = Mathf.Clamp01(elapsed / duration);
+                float ease = u * u * (3f - 2f * u);
+                Vector2 ab = Vector2.Lerp(localStart, control, ease);
+                Vector2 bc = Vector2.Lerp(control, localTarget, ease);
+                rt.anchoredPosition = Vector2.Lerp(ab, bc, ease);
+                rt.localScale = Vector3.one * Mathf.Lerp(1.1f, 0.72f, ease);
+                yield return null;
+            }
+            if (go != null) Destroy(go);
+        }
+
+        public void ShowStageCompleted(StageConfig config, float elapsedSeconds, int hintsUsed, int coinsAwarded = 0)
         {
             SetActiveSafe(hudPanel, false);
             SetActiveSafe(inspectPanel, false);
             SetActiveSafe(keypadPanel, false);
-            SetActiveSafe(stageCompletePanel, true);
+            SetActiveSafe(wirePuzzlePanel, false);
+            if (cluePurchaseUI != null) cluePurchaseUI.HideAll();
 
             int stageNum = config != null ? config.stageNumber : 1;
+            if (stageNum >= SaveManager.MaxSupportedStages && finalVictoryPanel != null)
+            {
+                ShowFinalVictoryScreen();
+                return;
+            }
+
+            SetActiveSafe(stageCompletePanel, true);
             bool hasNext = stageNum < SaveManager.MaxSupportedStages;
 
             if (completeTitleText != null) completeTitleText.text = $"STAGE {stageNum} COMPLETED!";
             if (completeMessageText != null)
             {
-                completeMessageText.text = hasNext
-                    ? (config != null ? config.completionMessage : $"Stage {stageNum + 1} Unlocked!")
-                    : "All three currently available stages are completed! Stay tuned for future updates.";
+                completeMessageText.text = config != null
+                    ? config.completionMessage
+                    : (hasNext ? $"Stage {stageNum + 1} Unlocked!" : "All Stages Completed!");
+            }
+
+            if (completeCoinRewardText != null)
+            {
+                completeCoinRewardText.text = coinsAwarded > 0
+                    ? $"+{coinsAwarded} GOLD COINS REWARDED!"
+                    : "50 Coin Locker Reward Already Claimed (Replay)";
+                completeCoinRewardText.color = coinsAwarded > 0 ? Palette.BrassHighlight : Palette.PewterText;
             }
 
             int mins = Mathf.FloorToInt(elapsedSeconds / 60f);
@@ -616,6 +801,79 @@ namespace MysteryRoomPuzzle
             if (nextStageButtonLabel != null && hasNext) nextStageButtonLabel.text = $"NEXT: STAGE {stageNum + 1}";
 
             StartCoroutine(AnimateRewardStarsRoutine(hintsUsed));
+        }
+
+        private void ShowFinalVictoryScreen()
+        {
+            SetActiveSafe(stageCompletePanel, false);
+            SetActiveSafe(finalVictoryPanel, true);
+
+            if (victoryCoinsText != null)
+            {
+                int coins = CoinManager.Instance != null ? CoinManager.Instance.Balance : (SaveManager.Instance != null ? SaveManager.Instance.GetCoinBalance() : 0);
+                victoryCoinsText.text = $"Total Gold Coins: {coins}";
+            }
+
+            for (int i = 0; i < victoryStageIcons.Length; i++)
+            {
+                if (victoryStageIcons[i] == null) continue;
+                bool done = SaveManager.Instance == null || SaveManager.Instance.IsStageCompleted(i + 1);
+                UnityEngine.UI.Image img = victoryStageIcons[i].GetComponent<UnityEngine.UI.Image>();
+                if (img != null) img.color = done ? Palette.BrassAccent : Palette.SlateSurface;
+            }
+
+            if (victoryConfettiRoot != null)
+            {
+                if (confettiCoroutine != null) StopCoroutine(confettiCoroutine);
+                confettiCoroutine = StartCoroutine(AnimateVictoryConfettiRoutine());
+            }
+        }
+
+        private IEnumerator AnimateVictoryConfettiRoutine()
+        {
+            List<RectTransform> pieces = new List<RectTransform>();
+            List<float> speeds = new List<float>();
+            List<float> sways = new List<float>();
+            Color[] confettiColors = { Palette.BrassAccent, Palette.EmeraldSuccess, Palette.BookRed, Palette.WireBlue, Palette.IvoryText };
+
+            for (int i = victoryConfettiRoot.childCount - 1; i >= 0; i--)
+            {
+                Destroy(victoryConfettiRoot.GetChild(i).gameObject);
+            }
+
+            for (int i = 0; i < 36; i++)
+            {
+                GameObject p = new GameObject($"Confetti_{i}", typeof(RectTransform));
+                p.transform.SetParent(victoryConfettiRoot, false);
+                RectTransform rt = p.GetComponent<RectTransform>();
+                rt.sizeDelta = new Vector2(Random.Range(10f, 18f), Random.Range(16f, 26f));
+                rt.anchoredPosition = new Vector2(Random.Range(-860f, 860f), Random.Range(-420f, 540f));
+                UnityEngine.UI.Image img = p.AddComponent<UnityEngine.UI.Image>();
+                img.color = confettiColors[i % confettiColors.Length];
+                img.raycastTarget = false;
+                pieces.Add(rt);
+                speeds.Add(Random.Range(140f, 290f));
+                sways.Add(Random.Range(1.5f, 4.0f));
+            }
+
+            float elapsed = 0f;
+            while (finalVictoryPanel != null && finalVictoryPanel.activeInHierarchy)
+            {
+                float dt = Time.unscaledDeltaTime;
+                elapsed += dt;
+                for (int i = 0; i < pieces.Count; i++)
+                {
+                    RectTransform rt = pieces[i];
+                    if (rt == null) continue;
+                    Vector2 pos = rt.anchoredPosition;
+                    pos.y -= speeds[i] * dt;
+                    pos.x += Mathf.Sin(elapsed * sways[i] + i) * 60f * dt;
+                    if (pos.y < -560f) pos.y = 560f;
+                    rt.anchoredPosition = pos;
+                    rt.Rotate(0f, 0f, 140f * dt);
+                }
+                yield return null;
+            }
         }
 
         private IEnumerator AnimateRewardStarsRoutine(int hintsUsed)

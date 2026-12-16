@@ -18,13 +18,17 @@ namespace MysteryRoomPuzzle
         [SerializeField] private float openDuration = 1.05f;
         [SerializeField] private List<KeyholeController> keyholes = new List<KeyholeController>();
         [SerializeField] private PasswordLockController passwordLock;
+        [SerializeField] private bool externalMechanismLock;
+        [SerializeField] private string externalLockMessage = "Complete the room mechanism first to unlock this locker!";
 
         private bool isUnlocked;
         private bool isOpen;
+        private bool externalMechanismSolved;
 
         public bool IsUnlocked => isUnlocked;
         public bool IsOpen => isOpen;
-        public override string ActionLabel => isOpen ? "Locker Open" : (puzzleMode == PuzzleType.Password ? "Enter Password" : "Inspect Locker");
+        public bool IsExternalMechanismSolved => externalMechanismSolved;
+        public override string ActionLabel => isOpen ? "Locker Open" : (externalMechanismLock ? (externalMechanismSolved ? "Open Unlocked Locker" : "Locked (Mechanism)") : (puzzleMode == PuzzleType.Password ? "Enter Password" : "Inspect Locker"));
 
         public event Action OnLockerOpened;
 
@@ -39,11 +43,35 @@ namespace MysteryRoomPuzzle
             maxInteractDistance = 3.4f;
         }
 
+        public void ConfigureExternalLock(string lockedMsg)
+        {
+            externalMechanismLock = true;
+            externalMechanismSolved = false;
+            if (!string.IsNullOrEmpty(lockedMsg)) externalLockMessage = lockedMsg;
+        }
+
+        public void SetExternalMechanismSolved(bool solved)
+        {
+            externalMechanismSolved = solved;
+        }
+
         public override void Interact(InteractionManager manager)
         {
             if (isOpen)
             {
                 UIManager.Instance?.ShowToast("The locker is open!", false);
+                return;
+            }
+
+            if (externalMechanismLock)
+            {
+                if (!externalMechanismSolved)
+                {
+                    AudioManager.Instance?.PlaySfx(SfxType.WrongAction);
+                    UIManager.Instance?.ShowToast(externalLockMessage, true);
+                    return;
+                }
+                UnlockAndOpen();
                 return;
             }
 

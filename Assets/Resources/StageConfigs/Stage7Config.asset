@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd24fcd2e65efc64fad2f48df49dde53, type: 3}
+  m_Name: Stage7Config
+  m_EditorClassIdentifier: MysteryRoom.Runtime::MysteryRoomPuzzle.StageConfig
+  stageNumber: 7
+  stageTitle: Stage 7 - Book Order Library
+  sceneName: Stage7_Room
+  puzzleType: 1
+  requiredKeyIds: []
+  keyholeMappings: []
+  targetPassword: 9247
+  objectiveText: Inspect the colorful numbered books and clue paper on the table to unlock the keypad.
+  hintText: Check all 4 numbered books on the bookshelf and read the order clue on the table.
+  completionMessage: Stage 7 Cleared! Stage 8 is now unlocked.

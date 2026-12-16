@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd24fcd2e65efc64fad2f48df49dde53, type: 3}
+  m_Name: Stage6Config
+  m_EditorClassIdentifier: MysteryRoom.Runtime::MysteryRoomPuzzle.StageConfig
+  stageNumber: 6
+  stageTitle: Stage 6 - Turn The Fan Room
+  sceneName: Stage6_Room
+  puzzleType: 0
+  requiredKeyIds:
+  - key_stage6_fan
+  keyholeMappings:
+  - keyholeId: top_keyhole
+    slotLabel: Top Keyhole
+    requiredKeyId: key_stage6_fan
+  targetPassword: 
+  objectiveText: Find a way to turn ON the ceiling fan, collect the dropped key, and unlock the locker.
+  hintText: Locate the wall-mounted fan switch and turn the ceiling fan ON.
+  completionMessage: Stage 6 Cleared! Stage 7 is now unlocked.

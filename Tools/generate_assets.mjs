@@ -835,3 +835,451 @@ genKeyIcon('icon_key_brass.png', 208, 146, 78);
   knob.fillCircle(64, 64, 42, 242, 236, 225, 240);
   savePng(path.join(ICONS_DIR, 'icon_joystick_knob.png'), 128, 128, knob.buf);
 }
+
+// ---------------------------------------------------------------------------
+// 14. Stage 5-10 Props (WallClock, WallSwitch, WallMirror, WireTerminalBox, IceBlock, Matchbox, Candle, CandleFlame, FinalReward)
+// ---------------------------------------------------------------------------
+{
+  const m = new ObjBuilder('WallClock');
+  // Outer wooden/brass circular casing oriented along +Z
+  for (let i = 0; i < 24; i++) {
+    const a = (i / 24) * Math.PI * 2;
+    const x = Math.cos(a) * 0.42;
+    const y = Math.sin(a) * 0.42;
+    m.addBox('WoodDark', x, y, 0, 0.125, 0.06, 0.09, 0, 0, a + Math.PI / 2);
+    const bx = Math.cos(a) * 0.37;
+    const by = Math.sin(a) * 0.37;
+    m.addBox('BrassAccent', bx, by, 0.02, 0.10, 0.025, 0.06, 0, 0, a + Math.PI / 2);
+  }
+  // White/cream dial backing plate
+  m.addCylinderZ('PaperNote', 0, 0, -0.02, 0.015, 0.37, 24);
+  // 12 Hour ticks
+  for (let h = 0; h < 12; h++) {
+    const a = (h / 12) * Math.PI * 2;
+    const tx = -Math.sin(a) * 0.30;
+    const ty = Math.cos(a) * 0.30;
+    m.addBox('LockerInterior', tx, ty, 0.024, (h % 3 === 0) ? 0.022 : 0.012, (h % 3 === 0) ? 0.055 : 0.032, 0.012, 0, 0, a);
+  }
+  // Center pin
+  m.addCylinderZ('BrassAccent', 0, 0, 0.015, 0.045, 0.022, 12);
+  // Hour hand (08:35 -> 257.5 deg) & Minute hand (35 min -> 210 deg)
+  const hourAngle = (8.5833 / 12) * Math.PI * 2;
+  const minAngle = (35 / 60) * Math.PI * 2;
+  m.addBox('LockerInterior', -Math.sin(hourAngle) * 0.095, Math.cos(hourAngle) * 0.095, 0.028, 0.024, 0.19, 0.012, 0, 0, hourAngle);
+  m.addBox('LockerInterior', -Math.sin(minAngle) * 0.135, Math.cos(minAngle) * 0.135, 0.036, 0.016, 0.27, 0.010, 0, 0, minAngle);
+  m.save();
+}
+
+{
+  const m = new ObjBuilder('WallSwitch');
+  m.addBox('LockerTrim', 0, 0, 0, 0.14, 0.22, 0.025);
+  m.addBox('BrassAccent', 0, 0.04, 0.020, 0.055, 0.065, 0.025, 0.25, 0, 0);
+  m.addBox('LockerInterior', 0, -0.055, 0.015, 0.03, 0.03, 0.012);
+  m.save();
+}
+
+{
+  const m = new ObjBuilder('WallMirror');
+  // Ornate rectangular mirror frame + reflective inner glass
+  m.addBox('WoodDark', 0, 0.72, 0, 1.36, 0.08, 0.06);
+  m.addBox('WoodDark', 0, -0.72, 0, 1.36, 0.08, 0.06);
+  m.addBox('WoodDark', -0.64, 0, 0, 0.08, 1.44, 0.06);
+  m.addBox('WoodDark', 0.64, 0, 0, 0.08, 1.44, 0.06);
+  m.addBox('BrassAccent', 0, 0.67, 0.018, 1.24, 0.025, 0.03);
+  m.addBox('BrassAccent', 0, -0.67, 0.018, 1.24, 0.025, 0.03);
+  m.addBox('MirrorGlass', 0, 0, -0.005, 1.20, 1.32, 0.02);
+  m.save();
+}
+
+{
+  const m = new ObjBuilder('WireTerminalBox');
+  // Electronic workbench junction panel + battery block + 3 terminals
+  m.addBox('LockerTrim', 0, 0.035, 0, 0.72, 0.07, 0.42);
+  // Battery pack on right
+  m.addBox('LockerSteel', 0.24, 0.13, 0, 0.18, 0.14, 0.24);
+  m.addBox('BrassAccent', 0.20, 0.21, 0.05, 0.03, 0.03, 0.03);
+  m.addBox('BrassAccent', 0.28, 0.21, -0.05, 0.03, 0.03, 0.03);
+  // 3 terminal posts on left/front + 3 colored wire strips + LED dome
+  const wireMats = ['WireGreen', 'WireRed', 'WireBlue'];
+  for (let i = 0; i < 3; i++) {
+    const x = -0.22 + i * 0.14;
+    m.addBox('BrassAccent', x, 0.085, 0.10, 0.05, 0.035, 0.05);
+    m.addBox('BrassAccent', x, 0.085, -0.10, 0.05, 0.035, 0.05);
+    m.addBox(wireMats[i], x, 0.082, 0.0, 0.022, 0.018, 0.18);
+  }
+  m.addLathe('LedIndicator', [[0.022, 0.20], [0.022, 0.22], [0.012, 0.235], [0.001, 0.24]], 14, 0.24, 0, 0);
+  m.save();
+}
+
+{
+  const m = new ObjBuilder('IceBlock');
+  // Faceted translucent crystal block sitting on table/pedestal
+  m.addBox('IceCrystal', 0, 0.19, 0, 0.42, 0.38, 0.36);
+  m.addBox('IceCrystal', 0.03, 0.22, 0.02, 0.36, 0.34, 0.32, 0.08, 0.22, -0.06);
+  m.addBox('IceCrystal', -0.02, 0.16, -0.02, 0.38, 0.30, 0.30, -0.06, -0.18, 0.05);
+  m.save();
+}
+
+{
+  const m = new ObjBuilder('Matchbox');
+  m.addBox('BookCover', 0, 0.015, 0, 0.085, 0.030, 0.13);
+  m.addBox('PaperNote', 0, 0.015, 0.012, 0.075, 0.024, 0.12);
+  m.addBox('LockerInterior', 0.044, 0.015, 0, 0.004, 0.022, 0.125);
+  m.save();
+}
+
+{
+  const m = new ObjBuilder('Candle');
+  // Brass saucer + wax pillar + wick
+  m.addLathe('BrassAccent', [[0.055, 0.0], [0.065, 0.012], [0.048, 0.018], [0.042, 0.008]], 20, 0, 0, 0);
+  m.addLathe('PaperNote', [[0.036, 0.010], [0.037, 0.175], [0.031, 0.185], [0.012, 0.180]], 18, 0, 0, 0);
+  m.addBox('LockerInterior', 0, 0.198, 0, 0.005, 0.024, 0.005);
+  m.save();
+}
+
+{
+  const m = new ObjBuilder('CandleFlame');
+  m.addLathe('FlameGlow', [[0.001, 0.0], [0.015, 0.018], [0.013, 0.038], [0.004, 0.058], [0.001, 0.068]], 14, 0, 0, 0);
+  m.save();
+}
+
+{
+  const m = new ObjBuilder('FinalReward');
+  // Stepped pedestal + golden trophy chalice/crown
+  m.addLathe('WoodDark', [[0.14, 0.0], [0.14, 0.04], [0.11, 0.04], [0.11, 0.07]], 20, 0, 0, 0);
+  m.addLathe('KeyMetal', [
+    [0.09, 0.07], [0.08, 0.09], [0.03, 0.12], [0.025, 0.20],
+    [0.08, 0.24], [0.12, 0.34], [0.11, 0.36], [0.095, 0.34], [0.05, 0.26]
+  ], 24, 0, 0, 0);
+  m.save();
+}
+
+// Matchbox icon
+{
+  const c = makeCanvas(128, 128);
+  c.fillRect(28, 34, 72, 60, 175, 58, 48, 255);
+  c.fillRect(36, 44, 56, 40, 244, 235, 210, 255);
+  c.fillCircle(64, 60, 12, 235, 130, 48, 255);
+  c.fillCircle(64, 56, 7, 250, 215, 95, 255);
+  savePng(path.join(ICONS_DIR, 'icon_matchbox.png'), 128, 128, c.buf);
+}
+
+// Trophy icon
+{
+  const c = makeCanvas(128, 128);
+  c.fillRect(38, 28, 52, 42, 235, 184, 72, 255);
+  c.fillCircle(64, 62, 22, 235, 184, 72, 255);
+  c.fillRect(58, 76, 12, 24, 235, 184, 72, 255);
+  c.fillRect(40, 96, 48, 12, 208, 146, 78, 255);
+  savePng(path.join(ICONS_DIR, 'icon_trophy.png'), 128, 128, c.buf);
+}
+
+// ---------------------------------------------------------------------------
+// 15. Coin Reward & Clue System Assets (GoldCoinPile = 50 coins, icon_coin, icon_clue_bulb)
+// ---------------------------------------------------------------------------
+{
+  const m = new ObjBuilder('GoldCoinPile');
+  // Small dark velvet tray base inside locker shelf
+  m.addBox('WoodDark', 0, 0.008, 0, 0.34, 0.016, 0.22);
+  // 50 individual embossed gold coins (6 stacks x 7 = 42, plus 8 flat scattered coins = 50 exact coins)
+  const stackPositions = [
+    [-0.10, -0.05], [-0.02, -0.05], [0.06, -0.05],
+    [-0.08,  0.03], [0.00,   0.03], [0.08,  0.03]
+  ];
+  for (const [sx, sz] of stackPositions) {
+    for (let k = 0; k < 7; k++) {
+      const cy = 0.016 + k * 0.009;
+      const jx = sx + ((k % 2 === 0) ? 0.002 : -0.002);
+      const jz = sz + ((k % 3 === 0) ? 0.002 : -0.001);
+      m.addLathe('KeyMetal', [[0.026, 0.0], [0.026, 0.0075], [0.0, 0.0075]], 12, jx, cy, jz);
+    }
+  }
+  const scattered = [
+    [-0.13, 0.07], [-0.04, 0.08], [0.05, 0.075], [0.12, 0.06],
+    [0.13, -0.02], [-0.14, 0.01], [0.12, -0.07], [-0.06, -0.08]
+  ];
+  for (const [cx, cz] of scattered) {
+    m.addLathe('KeyMetal', [[0.026, 0.0], [0.026, 0.008], [0.0, 0.008]], 12, cx, 0.016, cz);
+  }
+  m.save();
+}
+
+// Gold Coin icon (glossy gold medallion with star/coin center)
+{
+  const c = makeCanvas(128, 128);
+  c.fillCircle(64, 64, 54, 184, 122, 28, 255);
+  c.fillCircle(64, 64, 48, 236, 184, 64, 255);
+  c.fillCircle(64, 64, 38, 248, 214, 112, 255);
+  c.fillRing(64, 64, 40, 35, 198, 138, 34, 255);
+  c.fillRect(58, 38, 12, 52, 212, 152, 42, 255);
+  c.fillCircle(52, 48, 10, 255, 246, 200, 140);
+  savePng(path.join(ICONS_DIR, 'icon_coin.png'), 128, 128, c.buf);
+}
+
+// Clue Lightbulb icon
+{
+  const c = makeCanvas(128, 128);
+  c.fillCircle(64, 52, 34, 250, 208, 86, 255);
+  c.fillCircle(64, 50, 25, 255, 240, 165, 255);
+  c.fillRect(50, 74, 28, 18, 218, 170, 62, 255);
+  c.fillRect(48, 92, 32, 10, 142, 152, 168, 255);
+  c.fillRect(52, 104, 24, 8, 112, 122, 138, 255);
+  savePng(path.join(ICONS_DIR, 'icon_clue_bulb.png'), 128, 128, c.buf);
+}
+
+// ---------------------------------------------------------------------------
+// 16. Stages 11-20 Props & Icons
+// ---------------------------------------------------------------------------
+{
+  const m = new ObjBuilder('Flashlight');
+  m.addCylinderZ('LockerSteel', 0, 0, 0, 0.22, 0.024, 16);
+  m.addCylinderZ('BrassAccent', 0, 0, 0.125, 0.04, 0.036, 16);
+  m.addCylinderZ('PaperNote', 0, 0, 0.148, 0.01, 0.031, 16);
+  m.save();
+}
+
+{
+  const m = new ObjBuilder('SmallStatue');
+  m.addLathe('WoodDark', [[0.14, 0], [0.14, 0.08], [0.11, 0.11], [0.10, 0.14]], 18, 0, 0, 0);
+  m.addLathe('KeyMetal', [[0.09, 0.14], [0.11, 0.24], [0.06, 0.34], [0.085, 0.44], [0.065, 0.54], [0.001, 0.58]], 18, 0, 0, 0);
+  m.save();
+}
+
+{
+  const m = new ObjBuilder('MetalRelic');
+  m.addBox('WoodDark', 0, 0.04, 0, 0.28, 0.08, 0.28);
+  m.addLathe('LockerSteel', [[0.12, 0.08], [0.15, 0.22], [0.09, 0.34], [0.13, 0.44], [0.03, 0.50]], 16, 0, 0, 0);
+  m.addBox('BrassAccent', 0, 0.32, 0, 0.30, 0.06, 0.06);
+  m.save();
+}
+
+{
+  const m = new ObjBuilder('ShadowWallFrame');
+  m.addBox('WoodDark', 0, 0, -0.02, 2.8, 1.55, 0.04);
+  m.addBox('PaperNote', 0, 0, 0.005, 2.6, 1.38, 0.015);
+  // 3 Target Reference Silhouettes (Chair / Statue / Relic outlines on dark matte slate)
+  m.addBox('LockerInterior', -0.78, -0.15, 0.016, 0.32, 0.54, 0.008);
+  m.addBox('LockerInterior', 0.0, -0.08, 0.016, 0.24, 0.62, 0.008);
+  m.addBox('LockerInterior', 0.78, -0.12, 0.016, 0.34, 0.56, 0.008);
+  m.save();
+}
+
+{
+  const m = new ObjBuilder('PipeValve');
+  m.addCylinderZ('LockerSteel', 0, 0, 0, 0.14, 0.04, 14);
+  m.addBox('BookRed', 0, 0, 0.08, 0.26, 0.045, 0.035);
+  m.addBox('BookRed', 0, 0, 0.08, 0.045, 0.26, 0.035);
+  m.addLathe('BrassAccent', [[0.045, 0], [0.045, 0.04]], 12, 0, 0, 0.07);
+  m.save();
+}
+
+{
+  const m = new ObjBuilder('PipeNetwork');
+  m.addBox('LockerSteel', 0, 1.30, 0, 2.60, 0.08, 0.08);
+  m.addBox('LockerSteel', -1.25, 0.85, 0, 0.09, 0.96, 0.09);
+  m.addBox('LockerSteel', -0.45, 1.50, 0, 0.08, 0.44, 0.08);
+  m.addBox('LockerSteel', 0.45, 1.50, 0, 0.08, 0.44, 0.08);
+  m.addBox('LockerSteel', 1.25, 1.15, 0, 0.09, 0.40, 0.09);
+  m.save();
+}
+
+{
+  const m = new ObjBuilder('WaterTank');
+  // Base pedestal + 4 metal posts + clear glass frame
+  m.addBox('LockerTrim', 0, 0.22, 0, 0.72, 0.44, 0.72);
+  for (const [px, pz] of [[-0.32, -0.32], [0.32, -0.32], [-0.32, 0.32], [0.32, 0.32]]) {
+    m.addBox('LockerSteel', px, 0.84, pz, 0.05, 0.82, 0.05);
+  }
+  m.addBox('LockerTrim', 0, 1.27, 0, 0.72, 0.05, 0.72);
+  m.addBox('IceCrystal', 0, 0.84, 0, 0.62, 0.76, 0.62);
+  m.save();
+}
+
+{
+  const m = new ObjBuilder('LaserEmitter');
+  m.addBox('LockerTrim', 0, 0.45, 0, 0.44, 0.90, 0.44);
+  m.addBox('LockerSteel', 0, 0.98, 0, 0.26, 0.22, 0.42);
+  m.addCylinderZ('BrassAccent', 0, 0.98, 0.22, 0.08, 0.075, 16);
+  m.save();
+}
+
+{
+  const m = new ObjBuilder('LaserMirrorStand');
+  m.addBox('LockerTrim', 0, 0.44, 0, 0.34, 0.88, 0.34);
+  m.addBox('BrassAccent', 0, 0.92, 0, 0.14, 0.12, 0.14);
+  m.addBox('WoodDark', 0, 1.06, -0.02, 0.48, 0.42, 0.03);
+  m.addBox('MirrorGlass', 0, 1.06, 0.005, 0.44, 0.38, 0.015);
+  m.save();
+}
+
+{
+  const m = new ObjBuilder('LaserReceiver');
+  m.addBox('LockerTrim', 0, 0.46, 0, 0.42, 0.92, 0.42);
+  m.addBox('LockerSteel', 0, 1.04, 0, 0.36, 0.32, 0.30);
+  m.addCylinderZ('LedIndicator', 0, 1.04, 0.16, 0.05, 0.11, 18);
+  m.save();
+}
+
+{
+  const m = new ObjBuilder('ChessBoardSet');
+  m.addBox('WoodDark', 0, 0.03, 0, 0.98, 0.06, 0.98);
+  for (let r = 0; r < 8; r++) {
+    for (let c = 0; c < 8; c++) {
+      const x = (c - 3.5) * 0.11;
+      const z = (r - 3.5) * 0.11;
+      const mat = ((r + c) % 2 === 0) ? 'LockerInterior' : 'PaperNote';
+      m.addBox(mat, x, 0.064, z, 0.106, 0.012, 0.106);
+    }
+  }
+  m.save();
+}
+
+{
+  const m = new ObjBuilder('ChessKnight');
+  m.addLathe('PaperNote', [[0.038, 0], [0.036, 0.02], [0.026, 0.05], [0.028, 0.11], [0.020, 0.14]], 14, 0, 0, 0);
+  m.addBox('PaperNote', 0, 0.16, 0.012, 0.032, 0.052, 0.052);
+  m.save();
+}
+
+{
+  const m = new ObjBuilder('ChessRook');
+  m.addLathe('PaperNote', [[0.038, 0], [0.035, 0.02], [0.024, 0.13], [0.034, 0.16]], 14, 0, 0, 0);
+  m.addBox('PaperNote', -0.022, 0.175, 0, 0.015, 0.02, 0.05);
+  m.addBox('PaperNote', 0.022, 0.175, 0, 0.015, 0.02, 0.05);
+  m.save();
+}
+
+{
+  const m = new ObjBuilder('ChessBishop');
+  m.addLathe('PaperNote', [[0.038, 0], [0.035, 0.02], [0.022, 0.13], [0.030, 0.165], [0.014, 0.195], [0.001, 0.21]], 14, 0, 0, 0);
+  m.save();
+}
+
+{
+  const m = new ObjBuilder('SecretDrawer');
+  m.addBox('WoodDark', 0, 0.25, 0, 0.64, 0.50, 0.44);
+  m.addBox('WoodPrimary', 0, 0.36, 0.22, 0.56, 0.20, 0.03);
+  m.addBox('BrassAccent', 0, 0.36, 0.245, 0.12, 0.028, 0.025);
+  m.save();
+}
+
+{
+  const m = new ObjBuilder('GrandPiano');
+  m.addBox('WoodDark', 0, 0.72, -0.18, 1.56, 0.34, 0.74);
+  m.addBox('WoodDark', -0.68, 0.35, -0.18, 0.10, 0.70, 0.58);
+  m.addBox('WoodDark', 0.68, 0.35, -0.18, 0.10, 0.70, 0.58);
+  m.addBox('WoodPrimary', 0, 0.56, 0.24, 1.48, 0.08, 0.32);
+  // White key bed + black sharp accents
+  for (let i = 0; i < 7; i++) {
+    const kx = (i - 3) * 0.19;
+    m.addBox('PaperNote', kx, 0.625, 0.26, 0.175, 0.04, 0.26);
+    if (i !== 2 && i !== 6) {
+      m.addBox('LockerInterior', kx + 0.095, 0.65, 0.18, 0.07, 0.04, 0.15);
+    }
+  }
+  m.save();
+}
+
+{
+  const m = new ObjBuilder('BalanceScaleBase');
+  m.addBox('WoodDark', 0, 0.03, 0, 0.86, 0.06, 0.42);
+  m.addLathe('BrassAccent', [[0.045, 0.06], [0.032, 0.55], [0.045, 0.62]], 16, 0, 0, 0);
+  m.save();
+}
+
+{
+  const m = new ObjBuilder('BalanceBeam');
+  m.addBox('BrassAccent', 0, 0, 0, 1.18, 0.045, 0.055);
+  m.addBox('LockerSteel', -0.52, -0.22, 0, 0.36, 0.025, 0.32);
+  m.addBox('LockerSteel', 0.52, -0.22, 0, 0.36, 0.025, 0.32);
+  m.save();
+}
+
+{
+  const m = new ObjBuilder('WeightIronBlock');
+  m.addBox('LockerSteel', 0, 0.08, 0, 0.14, 0.16, 0.14);
+  m.addBox('BrassAccent', 0, 0.175, 0, 0.06, 0.03, 0.06);
+  m.save();
+}
+
+{
+  const m = new ObjBuilder('WeightWoodBox');
+  m.addBox('WoodPrimary', 0, 0.09, 0, 0.18, 0.18, 0.18);
+  m.addBox('WoodDark', 0, 0.182, 0, 0.19, 0.015, 0.19);
+  m.save();
+}
+
+{
+  const m = new ObjBuilder('WeightStoneBlock');
+  m.addBox('Stage3Wall', 0, 0.10, 0, 0.20, 0.20, 0.20);
+  m.save();
+}
+
+{
+  const m = new ObjBuilder('WeightMetalBall');
+  m.addLathe('KeyMetal', [[0.001, 0], [0.065, 0.02], [0.095, 0.095], [0.065, 0.17], [0.001, 0.19]], 18, 0, 0, 0);
+  m.save();
+}
+
+{
+  const m = new ObjBuilder('MazeBox');
+  m.addBox('LockerTrim', 0, 0.03, 0, 1.14, 0.06, 1.14);
+  m.addBox('LockerInterior', 0, 0.07, 0, 1.04, 0.02, 1.04);
+  // Outer glass-frame walls
+  m.addBox('LockerSteel', 0, 0.14, 0.54, 1.14, 0.16, 0.06);
+  m.addBox('LockerSteel', 0, 0.14, -0.54, 1.14, 0.16, 0.06);
+  m.addBox('LockerSteel', -0.54, 0.14, 0, 0.06, 0.16, 1.04);
+  m.addBox('LockerSteel', 0.54, 0.14, 0, 0.06, 0.16, 1.04);
+  // Inner maze baffle bars
+  m.addBox('WoodPrimary', -0.18, 0.12, -0.16, 0.64, 0.08, 0.06);
+  m.addBox('WoodPrimary', 0.18, 0.12, 0.16, 0.64, 0.08, 0.06);
+  m.save();
+}
+
+{
+  const m = new ObjBuilder('StoneWheel');
+  m.addCylinderZ('WoodDark', 0, 0, 0, 0.12, 0.36, 20);
+  m.addCylinderZ('BrassAccent', 0, 0, 0.055, 0.03, 0.26, 16);
+  m.save();
+}
+
+{
+  const m = new ObjBuilder('StoneArchDoor');
+  m.addBox('WoodDark', 0, 1.12, 0, 1.72, 2.24, 0.22);
+  m.addBox('BrassAccent', 0, 1.12, 0.115, 0.16, 1.80, 0.03);
+  m.save();
+}
+
+{
+  const m = new ObjBuilder('CctvMonitor');
+  m.addBox('LockerTrim', 0, 0.22, 0, 0.54, 0.36, 0.08);
+  m.addBox('LockerInterior', 0, 0.22, 0.042, 0.46, 0.28, 0.015);
+  m.addBox('LockerSteel', 0, 0.03, -0.02, 0.20, 0.06, 0.16);
+  m.save();
+}
+
+{
+  const m = new ObjBuilder('SecurityDoor');
+  m.addBox('LockerSteel', 0, 1.12, 0, 1.68, 2.24, 0.18);
+  m.addBox('LockerTrim', 0, 1.12, 0.095, 1.44, 1.96, 0.03);
+  m.save();
+}
+
+// Flashlight icon
+{
+  const c = makeCanvas(128, 128);
+  c.fillRect(26, 52, 54, 24, 165, 175, 190, 255);
+  c.fillRect(76, 44, 22, 40, 229, 179, 78, 255);
+  c.fillCircle(104, 64, 14, 255, 242, 165, 210);
+  savePng(path.join(ICONS_DIR, 'icon_flashlight.png'), 128, 128, c.buf);
+}
+
+// 20-Stage Master Badge icon
+{
+  const c = makeCanvas(128, 128);
+  c.fillCircle(64, 64, 56, 208, 146, 42, 255);
+  c.fillCircle(64, 64, 46, 245, 198, 78, 255);
+  c.fillCircle(64, 64, 34, 34, 42, 58, 255);
+  c.fillRing(64, 64, 48, 43, 255, 242, 180, 255);
+  savePng(path.join(ICONS_DIR, 'icon_badge_20.png'), 128, 128, c.buf);
+}

@@ -37,6 +37,113 @@ namespace MysteryRoomPuzzle
         public static readonly Color Stage3Trim       = Hex("#361E15");
         public static readonly Color Stage3KeyLight   = Hex("#FFDDB3");
 
+        // Stage 4 - Walnut & Sandstone Chamber
+        public static readonly Color Stage4Floor      = Hex("#664831");
+        public static readonly Color Stage4Wall       = Hex("#CEC5B4");
+        public static readonly Color Stage4Trim       = Hex("#342A24");
+        public static readonly Color Stage4KeyLight   = Hex("#FFE5BE");
+
+        // Stage 5 - Horology Brass Study
+        public static readonly Color Stage5Floor      = Hex("#4C382A");
+        public static readonly Color Stage5Wall       = Hex("#D4CBB8");
+        public static readonly Color Stage5Trim       = Hex("#2C221C");
+        public static readonly Color Stage5KeyLight   = Hex("#FFF0D4");
+
+        // Stage 6 - Breeze Lounge
+        public static readonly Color Stage6Floor      = Hex("#615347");
+        public static readonly Color Stage6Wall       = Hex("#C5D0D6");
+        public static readonly Color Stage6Trim       = Hex("#2F3A44");
+        public static readonly Color Stage6KeyLight   = Hex("#E8F2FA");
+
+        // Stage 7 - Grand Color Library
+        public static readonly Color Stage7Floor      = Hex("#5B3423");
+        public static readonly Color Stage7Wall       = Hex("#B59E82");
+        public static readonly Color Stage7Trim       = Hex("#331D14");
+        public static readonly Color Stage7KeyLight   = Hex("#FFE7C4");
+
+        // Stage 8 - Mirror Parlor
+        public static readonly Color Stage8Floor      = Hex("#352E38");
+        public static readonly Color Stage8Wall       = Hex("#8C7D87");
+        public static readonly Color Stage8Trim       = Hex("#221C24");
+        public static readonly Color Stage8KeyLight   = Hex("#F0E4F5");
+
+        // Stage 9 - Electronic Lab
+        public static readonly Color Stage9Floor      = Hex("#28303B");
+        public static readonly Color Stage9Wall       = Hex("#3B4856");
+        public static readonly Color Stage9Trim       = Hex("#1A2028");
+        public static readonly Color Stage9KeyLight   = Hex("#D8ECFF");
+
+        // Stage 10 - Frozen Chamber
+        public static readonly Color Stage10Floor     = Hex("#2A3B4C");
+        public static readonly Color Stage10Wall      = Hex("#8FAFC4");
+        public static readonly Color Stage10Trim      = Hex("#1D2C3A");
+        public static readonly Color Stage10KeyLight  = Hex("#D4F0FF");
+
+        // Stages 11-20 Room Palettes
+        public static readonly Color Stage11Floor     = Hex("#4A2C22");
+        public static readonly Color Stage11Wall      = Hex("#BFA889");
+        public static readonly Color Stage11Trim      = Hex("#2E1912");
+        public static readonly Color Stage11KeyLight  = Hex("#FFE6BF");
+
+        public static readonly Color Stage12Floor     = Hex("#1E2028");
+        public static readonly Color Stage12Wall      = Hex("#2E323D");
+        public static readonly Color Stage12Trim      = Hex("#14161C");
+        public static readonly Color Stage12KeyLight  = Hex("#7D8DA6");
+
+        public static readonly Color Stage13Floor     = Hex("#364147");
+        public static readonly Color Stage13Wall      = Hex("#5B707B");
+        public static readonly Color Stage13Trim      = Hex("#222A2F");
+        public static readonly Color Stage13KeyLight  = Hex("#D4EEFA");
+
+        public static readonly Color Stage14Floor     = Hex("#1A222E");
+        public static readonly Color Stage14Wall      = Hex("#2A3648");
+        public static readonly Color Stage14Trim      = Hex("#0F151E");
+        public static readonly Color Stage14KeyLight  = Hex("#CBE6FF");
+
+        public static readonly Color Stage15Floor     = Hex("#4F3526");
+        public static readonly Color Stage15Wall      = Hex("#D5C7B2");
+        public static readonly Color Stage15Trim      = Hex("#2E1D14");
+        public static readonly Color Stage15KeyLight  = Hex("#FFEAD0");
+
+        public static readonly Color Stage16Floor     = Hex("#44242C");
+        public static readonly Color Stage16Wall      = Hex("#CBB4A4");
+        public static readonly Color Stage16Trim      = Hex("#28141A");
+        public static readonly Color Stage16KeyLight  = Hex("#FFE3C8");
+
+        public static readonly Color Stage17Floor     = Hex("#4C4339");
+        public static readonly Color Stage17Wall      = Hex("#BEB4A2");
+        public static readonly Color Stage17Trim      = Hex("#2A251F");
+        public static readonly Color Stage17KeyLight  = Hex("#F7EBD5");
+
+        public static readonly Color Stage18Floor     = Hex("#222B36");
+        public static readonly Color Stage18Wall      = Hex("#3C4D61");
+        public static readonly Color Stage18Trim      = Hex("#151C24");
+        public static readonly Color Stage18KeyLight  = Hex("#D0E8FF");
+
+        public static readonly Color Stage19Floor     = Hex("#5E4B35");
+        public static readonly Color Stage19Wall      = Hex("#A68C69");
+        public static readonly Color Stage19Trim      = Hex("#3A2D1E");
+        public static readonly Color Stage19KeyLight  = Hex("#FFE0AA");
+
+        public static readonly Color Stage20Floor     = Hex("#161C26");
+        public static readonly Color Stage20Wall      = Hex("#263140");
+        public static readonly Color Stage20Trim      = Hex("#0E131B");
+        public static readonly Color Stage20KeyLight  = Hex("#BFE0FF");
+
+        // Stage 7-20 Puzzle Accents
+        public static readonly Color BookRed          = Hex("#B93B3B");
+        public static readonly Color BookBlue         = Hex("#32679E");
+        public static readonly Color BookGreen        = Hex("#38824F");
+        public static readonly Color BookYellow       = Hex("#D6A732");
+        public static readonly Color BookPurple       = Hex("#7D429E");
+        public static readonly Color WireGreen        = Hex("#32C26B");
+        public static readonly Color WireRed          = Hex("#D94545");
+        public static readonly Color WireBlue         = Hex("#3D8BF2");
+        public static readonly Color IceCrystal       = new Color(0.62f, 0.88f, 0.98f, 0.52f);
+        public static readonly Color WaterBlue        = new Color(0.24f, 0.68f, 0.94f, 0.64f);
+        public static readonly Color LaserRed         = Hex("#FF2E4C");
+        public static readonly Color FlameOrange      = Hex("#FF9A36");
+
         // Shared Props
         public static readonly Color WoodPrimary      = Hex("#6E472B");
         public static readonly Color WoodDark         = Hex("#3E2616");

@@ -17,6 +17,57 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Stage3_Room.unity
     guid: 304c220fdc40b154f846672859065076
+  - enabled: 1
+    path: Assets/Scenes/Stage4_Room.unity
+    guid: 3f3a6cbeca3b5f840907998f4c9c0b42
+  - enabled: 1
+    path: Assets/Scenes/Stage5_Room.unity
+    guid: 21a05870627467e499d088c1a58b8afb
+  - enabled: 1
+    path: Assets/Scenes/Stage6_Room.unity
+    guid: 49fd59b5b72889d46a815fddd908b96c
+  - enabled: 1
+    path: Assets/Scenes/Stage7_Room.unity
+    guid: 2eb7801a96b9dc84d9e3d95723294278
+  - enabled: 1
+    path: Assets/Scenes/Stage8_Room.unity
+    guid: 68e8de8d88e859b49a5eb1c7a72067b6
+  - enabled: 1
+    path: Assets/Scenes/Stage9_Room.unity
+    guid: 15280b08ca39e144497bfbb140aaa052
+  - enabled: 1
+    path: Assets/Scenes/Stage10_Room.unity
+    guid: e10c4cfc1337f05408f755c369ae4c60
+  - enabled: 1
+    path: Assets/Scenes/Stage11_Room.unity
+    guid: 76afd2fdf5d077040a97f962f0cc0d99
+  - enabled: 1
+    path: Assets/Scenes/Stage12_Room.unity
+    guid: 06b83ceb34d693f49a28b9bfab6a705f
+  - enabled: 1
+    path: Assets/Scenes/Stage13_Room.unity
+    guid: 2637d77a2256d014e9e42dd28356ceb2
+  - enabled: 1
+    path: Assets/Scenes/Stage14_Room.unity
+    guid: e882e90ffe7539649bac55a3d0934005
+  - enabled: 1
+    path: Assets/Scenes/Stage15_Room.unity
+    guid: 866fc9221f1b69443a462c3b926a326f
+  - enabled: 1
+    path: Assets/Scenes/Stage16_Room.unity
+    guid: de15d64165170db4e84b4d221d6f5baf
+  - enabled: 1
+    path: Assets/Scenes/Stage17_Room.unity
+    guid: 2a63949fc0cef08409e2d0da7b672f6f
+  - enabled: 1
+    path: Assets/Scenes/Stage18_Room.unity
+    guid: 2b46409c970ba7f4289ffd2b000517be
+  - enabled: 1
+    path: Assets/Scenes/Stage19_Room.unity
+    guid: 198410ba72d45d74b91d8d808d2c1f09
+  - enabled: 1
+    path: Assets/Scenes/Stage20_Room.unity
+    guid: d1e84b1b4d4152f4585eebe97496f273
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

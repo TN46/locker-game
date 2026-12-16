@@ -12,7 +12,22 @@ namespace MysteryRoomPuzzle
         KeypadBeep,
         LockerUnlock,
         StageComplete,
-        Inspect
+        Inspect,
+        FanStart,
+        KeyDrop,
+        BookInspect,
+        WireConnect,
+        PowerActivated,
+        MatchStrike,
+        IceMelt,
+        VictoryFanfare,
+        CoinReward,
+        CluePurchase,
+        SlideDoor,
+        WaterFlow,
+        LaserBeam,
+        StoneGrind,
+        SecurityBeep
     }
 
     /// <summary>
@@ -24,6 +39,7 @@ namespace MysteryRoomPuzzle
 
         [Header("Optional Clips (Procedural fallback used if null)")]
         [SerializeField] private AudioClip backgroundMusicClip;
+        [SerializeField] private AudioClip victoryMusicClip;
         [SerializeField] private AudioClip pickupClip;
         [SerializeField] private AudioClip unlockClip;
         [SerializeField] private AudioClip clickClip;
@@ -67,8 +83,9 @@ namespace MysteryRoomPuzzle
             PlayBackgroundMusic();
         }
 
-        public void SetMusicClip(AudioClip clip)
+        public void SetMusicClip(AudioClip clip, AudioClip victoryClip = null)
         {
+            if (victoryClip != null) victoryMusicClip = victoryClip;
             if (clip == null) return;
             backgroundMusicClip = clip;
             if (musicSource != null && musicSource.clip != clip)
@@ -76,6 +93,15 @@ namespace MysteryRoomPuzzle
                 musicSource.clip = clip;
                 if (Application.isPlaying) musicSource.Play();
             }
+        }
+
+        public void PlayVictoryMusic()
+        {
+            if (musicSource == null) return;
+            AudioClip clip = victoryMusicClip != null ? victoryMusicClip : CreateChimeClip("BGM_Victory", new[] { 523.25f, 659.25f, 783.99f, 1046.5f }, 1.8f);
+            musicSource.clip = clip;
+            musicSource.volume = MusicVolume;
+            musicSource.Play();
         }
 
         public void SetClipOverrides(AudioClip pickup, AudioClip unlock, AudioClip click)
@@ -120,6 +146,13 @@ namespace MysteryRoomPuzzle
             }
         }
 
+        public void PlayFrequency(float hz, float duration = 0.28f, float volumeScale = 0.42f)
+        {
+            if (sfxSource == null || SfxVolume <= 0.001f) return;
+            AudioClip noteClip = CreateToneClip($"Note_{Mathf.RoundToInt(hz)}", hz, hz, duration, volumeScale);
+            sfxSource.PlayOneShot(noteClip, SfxVolume);
+        }
+
         private AudioClip ResolveClip(SfxType type)
         {
             if (type == SfxType.PickupKey && pickupClip != null) return pickupClip;
@@ -136,8 +169,23 @@ namespace MysteryRoomPuzzle
             generatedClips[SfxType.PickupKey]    = CreateChimeClip("SFX_Pickup", new[] { 784f, 1046.5f }, 0.22f);
             generatedClips[SfxType.KeyInsert]    = CreateToneClip("SFX_KeyInsert", 310f, 540f, 0.18f, 0.45f);
             generatedClips[SfxType.WrongAction]  = CreateToneClip("SFX_Wrong", 170f, 130f, 0.25f, 0.45f);
-            generatedClips[SfxType.LockerUnlock] = CreateChimeClip("SFX_Unlock", new[] { 523.25f, 659.25f, 783.99f }, 0.38f);
-            generatedClips[SfxType.StageComplete]= CreateChimeClip("SFX_StageWin", new[] { 523.25f, 659.25f, 783.99f, 1046.5f }, 0.65f);
+            generatedClips[SfxType.LockerUnlock]   = CreateChimeClip("SFX_Unlock", new[] { 523.25f, 659.25f, 783.99f }, 0.38f);
+            generatedClips[SfxType.StageComplete]  = CreateChimeClip("SFX_StageWin", new[] { 523.25f, 659.25f, 783.99f, 1046.5f }, 0.65f);
+            generatedClips[SfxType.FanStart]       = CreateToneClip("SFX_FanStart", 110f, 240f, 0.35f, 0.38f);
+            generatedClips[SfxType.KeyDrop]        = CreateChimeClip("SFX_KeyDrop", new[] { 980f, 720f }, 0.18f);
+            generatedClips[SfxType.BookInspect]    = CreateToneClip("SFX_BookInspect", 360f, 480f, 0.10f, 0.32f);
+            generatedClips[SfxType.WireConnect]    = CreateToneClip("SFX_WireConnect", 620f, 880f, 0.12f, 0.38f);
+            generatedClips[SfxType.PowerActivated] = CreateChimeClip("SFX_PowerOn", new[] { 440f, 660f, 880f, 1174.66f }, 0.45f);
+            generatedClips[SfxType.MatchStrike]    = CreateToneClip("SFX_MatchStrike", 1200f, 450f, 0.18f, 0.36f);
+            generatedClips[SfxType.IceMelt]        = CreateToneClip("SFX_IceMelt", 520f, 340f, 0.30f, 0.25f);
+            generatedClips[SfxType.VictoryFanfare] = CreateChimeClip("SFX_Victory", new[] { 523.25f, 659.25f, 783.99f, 1046.5f, 1318.5f }, 0.95f);
+            generatedClips[SfxType.CoinReward]     = CreateChimeClip("SFX_CoinReward", new[] { 987.77f, 1318.51f, 1567.98f, 2093.0f }, 0.42f);
+            generatedClips[SfxType.CluePurchase]   = CreateChimeClip("SFX_CluePurchase", new[] { 587.33f, 880.0f, 1174.66f }, 0.34f);
+            generatedClips[SfxType.SlideDoor]      = CreateToneClip("SFX_SlideDoor", 150f, 95f, 0.45f, 0.40f);
+            generatedClips[SfxType.WaterFlow]      = CreateToneClip("SFX_WaterFlow", 280f, 420f, 0.45f, 0.28f);
+            generatedClips[SfxType.LaserBeam]      = CreateToneClip("SFX_Laser", 1200f, 1480f, 0.16f, 0.34f);
+            generatedClips[SfxType.StoneGrind]     = CreateToneClip("SFX_Stone", 130f, 105f, 0.24f, 0.38f);
+            generatedClips[SfxType.SecurityBeep]   = CreateChimeClip("SFX_Security", new[] { 784f, 987.77f, 1318.51f }, 0.32f);
         }
 
         private static AudioClip CreateToneClip(string name, float startHz, float endHz, float duration, float amp)
