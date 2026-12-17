@@ -45,15 +45,32 @@ namespace MysteryRoomPuzzle.Tests
             playBtnGo.GetComponent<UnityEngine.UI.Button>().onClick.Invoke();
             yield return null;
             Assert.IsTrue(GameObject.Find("Stage1Button").GetComponent<UnityEngine.UI.Button>().interactable, "Stage 1 should be interactable");
-            for (int s = 2; s <= 20; s++)
+            for (int s = 2; s <= 10; s++)
             {
                 Assert.IsFalse(GameObject.Find($"Stage{s}Button").GetComponent<UnityEngine.UI.Button>().interactable, $"Stage {s} should be locked");
             }
-            var page2Btn = GameObject.Find("Page2Btn")?.GetComponent<UnityEngine.UI.Button>();
-            Assert.IsNotNull(page2Btn, "Page2Btn missing on paginated Stage Select");
-            page2Btn.onClick.Invoke();
+            var pageNextBtn = GameObject.Find("Page2Btn")?.GetComponent<UnityEngine.UI.Button>();
+            Assert.IsNotNull(pageNextBtn, "Next 10 button (Page2Btn) missing on paginated Stage Select");
+
+            // Page 2 (Stages 11-20)
+            pageNextBtn.onClick.Invoke();
             yield return null;
-            for (int s = 21; s <= 40; s++)
+            Assert.IsNull(GameObject.Find("Stage1Button"), "Page 1 cards should be hidden on Page 2");
+            for (int s = 11; s <= 20; s++)
+            {
+                Assert.IsFalse(GameObject.Find($"Stage{s}Button").GetComponent<UnityEngine.UI.Button>().interactable, $"Stage {s} should be locked");
+            }
+
+            // Page 3 (Stages 21-30) & Page 4 (Stages 31-40)
+            pageNextBtn.onClick.Invoke();
+            yield return null;
+            for (int s = 21; s <= 30; s++)
+            {
+                Assert.IsFalse(GameObject.Find($"Stage{s}Button").GetComponent<UnityEngine.UI.Button>().interactable, $"Stage {s} should be locked");
+            }
+            pageNextBtn.onClick.Invoke();
+            yield return null;
+            for (int s = 31; s <= 40; s++)
             {
                 Assert.IsFalse(GameObject.Find($"Stage{s}Button").GetComponent<UnityEngine.UI.Button>().interactable, $"Stage {s} should be locked");
             }

@@ -184,19 +184,20 @@ namespace MysteryRoomPuzzle
             card.transform.SetParent(hud, false);
             var rt = card.GetComponent<RectTransform>();
             rt.anchorMin = new Vector2(0.5f, 1f); rt.anchorMax = new Vector2(0.5f, 1f);
-            rt.anchoredPosition = new Vector2(0f, -92f); rt.sizeDelta = new Vector2(440f, 102f);
-            card.GetComponent<Image>().color = new Color(0.10f, 0.08f, 0.05f, 0.90f);
+            rt.anchoredPosition = new Vector2(0f, -110f); rt.sizeDelta = new Vector2(610f, 134f);
+            card.GetComponent<Image>().color = new Color(0.10f, 0.08f, 0.05f, 0.92f);
+            card.AddComponent<Outline>().effectColor = new Color(Palette.GoldAccent.r, Palette.GoldAccent.g, Palette.GoldAccent.b, 0.65f);
 
             var tGo = new GameObject("T", typeof(RectTransform), typeof(TextMeshProUGUI));
             tGo.transform.SetParent(card.transform, false);
-            var tr = tGo.GetComponent<RectTransform>(); tr.anchorMin = new Vector2(0, 0.52f); tr.anchorMax = Vector2.one; tr.offsetMin = Vector2.zero; tr.offsetMax = Vector2.zero;
-            hudTxt = tGo.GetComponent<TextMeshProUGUI>(); hudTxt.fontSize = 15f; hudTxt.color = Palette.GoldAccent; hudTxt.alignment = TextAlignmentOptions.Center;
+            var tr = tGo.GetComponent<RectTransform>(); tr.anchorMin = new Vector2(0, 0.56f); tr.anchorMax = Vector2.one; tr.offsetMin = Vector2.zero; tr.offsetMax = Vector2.zero;
+            hudTxt = tGo.GetComponent<TextMeshProUGUI>(); hudTxt.fontSize = 18f; hudTxt.fontStyle = FontStyles.Bold; hudTxt.color = Palette.GoldAccent; hudTxt.alignment = TextAlignmentOptions.Center;
 
-            CreateBtn(card.transform, "WATCH", new Vector2(-170f, -24f), () => PlayGuardianSequence());
+            CreateBtn(card.transform, "WATCH", new Vector2(-232f, -26f), () => PlayGuardianSequence());
             for (int i = 0; i < 4; i++)
             {
                 int cap = i;
-                CreateBtn(card.transform, RelicNames[i], new Vector2(-65f + i * 74f, -24f), () => InteractStatueRune(cap));
+                CreateBtn(card.transform, RelicNames[i], new Vector2(-84f + i * 104f, -26f), () => InteractStatueRune(cap));
             }
         }
 
@@ -204,12 +205,13 @@ namespace MysteryRoomPuzzle
         {
             var go = new GameObject("B_" + label, typeof(RectTransform), typeof(Image), typeof(Button));
             go.transform.SetParent(parent, false);
-            var rt = go.GetComponent<RectTransform>(); rt.anchoredPosition = pos; rt.sizeDelta = new Vector2(68f, 36f);
+            var rt = go.GetComponent<RectTransform>(); rt.anchoredPosition = pos; rt.sizeDelta = new Vector2(96f, 56f);
             go.GetComponent<Image>().color = new Color(0.24f, 0.20f, 0.12f, 1f);
+            go.AddComponent<Outline>().effectColor = new Color(Palette.GoldAccent.r, Palette.GoldAccent.g, Palette.GoldAccent.b, 0.65f);
             var tGo = new GameObject("L", typeof(RectTransform), typeof(TextMeshProUGUI));
             tGo.transform.SetParent(go.transform, false);
             var tr = tGo.GetComponent<RectTransform>(); tr.anchorMin = Vector2.zero; tr.anchorMax = Vector2.one; tr.offsetMin = Vector2.zero; tr.offsetMax = Vector2.zero;
-            var txt = tGo.GetComponent<TextMeshProUGUI>(); txt.text = label; txt.fontSize = 13f; txt.color = Palette.IvoryText; txt.alignment = TextAlignmentOptions.Center;
+            var txt = tGo.GetComponent<TextMeshProUGUI>(); txt.text = label; txt.fontSize = 17f; txt.fontStyle = FontStyles.Bold; txt.color = Palette.IvoryText; txt.alignment = TextAlignmentOptions.Center;
             go.GetComponent<Button>().onClick.AddListener(act);
         }
     }

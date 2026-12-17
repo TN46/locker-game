@@ -68,7 +68,7 @@ namespace MysteryRoomPuzzle.Editor
 
             GameObject MakeBeam(Vector3 pos)
             {
-                GameObject b = SpawnModel("LaserMirror", pos, Quaternion.Euler(0f, 0f, 90f), new Vector3(0.25f, 3.8f, 0.25f), mats,
+                GameObject b = SpawnModel("LaserMirrorStand", pos, Quaternion.Euler(0f, 0f, 90f), new Vector3(0.25f, 3.8f, 0.25f), mats,
                     new Dictionary<string, string> { { "LockerSteel", "DangerEmissive" } });
                 b.name = "LaserBeam";
                 return b;
@@ -82,7 +82,7 @@ namespace MysteryRoomPuzzle.Editor
             float[] swYaw = { 90f, -90f };
             for (int i = 0; i < 2; i++)
             {
-                GameObject sw = SpawnModel("FanSwitch", swPos[i], Quaternion.Euler(0f, swYaw[i], 0f), Vector3.one * 1.35f, mats);
+                GameObject sw = SpawnModel("WallSwitch", swPos[i], Quaternion.Euler(0f, swYaw[i], 0f), Vector3.one * 1.35f, mats);
                 AddBoxColliderToBounds(sw, false, 0.08f);
                 sws[i] = sw.AddComponent<Stage32LaserSwitch>();
                 sws[i].ConfigureLaserSwitch(ctrl, i, sw.GetComponentInChildren<Renderer>());
@@ -220,7 +220,7 @@ namespace MysteryRoomPuzzle.Editor
             string[] vNames = { "A", "B", "C", "D" };
             for (int i = 0; i < 4; i++)
             {
-                GameObject vGo = SpawnModel("ValveWheel", new Vector3(-1.35f + i * 0.90f, 1.25f, 2.6f), Quaternion.identity, Vector3.one * 1.3f, mats);
+                GameObject vGo = SpawnModel("PipeValve", new Vector3(-1.35f + i * 0.90f, 1.25f, 2.6f), Quaternion.identity, Vector3.one * 1.3f, mats);
                 vGo.name = $"PressureValve_{vNames[i]}";
                 AddBoxColliderToBounds(vGo, false, 0.08f);
                 vGo.AddComponent<Stage35OxygenPipeValve>().ConfigureUnderwaterObject(ctrl, i, vNames[i], false);
@@ -343,7 +343,7 @@ namespace MysteryRoomPuzzle.Editor
             var ctrlGo = new GameObject("Stage38_GravityController");
             var ctrl = ctrlGo.AddComponent<Stage38GravityController>();
 
-            GameObject core = SpawnModel("MetalBall", new Vector3(0f, 0.55f, 0.8f), Quaternion.identity, Vector3.one * 2.5f, mats,
+            GameObject core = SpawnModel("WeightMetalBall", new Vector3(0f, 0.55f, 0.8f), Quaternion.identity, Vector3.one * 2.5f, mats,
                 new Dictionary<string, string> { { "LockerSteel", "HoloGlow" } });
             SpawnTextPlaque(new Vector3(-1.5f, 1.85f, 3.42f), Quaternion.Euler(90f, 180f, 0f), "GravitySequenceClue",
                 "GRAVITY ORDER:\nLEFT -> CEILING\n-> RIGHT -> FLOOR", mats, Palette.ObsidianBg, new Vector2(2.4f, 1.6f), 0.14f);
@@ -387,7 +387,7 @@ namespace MysteryRoomPuzzle.Editor
             int[] tgtAngs = { 90, 180 };
             for (int i = 0; i < 2; i++)
             {
-                GameObject mGo = SpawnModel("LaserMirror", new Vector3(-1.3f + i * 2.2f, 1.0f, 1.0f), Quaternion.identity, Vector3.one, mats);
+                GameObject mGo = SpawnModel("LaserMirrorStand", new Vector3(-1.3f + i * 2.2f, 1.0f, 1.0f), Quaternion.identity, Vector3.one, mats);
                 AddBoxColliderToBounds(mGo, false, 0.08f);
                 mirrors[i] = mGo.AddComponent<Stage39RoomInteractable>();
                 mirrors[i].ConfigureMultiRoomItem(ctrl, true, i, $"Mirror{i + 1}", tgtAngs[i]);
@@ -425,7 +425,7 @@ namespace MysteryRoomPuzzle.Editor
             {
                 GameObject g = SpawnModel("ArtifactPedestal", pos - new Vector3(0f, 0.78f, 0f), Quaternion.identity, Vector3.one * 0.78f, mats);
                 AddBoxColliderToBounds(g);
-                GameObject kGo = SpawnModel("TempleSymbolCrystal", pos, Quaternion.identity, Vector3.one * 1.25f, mats,
+                GameObject kGo = SpawnModel("HoloCrystal", pos, Quaternion.identity, Vector3.one * 1.25f, mats,
                     new Dictionary<string, string> { { "HoloCyan", "MansionGoldMat" } });
                 kGo.name = $"Artifact_{id}";
                 AddBoxColliderToBounds(kGo, false, 0.08f);
@@ -451,7 +451,7 @@ namespace MysteryRoomPuzzle.Editor
 
             // Wing 3 (South-West): Clockwork Gear Dial
             KeyItem a3 = MakeArt(Stage40MansionController.Art3SymbolId, "Golden Symbol", new Vector3(-2.2f, 0.9f, -1.6f));
-            GameObject gear = SpawnModel("ValveWheel", new Vector3(-2.2f, 1.2f, -0.7f), Quaternion.Euler(0f, 90f, 0f), Vector3.one, mats);
+            GameObject gear = SpawnModel("PipeValve", new Vector3(-2.2f, 1.2f, -0.7f), Quaternion.Euler(0f, 90f, 0f), Vector3.one, mats);
             AddBoxColliderToBounds(gear, false, 0.08f);
             gear.AddComponent<Stage40MansionNode>().ConfigureNode(ctrl, MansionNodeType.Wing3GearDial, 0, "Clockwork Gear Dial");
 

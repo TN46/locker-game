@@ -95,25 +95,27 @@ namespace MysteryRoomPuzzle
             card.transform.SetParent(hud, false);
             var rt = card.GetComponent<RectTransform>();
             rt.anchorMin = new Vector2(0.5f, 1f); rt.anchorMax = new Vector2(0.5f, 1f);
-            rt.anchoredPosition = new Vector2(0f, -92f); rt.sizeDelta = new Vector2(440f, 92f);
-            card.GetComponent<Image>().color = new Color(0.04f, 0.12f, 0.16f, 0.90f);
+            rt.anchoredPosition = new Vector2(0f, -108f); rt.sizeDelta = new Vector2(540f, 126f);
+            card.GetComponent<Image>().color = new Color(0.04f, 0.12f, 0.16f, 0.92f);
+            card.AddComponent<Outline>().effectColor = new Color(Palette.HoloCyan.r, Palette.HoloCyan.g, Palette.HoloCyan.b, 0.65f);
 
             var tGo = new GameObject("T", typeof(RectTransform), typeof(TextMeshProUGUI));
             tGo.transform.SetParent(card.transform, false);
-            var tr = tGo.GetComponent<RectTransform>(); tr.anchorMin = new Vector2(0, 0.48f); tr.anchorMax = Vector2.one; tr.offsetMin = Vector2.zero; tr.offsetMax = Vector2.zero;
-            hudTxt = tGo.GetComponent<TextMeshProUGUI>(); hudTxt.fontSize = 15f; hudTxt.color = Palette.HoloCyan; hudTxt.alignment = TextAlignmentOptions.Center;
+            var tr = tGo.GetComponent<RectTransform>(); tr.anchorMin = new Vector2(0, 0.54f); tr.anchorMax = Vector2.one; tr.offsetMin = Vector2.zero; tr.offsetMax = Vector2.zero;
+            hudTxt = tGo.GetComponent<TextMeshProUGUI>(); hudTxt.fontSize = 18f; hudTxt.fontStyle = FontStyles.Bold; hudTxt.color = Palette.HoloCyan; hudTxt.alignment = TextAlignmentOptions.Center;
 
             for (int i = 0; i < 3; i++)
             {
                 int cap = i;
                 var b = new GameObject("H_" + i, typeof(RectTransform), typeof(Image), typeof(Button));
                 b.transform.SetParent(card.transform, false);
-                var br = b.GetComponent<RectTransform>(); br.anchoredPosition = new Vector2(-120f + i * 120f, -22f); br.sizeDelta = new Vector2(105f, 34f);
+                var br = b.GetComponent<RectTransform>(); br.anchoredPosition = new Vector2(-164f + i * 164f, -28f); br.sizeDelta = new Vector2(150f, 56f);
                 b.GetComponent<Image>().color = new Color(0.10f, 0.30f, 0.44f, 1f);
+                b.AddComponent<Outline>().effectColor = new Color(Palette.HoloCyan.r, Palette.HoloCyan.g, Palette.HoloCyan.b, 0.65f);
                 var lGo = new GameObject("L", typeof(RectTransform), typeof(TextMeshProUGUI));
                 lGo.transform.SetParent(b.transform, false);
                 var lr = lGo.GetComponent<RectTransform>(); lr.anchorMin = Vector2.zero; lr.anchorMax = Vector2.one; lr.offsetMin = Vector2.zero; lr.offsetMax = Vector2.zero;
-                var lt = lGo.GetComponent<TextMeshProUGUI>(); lt.text = $"SHARD {i + 1}"; lt.fontSize = 13f; lt.color = Palette.IvoryText; lt.alignment = TextAlignmentOptions.Center;
+                var lt = lGo.GetComponent<TextMeshProUGUI>(); lt.text = $"SHARD {i + 1}"; lt.fontSize = 18f; lt.fontStyle = FontStyles.Bold; lt.color = Palette.IvoryText; lt.alignment = TextAlignmentOptions.Center;
                 b.GetComponent<Button>().onClick.AddListener(() => { if (cores != null && cap < cores.Length && cores[cap] != null) cores[cap].RotateCoreStep(); });
             }
         }

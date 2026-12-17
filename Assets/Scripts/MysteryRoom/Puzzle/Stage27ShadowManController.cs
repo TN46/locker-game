@@ -194,12 +194,13 @@ namespace MysteryRoomPuzzle
             var fBtn = new GameObject("FlashToggleBtn", typeof(RectTransform), typeof(Image), typeof(Button));
             fBtn.transform.SetParent(hud, false);
             var fr = fBtn.GetComponent<RectTransform>(); fr.anchorMin = new Vector2(1f, 0f); fr.anchorMax = new Vector2(1f, 0f);
-            fr.anchoredPosition = new Vector2(-190f, 255f); fr.sizeDelta = new Vector2(210f, 48f);
+            fr.anchoredPosition = new Vector2(-196f, 280f); fr.sizeDelta = new Vector2(276f, 68f);
             fBtn.GetComponent<Image>().color = new Color(0.25f, 0.20f, 0.08f, 1f);
+            fBtn.AddComponent<Outline>().effectColor = new Color(Palette.BrassAccent.r, Palette.BrassAccent.g, Palette.BrassAccent.b, 0.7f);
             var ft = new GameObject("L", typeof(RectTransform), typeof(TextMeshProUGUI));
             ft.transform.SetParent(fBtn.transform, false);
             var ftr = ft.GetComponent<RectTransform>(); ftr.anchorMin = Vector2.zero; ftr.anchorMax = Vector2.one; ftr.offsetMin = Vector2.zero; ftr.offsetMax = Vector2.zero;
-            var fl = ft.GetComponent<TextMeshProUGUI>(); fl.text = "FLASHLIGHT ON/OFF"; fl.fontSize = 14f; fl.color = Palette.IvoryText; fl.alignment = TextAlignmentOptions.Center;
+            var fl = ft.GetComponent<TextMeshProUGUI>(); fl.text = "FLASHLIGHT ON/OFF"; fl.fontSize = 19f; fl.fontStyle = FontStyles.Bold; fl.color = Palette.IvoryText; fl.alignment = TextAlignmentOptions.Center;
             fBtn.GetComponent<Button>().onClick.AddListener(ToggleFlashlight);
         }
     }

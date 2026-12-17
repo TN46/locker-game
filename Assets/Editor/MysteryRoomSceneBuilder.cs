@@ -1048,12 +1048,16 @@ namespace MysteryRoomPuzzle.Editor
             {
                 UnityEngine.UI.Image img = MakePanel(name, parent, bgCol, anchorMin, anchorMax, anchoredPos, sizeDelta, true);
                 UnityEngine.UI.Button btn = img.gameObject.AddComponent<UnityEngine.UI.Button>();
+                var outline = img.gameObject.AddComponent<UnityEngine.UI.Outline>();
+                outline.effectColor = new Color(Palette.BrassAccent.r, Palette.BrassAccent.g, Palette.BrassAccent.b, 0.55f);
+                outline.effectDistance = new Vector2(2.5f, -2.5f);
                 var colors = btn.colors;
                 colors.highlightedColor = bgCol * 1.15f;
                 colors.pressedColor = bgCol * 0.85f;
                 btn.colors = colors;
 
-                MakeText("Label", img.transform, label, fontSize, txtCol, TextAlignmentOptions.Center, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+                var labelTmp = MakeText("Label", img.transform, label, fontSize, txtCol, TextAlignmentOptions.Center, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+                labelTmp.fontStyle = FontStyles.Bold;
                 return btn;
             }
 
@@ -1086,26 +1090,28 @@ namespace MysteryRoomPuzzle.Editor
             MakeText("GameTitle", menuCard.transform, "MYSTERY ROOM\n<size=32><color=#F2ECE1>HIDDEN KEY & LOCKER PUZZLE</color></size>", 52f, Palette.BrassAccent, TextAlignmentOptions.Center,
                 new Vector2(0.05f, 0.68f), new Vector2(0.95f, 0.95f), Vector2.zero, Vector2.zero);
 
-            so.FindProperty("playButton").objectReferenceValue = MakeButton("PlayButton", menuCard.transform, "PLAY", Palette.BrassAccent, Palette.ObsidianBg, 30f,
-                new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 60f), new Vector2(420f, 78f));
-            so.FindProperty("mainSettingsButton").objectReferenceValue = MakeButton("SettingsButton", menuCard.transform, "SETTINGS", Palette.SlateSurface, Palette.IvoryText, 24f,
-                new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -38f), new Vector2(420f, 68f));
-            so.FindProperty("profileButton").objectReferenceValue = MakeButton("ProfileButton", menuCard.transform, "PROFILE", Palette.SlateSurface, Palette.IvoryText, 24f,
-                new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -124f), new Vector2(420f, 68f));
-            so.FindProperty("exitButton").objectReferenceValue = MakeButton("ExitButton", menuCard.transform, "EXIT", new Color(0.28f, 0.16f, 0.18f, 1f), Palette.IvoryText, 24f,
-                new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -210f), new Vector2(420f, 68f));
+            so.FindProperty("playButton").objectReferenceValue = MakeButton("PlayButton", menuCard.transform, "PLAY", Palette.BrassAccent, Palette.ObsidianBg, 34f,
+                new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 64f), new Vector2(460f, 88f));
+            so.FindProperty("mainSettingsButton").objectReferenceValue = MakeButton("SettingsButton", menuCard.transform, "SETTINGS", Palette.SlateSurface, Palette.IvoryText, 27f,
+                new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -38f), new Vector2(460f, 76f));
+            so.FindProperty("profileButton").objectReferenceValue = MakeButton("ProfileButton", menuCard.transform, "PROFILE", Palette.SlateSurface, Palette.IvoryText, 27f,
+                new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -130f), new Vector2(460f, 76f));
+            so.FindProperty("exitButton").objectReferenceValue = MakeButton("ExitButton", menuCard.transform, "EXIT", new Color(0.28f, 0.16f, 0.18f, 1f), Palette.IvoryText, 27f,
+                new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -222f), new Vector2(460f, 76f));
 
-            // 2. STAGE SELECT PANEL (Paginated 4 rows x 5 columns for Stages 1-40)
+            // 2. STAGE SELECT PANEL (Paginated 10 Stages per page: 2 rows x 5 columns across 4 pages)
             var stageSelect = MakePanel("StageSelectPanel", canvasGo.transform, Palette.ScrimOverlay, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, true);
             so.FindProperty("stageSelectPanel").objectReferenceValue = stageSelect.gameObject;
-            var ssCard = MakePanel("StageSelectCard", stageSelect.transform, Palette.CharcoalCard, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1680f, 880f), true);
-            var ssHeaderTxt = MakeText("Header", ssCard.transform, "STAGES 1 – 20", 34f, Palette.BrassAccent, TextAlignmentOptions.Center,
-                new Vector2(0.24f, 0.89f), new Vector2(0.76f, 0.97f), Vector2.zero, Vector2.zero);
+            var ssCard = MakePanel("StageSelectCard", stageSelect.transform, Palette.CharcoalCard, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1740f, 920f), true);
+            ssCard.gameObject.AddComponent<UnityEngine.UI.Outline>().effectColor = new Color(Palette.BrassAccent.r, Palette.BrassAccent.g, Palette.BrassAccent.b, 0.5f);
+            var ssHeaderTxt = MakeText("Header", ssCard.transform, "STAGES 1 – 10", 42f, Palette.BrassAccent, TextAlignmentOptions.Center,
+                new Vector2(0.22f, 0.87f), new Vector2(0.78f, 0.97f), Vector2.zero, Vector2.zero);
+            ssHeaderTxt.fontStyle = FontStyles.Bold;
             so.FindProperty("stageSelectPageLabel").objectReferenceValue = ssHeaderTxt;
-            so.FindProperty("stageSelectPage1Button").objectReferenceValue = MakeButton("Page1Btn", ssCard.transform, "1 – 20", Palette.BrassAccent, Palette.ObsidianBg, 20f,
-                new Vector2(0.14f, 0.93f), new Vector2(0.14f, 0.93f), Vector2.zero, new Vector2(180f, 48f));
-            so.FindProperty("stageSelectPage2Button").objectReferenceValue = MakeButton("Page2Btn", ssCard.transform, "21 – 40", Palette.SlateSurface, Palette.IvoryText, 20f,
-                new Vector2(0.86f, 0.93f), new Vector2(0.86f, 0.93f), Vector2.zero, new Vector2(180f, 48f));
+            so.FindProperty("stageSelectPage1Button").objectReferenceValue = MakeButton("Page1Btn", ssCard.transform, "<  PREV 10", Palette.SlateSurface, Palette.IvoryText, 24f,
+                new Vector2(0.13f, 0.915f), new Vector2(0.13f, 0.915f), Vector2.zero, new Vector2(250f, 72f));
+            so.FindProperty("stageSelectPage2Button").objectReferenceValue = MakeButton("Page2Btn", ssCard.transform, "NEXT 10  >", Palette.BrassAccent, Palette.ObsidianBg, 24f,
+                new Vector2(0.87f, 0.915f), new Vector2(0.87f, 0.915f), Vector2.zero, new Vector2(250f, 72f));
 
             string[] stageNames =
             {
@@ -1135,34 +1141,36 @@ namespace MysteryRoomPuzzle.Editor
 
             for (int i = 0; i < 40; i++)
             {
-                int slotIdx = i % 20;
+                int slotIdx = i % 10;
                 int col = slotIdx % 5;
                 int row = slotIdx / 5;
-                float x = (col - 2f) * 320f;
-                float y = 258f - row * 158f;
-                var cardBtn = MakeButton($"Stage{i + 1}Button", ssCard.transform, "", Palette.SlateSurface, Palette.IvoryText, 20f,
-                    new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(x, y), new Vector2(298f, 142f));
+                float x = (col - 2f) * 332f;
+                float y = 148f - row * 268f;
+                var cardBtn = MakeButton($"Stage{i + 1}Button", ssCard.transform, "", Palette.SlateSurface, Palette.IvoryText, 24f,
+                    new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(x, y), new Vector2(314f, 240f));
                 stageBtnsProp.GetArrayElementAtIndex(i).objectReferenceValue = cardBtn;
 
-                MakeText("StageTitle", cardBtn.transform, stageNames[i], 19f, Palette.IvoryText, TextAlignmentOptions.Center,
-                    new Vector2(0.05f, 0.50f), new Vector2(0.95f, 0.94f), Vector2.zero, Vector2.zero);
-                var statusTxt = MakeText("Status", cardBtn.transform, "UNLOCKED", 13f, Palette.BrassHighlight, TextAlignmentOptions.Center,
-                    new Vector2(0.05f, 0.04f), new Vector2(0.95f, 0.25f), Vector2.zero, Vector2.zero);
+                var titleTxt = MakeText("StageTitle", cardBtn.transform, stageNames[i], 24f, Palette.IvoryText, TextAlignmentOptions.Center,
+                    new Vector2(0.05f, 0.45f), new Vector2(0.95f, 0.94f), Vector2.zero, Vector2.zero);
+                titleTxt.fontStyle = FontStyles.Bold;
+                var statusTxt = MakeText("Status", cardBtn.transform, "TAP TO PLAY", 17f, Palette.BrassHighlight, TextAlignmentOptions.Center,
+                    new Vector2(0.05f, 0.06f), new Vector2(0.95f, 0.28f), Vector2.zero, Vector2.zero);
                 stageStatusProp.GetArrayElementAtIndex(i).objectReferenceValue = statusTxt;
 
-                var badge = MakePanel("CompletedBadge", cardBtn.transform, Palette.EmeraldSuccess, new Vector2(0.5f, 0.34f), new Vector2(0.5f, 0.34f), Vector2.zero, new Vector2(150f, 24f), false);
-                MakeText("Txt", badge.transform, "COMPLETED", 12f, Palette.ObsidianBg, TextAlignmentOptions.Center, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+                var badge = MakePanel("CompletedBadge", cardBtn.transform, Palette.EmeraldSuccess, new Vector2(0.5f, 0.24f), new Vector2(0.5f, 0.24f), Vector2.zero, new Vector2(210f, 42f), false);
+                var bTxt = MakeText("Txt", badge.transform, "COMPLETED", 16f, Palette.ObsidianBg, TextAlignmentOptions.Center, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+                bTxt.fontStyle = FontStyles.Bold;
                 stageBadgesProp.GetArrayElementAtIndex(i).objectReferenceValue = badge.gameObject;
 
-                var lockOv = MakePanel("LockOverlay", cardBtn.transform, new Color(0.06f, 0.08f, 0.11f, 0.78f), Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, false);
-                var lockIconImg = MakePanel("LockIcon", lockOv.transform, Color.white, new Vector2(0.5f, 0.62f), new Vector2(0.5f, 0.62f), Vector2.zero, new Vector2(44f, 44f), false);
+                var lockOv = MakePanel("LockOverlay", cardBtn.transform, new Color(0.06f, 0.08f, 0.11f, 0.80f), Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, false);
+                var lockIconImg = MakePanel("LockIcon", lockOv.transform, Color.white, new Vector2(0.5f, 0.56f), new Vector2(0.5f, 0.56f), Vector2.zero, new Vector2(64f, 64f), false);
                 lockIconImg.sprite = lockSpr;
                 lockIconImg.preserveAspect = true;
                 stageLocksProp.GetArrayElementAtIndex(i).objectReferenceValue = lockOv.gameObject;
-                if (i >= 20) cardBtn.gameObject.SetActive(false);
+                if (i >= 10) cardBtn.gameObject.SetActive(false);
             }
-            so.FindProperty("stageSelectBackButton").objectReferenceValue = MakeButton("BackButton", ssCard.transform, "BACK", Palette.ObsidianBg, Palette.IvoryText, 22f,
-                new Vector2(0.5f, 0.065f), new Vector2(0.5f, 0.065f), Vector2.zero, new Vector2(260f, 52f));
+            so.FindProperty("stageSelectBackButton").objectReferenceValue = MakeButton("BackButton", ssCard.transform, "BACK", Palette.ObsidianBg, Palette.IvoryText, 27f,
+                new Vector2(0.5f, 0.075f), new Vector2(0.5f, 0.075f), Vector2.zero, new Vector2(360f, 76f));
 
             // 3. IN-GAME HUD PANEL (Mobile SafeArea aware)
             var hud = MakePanel("HUDPanel", canvasGo.transform, Color.clear, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, false);
@@ -1170,49 +1178,51 @@ namespace MysteryRoomPuzzle.Editor
             so.FindProperty("hudPanel").objectReferenceValue = hud.gameObject;
 
             // Crosshair
-            var crosshair = MakePanel("Crosshair", hud.transform, new Color(1f, 1f, 1f, 0.85f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(10f, 10f), false);
+            var crosshair = MakePanel("Crosshair", hud.transform, new Color(1f, 1f, 1f, 0.90f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(12f, 12f), false);
 
-            // Top-Left Stage Badge (Stage number & name only — clean, no explanation clutter)
-            var topLeft = MakePanel("TopLeftStageCard", hud.transform, new Color(Palette.ObsidianBg.r, Palette.ObsidianBg.g, Palette.ObsidianBg.b, 0.82f),
-                new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(236f, -44f), new Vector2(432f, 56f), false);
-            so.FindProperty("stageHeaderText").objectReferenceValue = MakeText("StageHeader", topLeft.transform, "STAGE 1", 23f, Palette.BrassAccent, TextAlignmentOptions.MidlineLeft,
-                new Vector2(0.05f, 0.08f), new Vector2(0.95f, 0.92f), Vector2.zero, Vector2.zero);
+            // Top-Left Stage Badge (Stage number & name only — larger bold mobile typography)
+            var topLeft = MakePanel("TopLeftStageCard", hud.transform, new Color(Palette.ObsidianBg.r, Palette.ObsidianBg.g, Palette.ObsidianBg.b, 0.88f),
+                new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(328f, -56f), new Vector2(616f, 78f), false);
+            var tlOut = topLeft.gameObject.AddComponent<UnityEngine.UI.Outline>();
+            tlOut.effectColor = new Color(Palette.BrassAccent.r, Palette.BrassAccent.g, Palette.BrassAccent.b, 0.65f);
+            tlOut.effectDistance = new Vector2(2f, -2f);
+            var hdrTxt = MakeText("StageHeader", topLeft.transform, "STAGE 1", 30f, Palette.BrassAccent, TextAlignmentOptions.MidlineLeft,
+                new Vector2(0.05f, 0.08f), new Vector2(0.96f, 0.92f), Vector2.zero, Vector2.zero);
+            hdrTxt.fontStyle = FontStyles.Bold;
+            so.FindProperty("stageHeaderText").objectReferenceValue = hdrTxt;
             so.FindProperty("objectiveText").objectReferenceValue = null;
 
-            // Top-Right Utility Buttons + Clue Purchase Button (clear of Top-Right CoinCounterBadge)
-            var clueBtn = MakeButton("ClueButton", hud.transform, "    CLUE - 100 COINS", Palette.CharcoalCard, Palette.BrassHighlight, 17f,
-                new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-348f, -44f), new Vector2(244f, 56f));
-            var clueBorder = MakePanel("ClueBorder", clueBtn.transform, new Color(Palette.BrassAccent.r, Palette.BrassAccent.g, Palette.BrassAccent.b, 0.35f),
-                Vector2.zero, Vector2.one, Vector2.zero, new Vector2(-4f, -4f), false);
-            clueBorder.transform.SetAsFirstSibling();
+            // Top-Right Utility Buttons + Clue Purchase Button (clear of enlarged Top-Right CoinCounterBadge)
+            var clueBtn = MakeButton("ClueButton", hud.transform, "     CLUE - 100 COINS", Palette.CharcoalCard, Palette.BrassHighlight, 21f,
+                new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-446f, -56f), new Vector2(320f, 74f));
             var clueBtnIcon = MakePanel("BulbIcon", clueBtn.transform, Color.white,
-                new Vector2(0.06f, 0.16f), new Vector2(0.20f, 0.84f), Vector2.zero, Vector2.zero, false);
+                new Vector2(0.05f, 0.16f), new Vector2(0.18f, 0.84f), Vector2.zero, Vector2.zero, false);
             clueBtnIcon.sprite = bulbSpr;
             clueBtnIcon.preserveAspect = true;
             so.FindProperty("clueButton").objectReferenceValue = clueBtn;
 
-            so.FindProperty("pauseButton").objectReferenceValue = MakeButton("PauseButton", hud.transform, "PAUSE", Palette.CharcoalCard, Palette.IvoryText, 18f,
-                new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-70f, -110f), new Vector2(112f, 48f));
-            so.FindProperty("hudSettingsButton").objectReferenceValue = MakeButton("HudSettingsButton", hud.transform, "SETTINGS", Palette.CharcoalCard, Palette.IvoryText, 16f,
-                new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-194f, -110f), new Vector2(120f, 48f));
+            so.FindProperty("pauseButton").objectReferenceValue = MakeButton("PauseButton", hud.transform, "PAUSE", Palette.CharcoalCard, Palette.IvoryText, 21f,
+                new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-112f, -138f), new Vector2(176f, 64f));
+            so.FindProperty("hudSettingsButton").objectReferenceValue = MakeButton("HudSettingsButton", hud.transform, "SETTINGS", Palette.CharcoalCard, Palette.IvoryText, 20f,
+                new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-304f, -138f), new Vector2(188f, 64f));
             so.FindProperty("hintButton").objectReferenceValue = null;
 
             // Bottom-Left Mobile Joystick
-            var joyBgImg = MakePanel("MobileJoystick", hud.transform, Color.white, new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(170f, 170f), new Vector2(220f, 220f), true);
+            var joyBgImg = MakePanel("MobileJoystick", hud.transform, Color.white, new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(180f, 180f), new Vector2(244f, 244f), true);
             joyBgImg.sprite = joyBgSpr;
-            var joyKnobImg = MakePanel("Knob", joyBgImg.transform, Color.white, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(96f, 96f), false);
+            var joyKnobImg = MakePanel("Knob", joyBgImg.transform, Color.white, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(108f, 108f), false);
             joyKnobImg.sprite = joyKnobSpr;
             MobileJoystick joy = joyBgImg.gameObject.AddComponent<MobileJoystick>();
-            joy.BindParts(joyBgImg.rectTransform, joyKnobImg.rectTransform, 64f);
+            joy.BindParts(joyBgImg.rectTransform, joyKnobImg.rectTransform, 70f);
             so.FindProperty("mobileJoystick").objectReferenceValue = joy;
 
             // Bottom-Center Inventory Toggle + Drawer
-            var invToggle = MakeButton("InventoryToggleButton", hud.transform, "INVENTORY", Palette.CharcoalCard, Palette.BrassAccent, 18f,
-                new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 134f), new Vector2(190f, 44f));
+            var invToggle = MakeButton("InventoryToggleButton", hud.transform, "INVENTORY", Palette.CharcoalCard, Palette.BrassAccent, 22f,
+                new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 146f), new Vector2(256f, 58f));
             so.FindProperty("inventoryToggleButton").objectReferenceValue = invToggle;
 
             var invDrawer = MakePanel("InventoryDrawer", hud.transform, new Color(Palette.ObsidianBg.r, Palette.ObsidianBg.g, Palette.ObsidianBg.b, 0.85f),
-                new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 62f), new Vector2(560f, 92f), true);
+                new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 64f), new Vector2(580f, 96f), true);
             HorizontalLayoutGroup hlg = invDrawer.gameObject.AddComponent<HorizontalLayoutGroup>();
             hlg.spacing = 12f;
             hlg.padding = new RectOffset(14, 14, 8, 8);
@@ -1223,8 +1233,8 @@ namespace MysteryRoomPuzzle.Editor
             so.FindProperty("inventorySlotsRoot").objectReferenceValue = invDrawer.transform;
 
             // Bottom-Right Interact Button
-            var interBtn = MakeButton("InteractButton", hud.transform, "INTERACT", Palette.BrassAccent, Palette.ObsidianBg, 22f,
-                new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-190f, 150f), new Vector2(280f, 92f));
+            var interBtn = MakeButton("InteractButton", hud.transform, "INTERACT", Palette.BrassAccent, Palette.ObsidianBg, 26f,
+                new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-196f, 152f), new Vector2(328f, 112f));
             so.FindProperty("interactButton").objectReferenceValue = interBtn;
             so.FindProperty("interactButtonLabel").objectReferenceValue = interBtn.GetComponentInChildren<TextMeshProUGUI>();
 
@@ -1368,14 +1378,14 @@ namespace MysteryRoomPuzzle.Editor
             so.FindProperty("completeStatsText").objectReferenceValue = MakeText("CompleteStats", compCard.transform, "Clear Time: 00:00", 19f, Palette.PewterText, TextAlignmentOptions.Center,
                 new Vector2(0.08f, 0.22f), new Vector2(0.92f, 0.31f), Vector2.zero, Vector2.zero);
 
-            var nextBtn = MakeButton("NextStageButton", compCard.transform, "NEXT STAGE", Palette.EmeraldSuccess, Palette.ObsidianBg, 24f,
-                new Vector2(0.5f, 0.12f), new Vector2(0.5f, 0.12f), new Vector2(-180f, 0f), new Vector2(240f, 66f));
+            var nextBtn = MakeButton("NextStageButton", compCard.transform, "NEXT STAGE", Palette.EmeraldSuccess, Palette.ObsidianBg, 26f,
+                new Vector2(0.5f, 0.12f), new Vector2(0.5f, 0.12f), new Vector2(-196f, 0f), new Vector2(272f, 76f));
             so.FindProperty("nextStageButton").objectReferenceValue = nextBtn;
             so.FindProperty("nextStageButtonLabel").objectReferenceValue = nextBtn.GetComponentInChildren<TextMeshProUGUI>();
-            so.FindProperty("replayStageButton").objectReferenceValue = MakeButton("ReplayButton", compCard.transform, "REPLAY", Palette.SlateSurface, Palette.IvoryText, 22f,
-                new Vector2(0.5f, 0.12f), new Vector2(0.5f, 0.12f), new Vector2(60f, 0f), new Vector2(180f, 66f));
-            so.FindProperty("completeMainMenuButton").objectReferenceValue = MakeButton("CompleteMenuButton", compCard.transform, "MENU", Palette.ObsidianBg, Palette.IvoryText, 22f,
-                new Vector2(0.5f, 0.12f), new Vector2(0.5f, 0.12f), new Vector2(260f, 0f), new Vector2(160f, 66f));
+            so.FindProperty("replayStageButton").objectReferenceValue = MakeButton("ReplayButton", compCard.transform, "REPLAY", Palette.SlateSurface, Palette.IvoryText, 24f,
+                new Vector2(0.5f, 0.12f), new Vector2(0.5f, 0.12f), new Vector2(68f, 0f), new Vector2(204f, 76f));
+            so.FindProperty("completeMainMenuButton").objectReferenceValue = MakeButton("CompleteMenuButton", compCard.transform, "MENU", Palette.ObsidianBg, Palette.IvoryText, 24f,
+                new Vector2(0.5f, 0.12f), new Vector2(0.5f, 0.12f), new Vector2(280f, 0f), new Vector2(176f, 76f));
 
             // 10. WIRE PUZZLE PANEL (Stage 9)
             var wirePanel = MakePanel("WirePuzzlePanel", canvasGo.transform, Palette.ScrimOverlay, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, true);
@@ -1490,15 +1500,16 @@ namespace MysteryRoomPuzzle.Editor
             so.FindProperty("coinFlightLayer").objectReferenceValue = flightLayer;
 
             var coinBorder = MakePanel("CoinCounterBadge", canvasGo.transform, Palette.BrassAccent,
-                new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-112f, -44f), new Vector2(196f, 56f), false);
+                new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-144f, -56f), new Vector2(248f, 74f), false);
             var coinBg = MakePanel("CoinInnerBg", coinBorder.transform, Palette.CharcoalCard,
-                Vector2.zero, Vector2.one, Vector2.zero, new Vector2(-4f, -4f), false);
+                Vector2.zero, Vector2.one, Vector2.zero, new Vector2(-6f, -6f), false);
             var coinIconImg = MakePanel("CoinIcon", coinBg.transform, Color.white,
-                new Vector2(0.07f, 0.14f), new Vector2(0.31f, 0.86f), Vector2.zero, Vector2.zero, false);
+                new Vector2(0.06f, 0.12f), new Vector2(0.32f, 0.88f), Vector2.zero, Vector2.zero, false);
             coinIconImg.sprite = coinSpr;
             coinIconImg.preserveAspect = true;
-            var coinBalTxt = MakeText("CoinBalanceText", coinBg.transform, "0", 26f, Palette.BrassHighlight, TextAlignmentOptions.Right,
-                new Vector2(0.32f, 0.08f), new Vector2(0.90f, 0.92f), Vector2.zero, Vector2.zero);
+            var coinBalTxt = MakeText("CoinBalanceText", coinBg.transform, "0", 30f, Palette.BrassHighlight, TextAlignmentOptions.Right,
+                new Vector2(0.32f, 0.08f), new Vector2(0.92f, 0.92f), Vector2.zero, Vector2.zero);
+            coinBalTxt.fontStyle = FontStyles.Bold;
 
             CoinCounterUI coinCounterUi = coinBorder.gameObject.AddComponent<CoinCounterUI>();
             coinCounterUi.ConfigureCounter(coinBalTxt, coinBorder.rectTransform, coinIconImg.rectTransform);

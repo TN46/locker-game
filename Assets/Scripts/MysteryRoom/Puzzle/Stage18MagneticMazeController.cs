@@ -247,10 +247,10 @@ namespace MysteryRoomPuzzle
 
             var card = new GameObject("Card", typeof(RectTransform), typeof(UnityEngine.UI.Image));
             card.transform.SetParent(mazeModal.transform, false);
-            card.GetComponent<RectTransform>().sizeDelta = new Vector2(820f, 520f);
+            card.GetComponent<RectTransform>().sizeDelta = new Vector2(940f, 580f);
             card.GetComponent<UnityEngine.UI.Image>().color = Palette.CharcoalCard;
 
-            statusText = MakeText(card.transform, "Magnetic Controller", 20f, Palette.BrassHighlight, new Vector2(0.05f, 0.84f), new Vector2(0.95f, 0.95f));
+            statusText = MakeText(card.transform, "Magnetic Controller", 24f, Palette.BrassHighlight, new Vector2(0.05f, 0.85f), new Vector2(0.95f, 0.96f));
 
             // Mini 5x5 maze map on left side of card
             var mapGo = new GameObject("MazeMap", typeof(RectTransform), typeof(UnityEngine.UI.Image));
@@ -280,12 +280,12 @@ namespace MysteryRoomPuzzle
             ballUiDot.sizeDelta = new Vector2(32f, 32f);
             dotGo.GetComponent<UnityEngine.UI.Image>().color = Palette.BrassHighlight;
 
-            // Directional Magnet Buttons on right
-            MakeBtn(card.transform, "UP", new Vector2(195f, 70f), new Vector2(120f, 64f), Palette.BrassAccent, () => MoveBallStep(0, 1, out _));
-            MakeBtn(card.transform, "DOWN", new Vector2(195f, -80f), new Vector2(120f, 64f), Palette.BrassAccent, () => MoveBallStep(0, -1, out _));
-            MakeBtn(card.transform, "LEFT", new Vector2(65f, -5f), new Vector2(115f, 64f), Palette.SlateSurface, () => MoveBallStep(-1, 0, out _));
-            MakeBtn(card.transform, "RIGHT", new Vector2(325f, -5f), new Vector2(115f, 64f), Palette.SlateSurface, () => MoveBallStep(1, 0, out _));
-            MakeBtn(card.transform, "CLOSE", new Vector2(195f, -190f), new Vector2(210f, 52f), Palette.ObsidianBg, CloseModal);
+            // Larger Mobile Directional Magnet Buttons on right
+            MakeBtn(card.transform, "UP", new Vector2(215f, 92f), new Vector2(150f, 80f), Palette.BrassAccent, () => MoveBallStep(0, 1, out _));
+            MakeBtn(card.transform, "DOWN", new Vector2(215f, -92f), new Vector2(150f, 80f), Palette.BrassAccent, () => MoveBallStep(0, -1, out _));
+            MakeBtn(card.transform, "LEFT", new Vector2(60f, 0f), new Vector2(146f, 80f), Palette.SlateSurface, () => MoveBallStep(-1, 0, out _));
+            MakeBtn(card.transform, "RIGHT", new Vector2(370f, 0f), new Vector2(146f, 80f), Palette.SlateSurface, () => MoveBallStep(1, 0, out _));
+            MakeBtn(card.transform, "CLOSE", new Vector2(215f, -210f), new Vector2(250f, 64f), Palette.ObsidianBg, CloseModal);
         }
 
         private static TextMeshProUGUI MakeText(Transform p, string t, float sz, Color c, Vector2 aMin, Vector2 aMax)
@@ -306,7 +306,10 @@ namespace MysteryRoomPuzzle
             var rt = go.GetComponent<RectTransform>();
             rt.anchoredPosition = pos; rt.sizeDelta = size;
             go.GetComponent<UnityEngine.UI.Image>().color = bg;
-            MakeText(go.transform, txt, 19f, Palette.IvoryText, Vector2.zero, Vector2.one);
+            var outline = go.AddComponent<UnityEngine.UI.Outline>();
+            outline.effectColor = new Color(0.95f, 0.75f, 0.35f, 0.65f);
+            outline.effectDistance = new Vector2(2f, -2f);
+            MakeText(go.transform, txt, 23f, bg == Palette.BrassAccent ? Palette.ObsidianBg : Palette.IvoryText, Vector2.zero, Vector2.one);
             go.GetComponent<Button>().onClick.AddListener(act);
         }
     }

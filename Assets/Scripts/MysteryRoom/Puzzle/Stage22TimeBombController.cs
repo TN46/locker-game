@@ -19,6 +19,8 @@ namespace MysteryRoomPuzzle
         private float remainingSeconds;
         private int cutStep;
         private bool isDefused;
+        private readonly HashSet<string> cutWires = new HashSet<string>();
+        private Stage22BombWireButton[] wireButtons;
         private TextMeshProUGUI timerHudText;
         private GameObject bombModal;
         private TextMeshProUGUI modalTimerText;
@@ -29,9 +31,11 @@ namespace MysteryRoomPuzzle
         public bool IsDefused => isDefused;
         public override string ActionLabel => isDefused ? "Bomb Defused" : "Inspect Time Bomb";
 
-        public void ConfigureBomb(Transform door, KeyItem keyItem, Renderer led)
+        public bool IsWireCut(string color) => cutWires.Contains(color);
+
+        public void ConfigureBomb(Transform door, KeyItem keyItem, Renderer led, Stage22BombWireButton[] wires = null)
         {
-            compartmentDoor = door; defuseKey = keyItem; bombLedRenderer = led;
+            compartmentDoor = door; defuseKey = keyItem; bombLedRenderer = led; wireButtons = wires;
             objectName = "Countdown Time Bomb"; canInspect = false; maxInteractDistance = 3.8f;
             if (defuseKey != null) defuseKey.SetRevealed(false);
             remainingSeconds = totalSeconds;
@@ -60,10 +64,26 @@ namespace MysteryRoomPuzzle
         public bool CutWire(string color, out string feedback)
         {
             if (isDefused) { feedback = "Bomb already defused!"; return true; }
+            if (cutWires.Contains(color))
+            {
+                feedback = $"{color} wire already cut! Next: {RequiredOrder[Mathf.Clamp(cutStep, 0, RequiredOrder.Length - 1)]}";
+                if (modalStatusText != null) modalStatusText.text = feedback;
+                UIManager.Instance?.ShowToast(feedback, false, 1.8f);
+                return true;
+            }
 
             if (RequiredOrder[cutStep] == color)
             {
+                cutWires.Add(color);
                 cutStep++;
+                if (wireButtons != null)
+                {
+                    for (int i = 0; i < wireButtons.Length; i++)
+                    {
+                        if (wireButtons[i] != null && wireButtons[i].WireColor == color && !wireButtons[i].IsAlreadyCut)
+                            wireButtons[i].MarkCutVisual();
+                    }
+                }
                 AudioManager.Instance?.PlaySfx(SfxType.WireConnect);
                 if (cutStep >= RequiredOrder.Length)
                 {
@@ -75,6 +95,7 @@ namespace MysteryRoomPuzzle
                 }
                 feedback = $"Cut {color}! ({cutStep}/{RequiredOrder.Length})";
                 if (modalStatusText != null) modalStatusText.text = feedback;
+                UIManager.Instance?.ShowToast(feedback, false, 1.8f);
                 return true;
             }
 

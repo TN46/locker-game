@@ -1,6 +1,6 @@
 # Mystery Room – Hidden Key & Locker Puzzle (Unity 3D)
 
-A 3D first-person mystery room puzzle game built in **Unity 6 (6000.7.0f1, URP)** and **C#** for **Android** and **iOS**, featuring ten handcrafted playable stages, touch/swipe mobile controls, an inventory & inspection system, custom 3D `.obj` assets, audio, and local + Firebase-ready save progression.
+A 3D first-person mystery room puzzle game built in **Unity 6 (6000.7.0f1, URP)** and **C#** for **Android** and **iOS**, featuring **40 playable stages**, paginated Stage Select (Pages 1–20 & 21–40), mobile SafeArea HUD & cinematic Stage Objective overlays on Stages 21–40, touch/swipe mobile controls, an inventory & inspection system, custom 3D `.obj` assets, audio, 50-coin locker rewards / 100-coin Smart Clues, and local + Firebase-ready save progression.
 
 ---
 
@@ -63,7 +63,29 @@ A 3D first-person mystery room puzzle game built in **Unity 6 (6000.7.0f1, URP)*
 - **Stage 17 – Weight Balance Room (`Stage17_Room.unity`)**: Place Iron (`2kg`) + Metal Ball (`5kg`) on Left and Wood (`3kg`) + Stone (`4kg`) on Right (`Stage17BalanceController.cs`) so both sides balance at `7 kg`.
 - **Stage 18 – Magnetic Maze (`Stage18_Room.unity`)**: Drive the steel ball manually through the glass maze avoiding hazards to the finish goal (`Stage18MagneticMazeController.cs`).
 - **Stage 19 – Ancient Symbol Temple (`Stage19_Room.unity`)**: Rotate the 3 carved stone wheels to `Moon`, `Sun`, and `Eye` (`Stage19TempleController.cs`) to slide open the stone door into the secret locker room.
-- **Stage 20 – Security Room Finale (`Stage20_Room.unity`)**: Inspect all 4 CCTV camera feeds (`4, 7, 2, 9`), enter `4729` on the control panel (`Stage20SecurityController.cs`) to open the security door, unlock the Final Reward Locker, and trigger the **20-Stage Final Victory Screen** (`"CONGRATULATIONS! You Have Completed All 20 Stages!"`, 20 stage badges, Master 20 Badge, Total Coins, confetti & victory music).
+- **Stage 20 – Security Room Finale (`Stage20_Room.unity`)**: Inspect all 4 CCTV camera feeds (`4, 7, 2, 9`), enter `4729` on the control panel (`Stage20SecurityController.cs`) to open the security door, unlock the locker, and unlock Stage 21.
+
+### Stages 21–40 & Upgraded UI/UX
+- **Stage 21 – Moving Floor Trap (`Stage21_Room.unity`)**: Cross the safe floor tile sequence (`Crescent → Trident → Serpent → Crown`; `Stage21FloorTrapController.cs`) without tripping trap tiles.
+- **Stage 22 – Time Bomb Puzzle (`Stage22_Room.unity`)**: Cut wires in document order (`Blue → Yellow → Green → Red`; `Stage22TimeBombController.cs`) within the 3-minute countdown (`-25s` penalty on wrong cut).
+- **Stage 23 – Invisible Ink Mystery (`Stage23_Room.unity`)**: Collect and toggle ON the UV Flashlight to scan cipher clues (`7391`; `Stage23InvisibleInkController.cs`) while ignoring red-herring decoys.
+- **Stage 24 – Rotating Room (`Stage24_Room.unity`)**: Rotate the gyro chamber (`90° → 180° → 270° → 180°`; `Stage24RotatingRoomController.cs`) to guide the steel ball into the target dock.
+- **Stage 25 – Mirror Clone Mystery (`Stage25_Room.unity`)**: Align the 3 real reflection mirrors (`6419`; ignore decoy) to unlock the secret door (`Stage25MirrorCloneController.cs`).
+- **Stage 26 – Sound Detective (`Stage26_Room.unity`)**: Play back and repeat both multi-speaker tone rounds (`Stage26SoundDetectiveController.cs`).
+- **Stage 27 – Shadow Man (`Stage27_Room.unity`)**: Manage flashlight battery, hide in storage cabinets from the patrolling/chasing Shadow Man (`Stage27ShadowManController.cs`), and flip all 3 emergency breakers.
+- **Stage 28 – Chemical Lab (`Stage28_Room.unity`)**: Pour `Sulfur → Cobalt → Emerald → Violet` into the mixing beaker (`Stage28ChemicalLabController.cs`).
+- **Stage 29 – Train Escape (`Stage29_Room.unity`)**: Unlock the suitcase (`529`) before arrival countdown expiry, claim the Brake Key, and halt the runaway train (`Stage29TrainController.cs`).
+- **Stage 30 – Ancient Guardian (`Stage30_Room.unity`)**: Socket the 4 Elemental Relics on the Guardian Statue and repeat both glowing rune memory sequences (`Stage30GuardianController.cs`).
+- **Stage 31 – Time Loop Room (`Stage31_Room.unity`)**: Gather clues across 60s Time Loops (`38`, `5`, `2` persisted via `SaveManager`) and enter `3852` (`Stage31TimeLoopController.cs`).
+- **Stage 32 – Laser Security Maze (`Stage32_Room.unity`)**: Toggle paired security switches to bypass laser banks (`Stage32LaserCorridorController.cs`) and seize the Security Keycard.
+- **Stage 33 – Magnetic Crane (`Stage33_Room.unity`)**: Operate gantry crane HUD controls to magnet-stack all 3 crates onto the target platform (`Stage33CraneController.cs`).
+- **Stage 34 – Prison Escape (`Stage34_Room.unity`)**: Collect the Metal Spoon, pry the loose cell panel open, evade the patrolling guard (`Stage34GuardPatrol.cs`, `Stage34PrisonController.cs`), and grab the Security Key.
+- **Stage 35 – Underwater Mystery (`Stage35_Room.unity`)**: Manage oxygen & refill station while sealing valves `B → D → A → C` (`Stage35UnderwaterController.cs`).
+- **Stage 36 – Hologram Puzzle (`Stage36_Room.unity`)**: Align the 3 hologram shards (`90°`, `180°`, `270°`) to project code `6184` (`Stage36HologramController.cs`).
+- **Stage 37 – Detective Crime Scene (`Stage37_Room.unity`)**: Catalog evidence and connect `Dr. Vance + Clocktower + 11:45 PM` on the interactive Evidence Board (`Stage37CrimeBoardController.cs`).
+- **Stage 38 – Gravity Switch Room (`Stage38_Room.unity`)**: Shift directional gravity (`Left → Ceiling → Right → Floor`; `Stage38GravityController.cs`).
+- **Stage 39 – Multi-Room Mystery (`Stage39_Room.unity`)**: Clear Room 1 Symbols (`"39"`), Room 2 Mirrors (`"74"`), and Room 3 Master Lock (`"3974"`) sequentially (`Stage39MultiRoomController.cs`).
+- **Stage 40 – Ultimate Mystery Mansion (`Stage40_Room.unity`)**: Complete all 4 Mansion Wings (`Ancient Key`, `Crystal`, `Golden Symbol`, `Secret Medallion`), place them on the Central Pedestal (`Stage40MansionController.cs`), open the Grand Vault Locker, and trigger the **40-Stage Final Victory Screen** (`"CONGRATULATIONS! You Have Completed All 40 Stages!"`, 40 stage stars, `MasterBadge40`, coin balance, confetti & victory music).
 
 ---
 
@@ -77,19 +99,19 @@ A 3D first-person mystery room puzzle game built in **Unity 6 (6000.7.0f1, URP)*
 ## Project Architecture (`Assets/Scripts/MysteryRoom/`)
 - `Core/Palette.cs` – Centralized color tokens for materials, lighting, and UI.
 - `Core/GameManager.cs` – Game state machine (`MainMenu`, `StageSelect`, `Playing`, `Paused`, `Inspecting`, `Keypad`, `WirePuzzle`, `StageCompleted`) & scene transitions.
-- `Core/StageConfig.cs` – Per-stage `ScriptableObject` (`Assets/Resources/StageConfigs/Stage1Config..Stage20Config.asset`).
+- `Core/StageConfig.cs` – Per-stage `ScriptableObject` (`Assets/Resources/StageConfigs/Stage1Config..Stage40Config.asset`).
 - `Core/StageManager.cs` – Tracks stage progress, hints, completion timing, and unlocks.
-- `Core/CoinManager.cs` – Global reusable 50-coin locker reward & 100-coin clue spending manager (tracks claim flags across stages 1–20).
+- `Core/CoinManager.cs` – Global reusable 50-coin locker reward & 100-coin clue spending manager (tracks claim flags across stages 1–40).
 - `Core/ClueManager.cs` – Progress-aware Smart Clue evaluator that inspects missing keys, passwords, and multi-step puzzle state before revealing only the next incomplete step.
 - `Core/AudioManager.cs` – Mystery background music + SFX playback (including coin rewards & clue reveals) & saved volume controls.
 - `Player/PlayerController.cs` – `CharacterController` movement with joystick + keyboard support.
 - `Player/CameraController.cs` – Multi-touch look swipe + smooth camera zoom for Object Inspection.
 - `Interaction/InteractiveObject.cs` & `InteractionManager.cs` – Raycasting, highlight feedback, and close-up inspection.
-- `Inventory/InventoryManager.cs` – Key collection, selection state, icon/name display, and used-key tracking.
-- `Puzzle/KeyItem.cs`, `KeyholeController.cs`, `PasswordLockController.cs`, `LockerController.cs`, `CoinRewardController.cs`, `CeilingFanSpinner.cs`, `ClueObject.cs`, `MovableVase.cs`, `WallClockController.cs`, `DroppingKeyController.cs`, `FanSwitchController.cs`, `NumberedBook.cs`, `WallMirrorController.cs`, `WirePuzzleController.cs`, `CandleController.cs`, `IceBlockController.cs`.
-- `Save/SaveManager.cs`, `Save/StageRewardData.cs`, `Save/FirebaseSyncService.cs` – Local JSON + `PlayerPrefs` persistence for stages, coin balance, claimed stage rewards (`stageRewardsClaimed[20]`), clue history, and Firebase Auth + Firestore integration hook.
-- `UI/UIManager.cs`, `UI/CoinCounterUI.cs`, `UI/CluePurchaseUI.cs`, `UI/MobileJoystick.cs`, `UI/MenuCameraOrbit.cs`.
-- `Editor/MysteryRoomSceneBuilder.cs` – Menu items under `MysteryRoom/` to rebuild materials, configs, UI, and scenes.
+- `Inventory/InventoryManager.cs` – Key collection, selection state, icon/name/description display, and used-key tracking.
+- `Puzzle/*` – Modular stage controllers for Stages 1–40 plus reusable `KeyItem`, `KeyholeController`, `PasswordLockController`, `LockerController`, `CoinRewardController`, `ClueObject`.
+- `Save/SaveManager.cs`, `Save/StageRewardData.cs`, `Save/FirebaseSyncService.cs` – Local JSON + `PlayerPrefs` persistence for stages 1–40, coin balance, claimed stage rewards (`stageRewardsClaimed[40]`), persistent Time Loop clue notes, clue history, and Firebase Auth + Firestore integration hook.
+- `UI/UIManager.cs`, `UI/SafeAreaFitter.cs`, `UI/StageObjectiveHUD.cs`, `UI/CoinCounterUI.cs`, `UI/CluePurchaseUI.cs`, `UI/MobileJoystick.cs`, `UI/MenuCameraOrbit.cs`.
+- `Editor/MysteryRoomSceneBuilder*.cs` – Menu items under `MysteryRoom/` to rebuild materials, configs, UI, and all 40 scenes + APK (`BuildAll`, `BuildAndroidApk`).
 
 ---
 
@@ -106,7 +128,7 @@ The project uses local saving out of the box and includes `FirebaseSyncService.c
 1. Open this project in **Unity 6000.7.0f1** (Unity Hub → `C:\Users\ADMIN\Desktop\locker game\My project`).
 2. Ensure **Android Build Support** (OpenJDK + SDK/NDK) and/or **iOS Build Support** modules are installed in Unity Hub.
 3. Open **File → Build Profiles**:
-   - Confirm `MainMenu` and `Stage1_Room` through `Stage20_Room` (21 scenes total) are in the Scene List.
+   - Confirm `MainMenu` and `Stage1_Room` through `Stage40_Room` (41 scenes total) are in the Scene List.
    - Select **Android** (or **iOS** on macOS) and click **Switch Platform**.
    - Configure **Package Name** (e.g., `com.studio.mysteryroomlocker`) and **Minimum API Level** (Android 8.0 / API 26+ recommended).
 4. Click **Build** (or **Build And Run** with a USB-connected device).

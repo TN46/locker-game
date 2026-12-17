@@ -190,8 +190,8 @@ namespace MysteryRoomPuzzle
             BindClick(profileButton, () => OpenProfile());
             BindClick(exitButton, () => GameManager.Instance?.QuitGame());
             BindClick(stageSelectBackButton, () => ShowRootContext(true));
-            BindClick(stageSelectPage1Button, () => SetStageSelectPage(0));
-            BindClick(stageSelectPage2Button, () => SetStageSelectPage(1));
+            BindClick(stageSelectPage1Button, () => SetStageSelectPage(currentStagePage - 1));
+            BindClick(stageSelectPage2Button, () => SetStageSelectPage(currentStagePage + 1));
 
             for (int i = 0; i < stageButtons.Length; i++)
             {
@@ -309,7 +309,7 @@ namespace MysteryRoomPuzzle
 
         public void SetStageSelectPage(int page)
         {
-            currentStagePage = Mathf.Clamp(page, 0, 1);
+            currentStagePage = Mathf.Clamp(page, 0, 3);
             RefreshProgressionUI();
         }
 
@@ -324,14 +324,20 @@ namespace MysteryRoomPuzzle
         {
             if (SaveManager.Instance == null) return;
             if (stageSelectPageLabel != null)
-                stageSelectPageLabel.text = currentStagePage == 0 ? "STAGES 1 – 20" : "STAGES 21 – 40";
+            {
+                int first = currentStagePage * 10 + 1;
+                int last = (currentStagePage + 1) * 10;
+                stageSelectPageLabel.text = $"STAGES {first} – {last}";
+            }
+            if (stageSelectPage1Button != null) stageSelectPage1Button.interactable = currentStagePage > 0;
+            if (stageSelectPage2Button != null) stageSelectPage2Button.interactable = currentStagePage < 3;
 
             for (int i = 0; i < stageButtons.Length; i++)
             {
                 int stageNum = i + 1;
                 bool unlocked = SaveManager.Instance.IsStageUnlocked(stageNum);
                 bool completed = SaveManager.Instance.IsStageCompleted(stageNum);
-                bool visibleInPage = (i >= currentStagePage * 20) && (i < (currentStagePage + 1) * 20);
+                bool visibleInPage = (i >= currentStagePage * 10) && (i < (currentStagePage + 1) * 10);
 
                 if (stageButtons[i] != null)
                 {
@@ -344,8 +350,8 @@ namespace MysteryRoomPuzzle
                     stageCompletedBadges[i].SetActive(completed);
                 if (stageStatusTexts != null && i < stageStatusTexts.Length && stageStatusTexts[i] != null)
                 {
-                    stageStatusTexts[i].text = completed ? "COMPLETED" : (unlocked ? "UNLOCKED - TAP TO PLAY" : $"LOCKED (Complete Stage {stageNum - 1})");
-                    stageStatusTexts[i].color = completed ? Palette.EmeraldSuccess : (unlocked ? Palette.BrassHighlight : Palette.PewterText);
+                    stageStatusTexts[i].text = completed ? "" : (unlocked ? "TAP TO PLAY" : $"LOCKED (Stage {stageNum - 1})");
+                    stageStatusTexts[i].color = unlocked ? Palette.BrassHighlight : Palette.PewterText;
                 }
             }
         }

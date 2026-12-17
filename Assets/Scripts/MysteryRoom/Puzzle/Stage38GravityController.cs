@@ -107,30 +107,32 @@ namespace MysteryRoomPuzzle
             card.transform.SetParent(hud, false);
             var rt = card.GetComponent<RectTransform>();
             rt.anchorMin = new Vector2(0.5f, 1f); rt.anchorMax = new Vector2(0.5f, 1f);
-            rt.anchoredPosition = new Vector2(0f, -94f); rt.sizeDelta = new Vector2(450f, 106f);
-            card.GetComponent<Image>().color = new Color(0.06f, 0.08f, 0.16f, 0.90f);
+            rt.anchoredPosition = new Vector2(0f, -110f); rt.sizeDelta = new Vector2(680f, 144f);
+            card.GetComponent<Image>().color = new Color(0.06f, 0.08f, 0.16f, 0.92f);
+            card.AddComponent<Outline>().effectColor = new Color(Palette.HoloCyan.r, Palette.HoloCyan.g, Palette.HoloCyan.b, 0.65f);
 
             var tGo = new GameObject("T", typeof(RectTransform), typeof(TextMeshProUGUI));
             tGo.transform.SetParent(card.transform, false);
-            var tr = tGo.GetComponent<RectTransform>(); tr.anchorMin = new Vector2(0, 0.48f); tr.anchorMax = Vector2.one; tr.offsetMin = Vector2.zero; tr.offsetMax = Vector2.zero;
-            hudTxt = tGo.GetComponent<TextMeshProUGUI>(); hudTxt.fontSize = 14f; hudTxt.color = Palette.HoloCyan; hudTxt.alignment = TextAlignmentOptions.Center;
+            var tr = tGo.GetComponent<RectTransform>(); tr.anchorMin = new Vector2(0, 0.56f); tr.anchorMax = Vector2.one; tr.offsetMin = Vector2.zero; tr.offsetMax = Vector2.zero;
+            hudTxt = tGo.GetComponent<TextMeshProUGUI>(); hudTxt.fontSize = 18f; hudTxt.fontStyle = FontStyles.Bold; hudTxt.color = Palette.HoloCyan; hudTxt.alignment = TextAlignmentOptions.Center;
 
-            CreateBtn(card.transform, "LEFT", new Vector2(-150f, -24f), () => SetGravityDirection((int)GravityDir.LeftWall));
-            CreateBtn(card.transform, "CEILING", new Vector2(-50f, -24f), () => SetGravityDirection((int)GravityDir.Ceiling));
-            CreateBtn(card.transform, "RIGHT", new Vector2(50f, -24f), () => SetGravityDirection((int)GravityDir.RightWall));
-            CreateBtn(card.transform, "FLOOR", new Vector2(150f, -24f), () => SetGravityDirection((int)GravityDir.Floor));
+            CreateBtn(card.transform, "LEFT", new Vector2(-234f, -28f), () => SetGravityDirection((int)GravityDir.LeftWall));
+            CreateBtn(card.transform, "CEILING", new Vector2(-78f, -28f), () => SetGravityDirection((int)GravityDir.Ceiling));
+            CreateBtn(card.transform, "RIGHT", new Vector2(78f, -28f), () => SetGravityDirection((int)GravityDir.RightWall));
+            CreateBtn(card.transform, "FLOOR", new Vector2(234f, -28f), () => SetGravityDirection((int)GravityDir.Floor));
         }
 
         private void CreateBtn(Transform parent, string label, Vector2 pos, UnityEngine.Events.UnityAction act)
         {
             var go = new GameObject("G_" + label, typeof(RectTransform), typeof(Image), typeof(Button));
             go.transform.SetParent(parent, false);
-            var rt = go.GetComponent<RectTransform>(); rt.anchoredPosition = pos; rt.sizeDelta = new Vector2(92f, 36f);
+            var rt = go.GetComponent<RectTransform>(); rt.anchoredPosition = pos; rt.sizeDelta = new Vector2(146f, 64f);
             go.GetComponent<Image>().color = new Color(0.14f, 0.25f, 0.44f, 1f);
+            go.AddComponent<Outline>().effectColor = new Color(Palette.HoloCyan.r, Palette.HoloCyan.g, Palette.HoloCyan.b, 0.65f);
             var tGo = new GameObject("L", typeof(RectTransform), typeof(TextMeshProUGUI));
             tGo.transform.SetParent(go.transform, false);
             var tr = tGo.GetComponent<RectTransform>(); tr.anchorMin = Vector2.zero; tr.anchorMax = Vector2.one; tr.offsetMin = Vector2.zero; tr.offsetMax = Vector2.zero;
-            var txt = tGo.GetComponent<TextMeshProUGUI>(); txt.text = label; txt.fontSize = 13f; txt.color = Palette.IvoryText; txt.alignment = TextAlignmentOptions.Center;
+            var txt = tGo.GetComponent<TextMeshProUGUI>(); txt.text = label; txt.fontSize = 19f; txt.fontStyle = FontStyles.Bold; txt.color = Palette.IvoryText; txt.alignment = TextAlignmentOptions.Center;
             go.GetComponent<Button>().onClick.AddListener(act);
         }
     }

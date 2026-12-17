@@ -24,15 +24,19 @@ namespace MysteryRoomPuzzle.Tests
                 Assert.AreNotEqual("Default-Material", mat.name, $"Default-Material on {mr.gameObject.name} in {sceneName}");
             }
 
+            foreach (InteractiveObject io in Object.FindObjectsByType<InteractiveObject>(FindObjectsSortMode.None))
+            {
+                Assert.IsNotNull(io.GetComponentInChildren<Collider>(), $"InteractiveObject '{io.name}' has no Collider in {sceneName}");
+            }
+
             Assert.IsNull(GameObject.Find("HintButton"), $"Free HintButton must not exist in {sceneName}");
+            Assert.IsNull(GameObject.Find("StageIntroModal"), $"No intro instruction banner should appear in {sceneName}");
+            Assert.IsNull(GameObject.Find("ObjectiveChecklistCard"), $"No instruction checklist should appear in {sceneName}");
             Assert.IsNotNull(Object.FindAnyObjectByType<SafeAreaFitter>(), $"SafeAreaFitter missing in {sceneName}");
 
             var objHud = StageObjectiveHUD.Instance;
             Assert.IsNotNull(objHud, $"StageObjectiveHUD missing in {sceneName}");
-            Assert.IsTrue(objHud.IsIntroOpen, $"Cinematic Intro should show on enter in {sceneName}");
-            objHud.DismissIntro();
-            yield return null;
-            Assert.IsFalse(objHud.IsIntroOpen);
+            Assert.IsFalse(objHud.IsIntroOpen, $"Stage {sceneName} should start directly in Playing without intro popup");
             Assert.AreEqual(GameState.Playing, GameManager.Instance.CurrentState);
         }
 
@@ -101,15 +105,27 @@ namespace MysteryRoomPuzzle.Tests
         [UnityTest]
         public IEnumerator Stage22_TimeBomb_Passes()
         {
-            SaveManager.Instance?.ResetAllProgress();
             yield return LoadStageAndDismissIntro("Stage22_Room");
             var ctrl = Object.FindAnyObjectByType<Stage22TimeBombController>();
+            Assert.IsNotNull(ctrl.GetComponent<Collider>(), "TimeBomb itself must have a Collider to open modal on tap");
+            ctrl.Interact(InteractionManager.Instance);
+            Assert.IsNotNull(GameObject.Find("Stage22BombPanel"), "Interacting with TimeBomb must open 4-wire UI modal");
+            ctrl.CloseModal();
+
             float tBefore = ctrl.RemainingSeconds;
             ctrl.CutWire("Red", out _); // wrong first wire -25s
             Assert.Less(ctrl.RemainingSeconds, tBefore - 20f);
 
-            foreach (string w in Stage22TimeBombController.RequiredOrder)
-                ctrl.CutWire(w, out _);
+            // Verify cutting Blue cleanly + re-tapping Blue does NOT penalize!
+            var wires = Object.FindObjectsByType<Stage22BombWireButton>(FindObjectsSortMode.None);
+            var blueWire = wires.First(w => w.WireColor == "Blue");
+            blueWire.Interact(InteractionManager.Instance);
+            float afterBlue = ctrl.RemainingSeconds;
+            blueWire.Interact(InteractionManager.Instance); // double tap safe
+            Assert.GreaterOrEqual(ctrl.RemainingSeconds, afterBlue - 1f, "Re-tapping already cut Blue wire must not penalize -25s");
+
+            foreach (string w in Stage22TimeBombController.RequiredOrder.Skip(1))
+                wires.First(b => b.WireColor == w).Interact(InteractionManager.Instance);
 
             Assert.IsTrue(ctrl.IsDefused);
             yield return new WaitForSeconds(0.85f);
@@ -143,9 +159,14 @@ namespace MysteryRoomPuzzle.Tests
         [UnityTest]
         public IEnumerator Stage24_RotatingRoom_Passes()
         {
-            SaveManager.Instance?.ResetAllProgress();
             yield return LoadStageAndDismissIntro("Stage24_Room");
             var ctrl = Object.FindAnyObjectByType<Stage24RotatingRoomController>();
+            Assert.IsNotNull(ctrl.GetComponent<Collider>(), "Rotating board must have a Collider so player can open Rotate modal");
+            Assert.IsNotNull(GameObject.Find("Stage24RotateHudCard"), "Stage 24 HUD quick rotate bar must exist");
+            ctrl.Interact(InteractionManager.Instance);
+            Assert.IsNotNull(GameObject.Find("Stage24RotatePanel"), "Interacting with MagneticMazeBoard must open Stage24RotatePanel");
+            ctrl.CloseModal();
+
             foreach (int deg in Stage24RotatingRoomController.RequiredSequence)
                 ctrl.RotateRoomToStep(deg);
 

@@ -112,22 +112,24 @@ namespace MysteryRoomPuzzle
             card.transform.SetParent(hud, false);
             var rt = card.GetComponent<RectTransform>();
             rt.anchorMin = new Vector2(0.5f, 1f); rt.anchorMax = new Vector2(0.5f, 1f);
-            rt.anchoredPosition = new Vector2(0f, -92f); rt.sizeDelta = new Vector2(470f, 96f);
-            card.GetComponent<Image>().color = new Color(0.08f, 0.06f, 0.16f, 0.90f);
+            rt.anchoredPosition = new Vector2(0f, -108f); rt.sizeDelta = new Vector2(540f, 126f);
+            card.GetComponent<Image>().color = new Color(0.08f, 0.06f, 0.16f, 0.92f);
+            card.AddComponent<Outline>().effectColor = new Color(Palette.HoloCyan.r, Palette.HoloCyan.g, Palette.HoloCyan.b, 0.60f);
 
             var tGo = new GameObject("T", typeof(RectTransform), typeof(TextMeshProUGUI));
             tGo.transform.SetParent(card.transform, false);
-            var tr = tGo.GetComponent<RectTransform>(); tr.anchorMin = new Vector2(0, 0.36f); tr.anchorMax = Vector2.one; tr.offsetMin = Vector2.zero; tr.offsetMax = Vector2.zero;
-            hudTxt = tGo.GetComponent<TextMeshProUGUI>(); hudTxt.fontSize = 14f; hudTxt.color = Palette.HoloCyan; hudTxt.alignment = TextAlignmentOptions.Center;
+            var tr = tGo.GetComponent<RectTransform>(); tr.anchorMin = new Vector2(0, 0.46f); tr.anchorMax = Vector2.one; tr.offsetMin = Vector2.zero; tr.offsetMax = Vector2.zero;
+            hudTxt = tGo.GetComponent<TextMeshProUGUI>(); hudTxt.fontSize = 17f; hudTxt.fontStyle = FontStyles.Bold; hudTxt.color = Palette.HoloCyan; hudTxt.alignment = TextAlignmentOptions.Center;
 
             var btnGo = new GameObject("ShiftLoopBtn", typeof(RectTransform), typeof(Image), typeof(Button));
             btnGo.transform.SetParent(card.transform, false);
-            var br = btnGo.GetComponent<RectTransform>(); br.anchoredPosition = new Vector2(0f, -26f); br.sizeDelta = new Vector2(210f, 30f);
+            var br = btnGo.GetComponent<RectTransform>(); br.anchoredPosition = new Vector2(0f, -30f); br.sizeDelta = new Vector2(280f, 50f);
             btnGo.GetComponent<Image>().color = new Color(0.24f, 0.16f, 0.44f, 1f);
+            btnGo.AddComponent<Outline>().effectColor = new Color(Palette.HoloCyan.r, Palette.HoloCyan.g, Palette.HoloCyan.b, 0.65f);
             var lGo = new GameObject("L", typeof(RectTransform), typeof(TextMeshProUGUI));
             lGo.transform.SetParent(btnGo.transform, false);
             var lr = lGo.GetComponent<RectTransform>(); lr.anchorMin = Vector2.zero; lr.anchorMax = Vector2.one; lr.offsetMin = Vector2.zero; lr.offsetMax = Vector2.zero;
-            var lt = lGo.GetComponent<TextMeshProUGUI>(); lt.text = "SHIFT LOOP PHASE"; lt.fontSize = 13f; lt.color = Palette.IvoryText; lt.alignment = TextAlignmentOptions.Center;
+            var lt = lGo.GetComponent<TextMeshProUGUI>(); lt.text = "SHIFT LOOP PHASE"; lt.fontSize = 17f; lt.fontStyle = FontStyles.Bold; lt.color = Palette.IvoryText; lt.alignment = TextAlignmentOptions.Center;
             btnGo.GetComponent<Button>().onClick.AddListener(AdvanceLoop);
         }
     }

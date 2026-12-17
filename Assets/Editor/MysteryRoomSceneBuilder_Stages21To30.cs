@@ -121,14 +121,12 @@ namespace MysteryRoomPuzzle.Editor
                 "A high-yield countdown bomb ticks on the laboratory table. Inspect the manual and cut the wires before zero!",
                 "Inspect Defusal Manual", "Cut Wires: Blue -> Yellow -> Green -> Red", "Collect Compartment Key & Unlock Locker");
 
-            var ctrlGo = new GameObject("Stage22_TimeBombController");
-            var ctrl = ctrlGo.AddComponent<Stage22TimeBombController>();
-
-            GameObject table = SpawnModel("WoodenTable", new Vector3(0f, 0f, 0.9f), Quaternion.identity, Vector3.one, mats);
+            GameObject table = SpawnModel("WoodenTable", new Vector3(0f, 0f, 0.9f), Quaternion.identity, new Vector3(1.38f, 1.0f, 1.15f), mats);
             AddBoxColliderToBounds(table);
 
-            GameObject bombGo = SpawnModel("TimeBomb", new Vector3(-0.35f, 0.79f, 0.9f), Quaternion.identity, Vector3.one, mats);
-            AddBoxColliderToBounds(bombGo, false, 0.06f);
+            GameObject bombGo = SpawnModel("TimeBomb", new Vector3(-0.48f, 0.79f, 0.92f), Quaternion.identity, Vector3.one, mats);
+            AddBoxColliderToBounds(bombGo, false, 0.04f);
+            var ctrl = bombGo.AddComponent<Stage22TimeBombController>();
             var tGo = new GameObject("BombClock");
             tGo.transform.SetParent(bombGo.transform, false);
             tGo.transform.localPosition = new Vector3(0f, 0.17f, -0.15f);
@@ -141,23 +139,46 @@ namespace MysteryRoomPuzzle.Editor
             var btns = new Stage22BombWireButton[4];
             for (int i = 0; i < 4; i++)
             {
-                GameObject wGo = SpawnModel("WireTerminalBox", new Vector3(0.28f + (i - 1.5f) * 0.16f, 0.79f, 0.88f),
-                    Quaternion.identity, new Vector3(0.22f, 0.45f, 0.35f), mats,
-                    new Dictionary<string, string> { { "LockerSteel", matNames[i] } });
+                string matKey = matNames[i];
+                var matOverrides = new Dictionary<string, string>
+                {
+                    { "LockerTrim", matKey },
+                    { "LockerSteel", matKey },
+                    { "BrassAccent", matKey },
+                    { "WireGreen", matKey },
+                    { "WireRed", matKey },
+                    { "WireBlue", matKey },
+                    { "LedIndicator", matKey }
+                };
+                GameObject wGo = SpawnModel("WireTerminalBox", new Vector3(0.02f + i * 0.30f, 0.79f, 0.90f),
+                    Quaternion.identity, new Vector3(0.22f, 0.55f, 0.42f), mats, matOverrides);
                 wGo.name = $"BombWire_{colors[i]}";
-                AddBoxColliderToBounds(wGo, false, 0.04f);
+                AddBoxColliderToBounds(wGo, false, 0.01f);
+
+                var lblGo = new GameObject("WireLabel");
+                lblGo.transform.SetParent(wGo.transform, false);
+                lblGo.transform.localPosition = new Vector3(0f, 0.34f, 0f);
+                lblGo.transform.localRotation = Quaternion.identity;
+                var lblTmp = lblGo.AddComponent<TextMeshPro>();
+                lblTmp.text = colors[i].ToUpperInvariant();
+                lblTmp.fontSize = 0.42f;
+                lblTmp.fontStyle = FontStyles.Bold;
+                lblTmp.color = Palette.IvoryText;
+                lblTmp.alignment = TextAlignmentOptions.Center;
+                lblTmp.rectTransform.sizeDelta = new Vector2(0.55f, 0.25f);
+
                 btns[i] = wGo.AddComponent<Stage22BombWireButton>();
-                btns[i].ConfigureWire(ctrl, colors[i]);
+                btns[i].ConfigureWire(ctrl, colors[i], lblTmp);
             }
 
-            SpawnNoteClue(new Vector3(-0.85f, 0.80f, 0.9f), Quaternion.Euler(0f, 15f, 0f), "DefusalManual",
+            SpawnNoteClue(new Vector3(-1.05f, 0.80f, 0.90f), Quaternion.Euler(0f, 15f, 0f), "DefusalManual",
                 "Defusal Protocol", "DEFUSE ORDER:\n1. BLUE\n2. YELLOW\n3. GREEN\n4. RED",
                 "Bomb Manual: Cut wires strictly in order: Blue -> Yellow -> Green -> Red. Wrong cut subtracts 25 seconds!", mats);
 
             GameObject drawerCab = CreateSimpleDrawerCabinet(new Vector3(-2.1f, 0f, 2.3f), 150f, mats, out Transform drawer);
             KeyItem rewardKey = SpawnStageKey("key_stage22_bomb", "Bomb Vault Key", "Defusal reward key.",
                 new Vector3(-2.1f, 0.72f, 2.15f), mats, "KeyMetal", false);
-            ctrl.ConfigureBomb(drawer, rewardKey, bombGo.GetComponentInChildren<Renderer>());
+            ctrl.ConfigureBomb(drawer, rewardKey, bombGo.GetComponentInChildren<Renderer>(), btns);
 
             var locker = CreateKeyholeLocker(22, "Stage22_Locker", new Vector3(2.2f, 0f, 2.3f), 195f, mats, "top_keyhole", "Lab Lock", "key_stage22_bomb");
             new GameObject("StageManager").AddComponent<StageManager>().Configure(cfg, locker);
@@ -229,15 +250,13 @@ namespace MysteryRoomPuzzle.Editor
                 "Rotate the chamber in 90-degree shifts following the wall sequence to roll the steel sphere into the target dock.",
                 "Inspect Wall Rotation Sequence", "Rotate Room: 90° -> 180° -> 270° -> 180°", "Collect Key & Unlock Locker");
 
-            var ctrlGo = new GameObject("Stage24_RotatingRoomController");
-            var ctrl = ctrlGo.AddComponent<Stage24RotatingRoomController>();
-
             GameObject pivot = new GameObject("GravityMazeRig");
             pivot.transform.position = new Vector3(-0.3f, 0.6f, 1.2f);
-            GameObject tray = SpawnModel("MagneticMazeBoard", Vector3.zero, Quaternion.identity, Vector3.one * 1.4f, mats, null, pivot.transform);
+            GameObject tray = SpawnModel("MazeBox", Vector3.zero, Quaternion.identity, Vector3.one * 1.4f, mats, null, pivot.transform);
             AddBoxColliderToBounds(tray, false, 0.04f);
+            var ctrl = tray.AddComponent<Stage24RotatingRoomController>();
 
-            GameObject ball = SpawnModel("MetalBall", new Vector3(-0.35f, 0.15f, -0.25f), Quaternion.identity, Vector3.one * 1.6f, mats, null, pivot.transform);
+            GameObject ball = SpawnModel("WeightMetalBall", new Vector3(-0.35f, 0.15f, -0.25f), Quaternion.identity, Vector3.one * 1.6f, mats, null, pivot.transform);
             SpawnTextPlaque(new Vector3(-1.5f, 1.85f, 3.42f), Quaternion.Euler(90f, 180f, 0f), "RotationSequenceClue",
                 "GYRO SEQUENCE:\n90° -> 180° -> 270° -> 180°", mats, Palette.ObsidianBg, new Vector2(2.4f, 1.6f), 0.14f);
 
@@ -375,7 +394,7 @@ namespace MysteryRoomPuzzle.Editor
             var swArr = new Stage27PowerSwitch[3];
             for (int i = 0; i < 3; i++)
             {
-                GameObject swGo = SpawnModel("FanSwitch", switchPos[i], Quaternion.Euler(0f, switchYaw[i], 0f), Vector3.one * 1.3f, mats);
+                GameObject swGo = SpawnModel("WallSwitch", switchPos[i], Quaternion.Euler(0f, switchYaw[i], 0f), Vector3.one * 1.3f, mats);
                 swGo.name = $"BreakerSwitch_{i + 1}";
                 AddBoxColliderToBounds(swGo, false, 0.08f);
                 swArr[i] = swGo.AddComponent<Stage27PowerSwitch>();
@@ -520,13 +539,13 @@ namespace MysteryRoomPuzzle.Editor
                 // World collectible relic
                 GameObject ped = SpawnModel("ArtifactPedestal", relicSpots[i] - new Vector3(0f, 0.85f, 0f), Quaternion.identity, Vector3.one * 0.85f, mats);
                 AddBoxColliderToBounds(ped);
-                GameObject rel = SpawnModel("TempleSymbolCrystal", relicSpots[i], Quaternion.identity, Vector3.one * 1.3f, mats);
+                GameObject rel = SpawnModel("HoloCrystal", relicSpots[i], Quaternion.identity, Vector3.one * 1.3f, mats);
                 AddBoxColliderToBounds(rel, false, 0.08f);
                 rel.AddComponent<Stage30SymbolRelic>().ConfigureSymbol(ctrl, i, Stage30GuardianController.RelicNames[i], false, rel.GetComponentInChildren<Renderer>());
 
-                // Statue rune socket
-                GameObject sock = SpawnModel("StoneWheel", new Vector3(-0.75f + i * 0.50f, 1.15f, 1.82f), Quaternion.Euler(0f, 180f, 0f), Vector3.one * 0.45f, mats, null, statueGo.transform);
-                sock.transform.position = new Vector3(-0.75f + i * 0.50f, 1.15f, 1.82f);
+                // Statue rune socket placed clear in front of statue collider
+                GameObject sock = SpawnModel("StoneWheel", new Vector3(-0.75f + i * 0.50f, 1.15f, 1.55f), Quaternion.Euler(0f, 180f, 0f), Vector3.one * 0.45f, mats, null, statueGo.transform);
+                sock.transform.position = new Vector3(-0.75f + i * 0.50f, 1.15f, 1.55f);
                 AddBoxColliderToBounds(sock, false, 0.06f);
                 runes[i] = sock.AddComponent<Stage30SymbolRelic>();
                 runes[i].ConfigureSymbol(ctrl, i, Stage30GuardianController.RelicNames[i], true, sock.GetComponentInChildren<Renderer>());

@@ -21,6 +21,13 @@ namespace MysteryRoomPuzzle
         private bool isSolved;
         private GameObject rotModal;
         private TextMeshProUGUI angleTxt;
+        private TextMeshProUGUI hudRotTxt;
+
+        private void Start()
+        {
+            EnsureHudControls();
+            RefreshModal();
+        }
 
         public int CurrentAngleDegrees => currentAngleDeg;
         public bool IsSolved => isSolved;
@@ -49,9 +56,11 @@ namespace MysteryRoomPuzzle
             {
                 sequenceIndex++;
                 UpdateBallRoll(sequenceIndex);
+                StageObjectiveHUD.Instance?.SetStepCompleted(0);
                 if (sequenceIndex >= TargetSequence.Length)
                 {
                     isSolved = true;
+                    StageObjectiveHUD.Instance?.SetStepCompleted(1);
                     CloseModal();
                     StartCoroutine(OpenCompartmentRoutine());
                 }
@@ -125,7 +134,45 @@ namespace MysteryRoomPuzzle
 
         private void RefreshModal()
         {
+            string info = $"ROOM ROTATION: {currentAngleDeg}°  |  Ball Progress: {sequenceIndex} / 4";
             if (angleTxt != null) angleTxt.text = $"ROOM ROTATION: {currentAngleDeg}°\nBall Progress: {sequenceIndex} / 4";
+            if (hudRotTxt != null) hudRotTxt.text = isSolved ? "GYRO SOLVED! Collect Key on Left!" : info;
+        }
+
+        private void EnsureHudControls()
+        {
+            Canvas c = FindAnyObjectByType<Canvas>();
+            Transform hud = c != null ? c.transform.Find("HUDPanel") : null;
+            if (hud == null) return;
+
+            var card = new GameObject("Stage24RotateHudCard", typeof(RectTransform), typeof(UnityEngine.UI.Image));
+            card.transform.SetParent(hud, false);
+            var rt = card.GetComponent<RectTransform>();
+            rt.anchorMin = new Vector2(0.5f, 1f); rt.anchorMax = new Vector2(0.5f, 1f);
+            rt.anchoredPosition = new Vector2(0f, -110f); rt.sizeDelta = new Vector2(560f, 128f);
+            card.GetComponent<UnityEngine.UI.Image>().color = new Color(0.08f, 0.10f, 0.15f, 0.92f);
+            card.AddComponent<Outline>().effectColor = new Color(Palette.BrassAccent.r, Palette.BrassAccent.g, Palette.BrassAccent.b, 0.65f);
+
+            var tGo = new GameObject("T", typeof(RectTransform), typeof(TextMeshProUGUI));
+            tGo.transform.SetParent(card.transform, false);
+            var tRt = tGo.GetComponent<RectTransform>(); tRt.anchorMin = new Vector2(0, 0.56f); tRt.anchorMax = Vector2.one; tRt.offsetMin = Vector2.zero; tRt.offsetMax = Vector2.zero;
+            hudRotTxt = tGo.GetComponent<TextMeshProUGUI>(); hudRotTxt.fontSize = 19f; hudRotTxt.fontStyle = FontStyles.Bold; hudRotTxt.color = Palette.BrassHighlight; hudRotTxt.alignment = TextAlignmentOptions.Center;
+
+            int[] angles = { 90, 180, 270 };
+            for (int i = 0; i < 3; i++)
+            {
+                int deg = angles[i];
+                var bGo = new GameObject($"HudBtn_{deg}", typeof(RectTransform), typeof(UnityEngine.UI.Image), typeof(Button));
+                bGo.transform.SetParent(card.transform, false);
+                var bRt = bGo.GetComponent<RectTransform>();
+                bRt.anchoredPosition = new Vector2((i - 1) * 176f, -26f); bRt.sizeDelta = new Vector2(162f, 58f);
+                bGo.GetComponent<UnityEngine.UI.Image>().color = Palette.BrassAccent;
+                bGo.AddComponent<Outline>().effectColor = Palette.ObsidianBg;
+                var lGo = new GameObject("L", typeof(RectTransform), typeof(TextMeshProUGUI)); lGo.transform.SetParent(bGo.transform, false);
+                var lRt = lGo.GetComponent<RectTransform>(); lRt.anchorMin = Vector2.zero; lRt.anchorMax = Vector2.one; lRt.offsetMin = Vector2.zero; lRt.offsetMax = Vector2.zero;
+                var l = lGo.GetComponent<TextMeshProUGUI>(); l.text = $"ROTATE {deg}°"; l.fontSize = 19f; l.fontStyle = FontStyles.Bold; l.color = Palette.ObsidianBg; l.alignment = TextAlignmentOptions.Center;
+                bGo.GetComponent<Button>().onClick.AddListener(() => RotateRoomToStep(deg));
+            }
         }
 
         private void EnsureModal()
@@ -152,12 +199,13 @@ namespace MysteryRoomPuzzle
                 int deg = angles[i];
                 var bGo = new GameObject($"Btn_{deg}", typeof(RectTransform), typeof(UnityEngine.UI.Image), typeof(Button));
                 bGo.transform.SetParent(card.transform, false);
-                bGo.GetComponent<RectTransform>().anchoredPosition = new Vector2((i - 1) * 200f, -15f);
-                bGo.GetComponent<RectTransform>().sizeDelta = new Vector2(180f, 70f);
+                bGo.GetComponent<RectTransform>().anchoredPosition = new Vector2((i - 1) * 212f, -12f);
+                bGo.GetComponent<RectTransform>().sizeDelta = new Vector2(198f, 84f);
                 bGo.GetComponent<UnityEngine.UI.Image>().color = Palette.BrassAccent;
+                bGo.AddComponent<Outline>().effectColor = Palette.BrassHighlight;
                 var lGo = new GameObject("L", typeof(RectTransform), typeof(TextMeshProUGUI)); lGo.transform.SetParent(bGo.transform, false);
                 var lRt = lGo.GetComponent<RectTransform>(); lRt.anchorMin = Vector2.zero; lRt.anchorMax = Vector2.one; lRt.offsetMin = Vector2.zero; lRt.offsetMax = Vector2.zero;
-                var l = lGo.GetComponent<TextMeshProUGUI>(); l.text = $"ROTATE {deg}°"; l.fontSize = 20f; l.color = Palette.ObsidianBg; l.alignment = TextAlignmentOptions.Center;
+                var l = lGo.GetComponent<TextMeshProUGUI>(); l.text = $"ROTATE {deg}°"; l.fontSize = 23f; l.fontStyle = FontStyles.Bold; l.color = Palette.ObsidianBg; l.alignment = TextAlignmentOptions.Center;
                 bGo.GetComponent<Button>().onClick.AddListener(() => RotateRoomToStep(deg));
             }
 
