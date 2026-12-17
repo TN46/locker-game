@@ -11,12 +11,13 @@ namespace MysteryRoomPuzzle
         public string playerId = "local_player";
         public string playerName = "Detective";
         public int highestUnlockedStage = 1;
-        public bool[] completedStages = new bool[20];
-        public float[] bestCompletionTimes = new float[20];
+        public bool[] completedStages = new bool[40];
+        public float[] bestCompletionTimes = new float[40];
         public int coinBalance = 0;
-        public bool[] stageRewardsClaimed = new bool[20];
-        public StageRewardData[] stageRewardRecords = new StageRewardData[20];
+        public bool[] stageRewardsClaimed = new bool[40];
+        public StageRewardData[] stageRewardRecords = new StageRewardData[40];
         public int totalCluesPurchased = 0;
+        public string[] persistentClueNotes = new string[40];
         public float musicVolume = 0.7f;
         public float sfxVolume = 0.85f;
         public float lookSensitivity = 1.0f;
@@ -122,9 +123,9 @@ namespace MysteryRoomPuzzle
     /// </summary>
     public class SaveManager : MonoBehaviour
     {
-        public const int MaxSupportedStages = 20;
-        public const int MaxTrackableUnlockStage = 20;
-        public const int MaxRewardStages = 20;
+        public const int MaxSupportedStages = 40;
+        public const int MaxTrackableUnlockStage = 40;
+        public const int MaxRewardStages = 40;
         private const string SaveFileName = "mystery_room_save.json";
         private const string PrefsFallbackKey = "MysteryRoom_SaveJson";
 
@@ -204,6 +205,13 @@ namespace MysteryRoomPuzzle
                     Array.Copy(Data.stageRewardRecords, resized, Mathf.Min(Data.stageRewardRecords.Length, MaxRewardStages));
                 Data.stageRewardRecords = resized;
             }
+            if (Data.persistentClueNotes == null || Data.persistentClueNotes.Length < MaxRewardStages)
+            {
+                string[] resized = new string[MaxRewardStages];
+                if (Data.persistentClueNotes != null)
+                    Array.Copy(Data.persistentClueNotes, resized, Mathf.Min(Data.persistentClueNotes.Length, MaxRewardStages));
+                Data.persistentClueNotes = resized;
+            }
             for (int i = 0; i < MaxRewardStages; i++)
             {
                 Data.stageRewardRecords[i].stageId = i + 1;
@@ -279,6 +287,22 @@ namespace MysteryRoomPuzzle
         public int GetCoinBalance()
         {
             return Data != null ? Mathf.Max(0, Data.coinBalance) : 0;
+        }
+
+        public string GetPersistentClue(int slotIndex)
+        {
+            if (Data == null || Data.persistentClueNotes == null || slotIndex < 0 || slotIndex >= Data.persistentClueNotes.Length)
+                return string.Empty;
+            return Data.persistentClueNotes[slotIndex] ?? string.Empty;
+        }
+
+        public void SetPersistentClue(int slotIndex, string value)
+        {
+            if (Data == null) return;
+            NormalizeData();
+            if (slotIndex < 0 || slotIndex >= Data.persistentClueNotes.Length) return;
+            Data.persistentClueNotes[slotIndex] = value ?? string.Empty;
+            Save();
         }
 
         public bool IsStageRewardClaimed(int stageNumber)

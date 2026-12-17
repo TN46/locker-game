@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd24fcd2e65efc64fad2f48df49dde53, type: 3}
+  m_Name: Stage33Config
+  m_EditorClassIdentifier: MysteryRoom.Runtime::MysteryRoomPuzzle.StageConfig
+  stageNumber: 33
+  stageTitle: Stage 33 - Magnetic Crane
+  sceneName: Stage33_Room
+  puzzleType: 0
+  requiredKeyIds:
+  - key_stage33_warehouse
+  keyholeMappings:
+  - keyholeId: top_keyhole
+    slotLabel: Locker Keyhole
+    requiredKeyId: key_stage33_warehouse
+  targetPassword: 
+  objectiveText: 
+  hintText: Operate the magnetic crane to stack all 3 crates onto the target platform.
+  completionMessage: Stage 33 Cleared! Stage 34 is now unlocked.

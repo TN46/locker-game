@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd24fcd2e65efc64fad2f48df49dde53, type: 3}
+  m_Name: Stage21Config
+  m_EditorClassIdentifier: MysteryRoom.Runtime::MysteryRoomPuzzle.StageConfig
+  stageNumber: 21
+  stageTitle: Stage 21 - Moving Floor Trap
+  sceneName: Stage21_Room
+  puzzleType: 0
+  requiredKeyIds:
+  - key_stage21_trap
+  keyholeMappings:
+  - keyholeId: top_keyhole
+    slotLabel: Locker Keyhole
+    requiredKeyId: key_stage21_trap
+  targetPassword: 
+  objectiveText: 
+  hintText: Examine the wall symbol sequence and step across safe tiles in order.
+  completionMessage: Stage 21 Cleared! Stage 22 is now unlocked.

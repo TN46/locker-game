@@ -139,21 +139,47 @@ namespace MysteryRoomPuzzle.Editor
         // -------------------------------------------------------------------
         private static void BuildStage12Scene(Dictionary<string, Material> mats)
         {
-            SpawnStageBase(12, Palette.Stage12KeyLight, 0.50f, 40f, -25f,
+            SpawnStageBase(12, Palette.Stage12KeyLight, 0.68f, 40f, -25f,
                 "Stage12_Floor", "Stage12_Wall", "Stage12_Ceiling", "Stage12_Trim", mats, out _, out StageConfig cfg);
 
-            // Shadow Target Frame on North Wall + Hidden 4826 Reveal
+            // Shadow Target Frame on North Wall + Hidden 4826 Reveal + Sculpted Live Shadow Stencils
             GameObject shadowWall = SpawnModel("ShadowWallFrame", new Vector3(-0.35f, 1.68f, 3.42f), Quaternion.Euler(0f, 180f, 0f), Vector3.one * 1.1f, mats);
             AddBoxColliderToBounds(shadowWall);
-            shadowWall.AddComponent<InteractiveObject>().ConfigureBasic("Shadow Target Wall", "Inspect Silhouettes", "Three dark reference silhouettes painted on the projection board. Shine a flashlight while aligning the 3 objects!", true, 4.0f, new Vector3(0f, 0.1f, 1.4f));
+            shadowWall.AddComponent<InteractiveObject>().ConfigureBasic("Shadow Target Wall", "Inspect Silhouettes", "Left: Chair  |  Center: Statue  |  Right: Metal Relic. Turn ON your Flashlight and match each object to its shadow shape!", true, 4.0f, new Vector3(0f, 0.1f, 1.4f));
 
             GameObject revealGo = new GameObject("ShadowWallCode");
             revealGo.transform.SetParent(shadowWall.transform, false);
-            revealGo.transform.localPosition = new Vector3(0f, 0.44f, 0.035f);
+            revealGo.transform.localPosition = new Vector3(0f, 0.56f, 0.035f);
             revealGo.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
             TextMeshPro wallCodeTmp = revealGo.AddComponent<TextMeshPro>();
             wallCodeTmp.fontSize = 1.6f; wallCodeTmp.fontStyle = FontStyles.Bold; wallCodeTmp.alignment = TextAlignmentOptions.Center;
             wallCodeTmp.color = Palette.BrassHighlight; wallCodeTmp.rectTransform.sizeDelta = new Vector2(1.4f, 0.5f);
+
+            // Labels (Chair / Statue / Relic) + LED match dots along the 3 board slots
+            string[] slotTitles = { "CHAIR", "STATUE", "RELIC" };
+            float[] boardLocalXs = { 0.80f, 0.0f, -0.80f }; // rotY=180 -> +0.80=Left, 0=Center, -0.80=Right
+            Renderer[] slotLeds = new Renderer[3];
+            for (int i = 0; i < 3; i++)
+            {
+                GameObject lblGo = new GameObject($"BoardLbl_{slotTitles[i]}");
+                lblGo.transform.SetParent(shadowWall.transform, false);
+                lblGo.transform.localPosition = new Vector3(boardLocalXs[i], -0.60f, 0.025f);
+                lblGo.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
+                TextMeshPro tmp = lblGo.AddComponent<TextMeshPro>();
+                tmp.text = slotTitles[i]; tmp.fontSize = 0.65f; tmp.fontStyle = FontStyles.Bold;
+                tmp.alignment = TextAlignmentOptions.Center; tmp.color = Palette.ObsidianBg;
+                tmp.rectTransform.sizeDelta = new Vector2(0.55f, 0.18f);
+
+                GameObject led = SpawnModel("CandleFlame", new Vector3(boardLocalXs[i], 0.50f, 0.024f), Quaternion.identity, Vector3.one * 1.4f, mats,
+                    new Dictionary<string, string> { { "FlameGlow", "LedIndicator" } }, shadowWall.transform);
+                led.name = $"SlotMatchLed_{i}";
+                slotLeds[i] = led.GetComponentInChildren<Renderer>();
+            }
+
+            // Live dark cast-shadow stencils projected onto the wall when Flashlight is ON
+            Transform castChair = SpawnModel("ShadowStencil_Chair", Vector3.zero, Quaternion.identity, Vector3.one, mats, null, shadowWall.transform).transform;
+            Transform castStatue = SpawnModel("ShadowStencil_Statue", Vector3.zero, Quaternion.identity, Vector3.one, mats, null, shadowWall.transform).transform;
+            Transform castRelic = SpawnModel("ShadowStencil_Relic", Vector3.zero, Quaternion.identity, Vector3.one, mats, null, shadowWall.transform).transform;
 
             GameObject puzzleRoot = new GameObject("Stage12_ShadowPuzzle");
             Stage12ShadowController shadowCtrl = puzzleRoot.AddComponent<Stage12ShadowController>();
@@ -168,24 +194,24 @@ namespace MysteryRoomPuzzle.Editor
             flashGo.AddComponent<KeyItem>().ConfigureKey(Stage12ShadowController.FlashlightKeyId, "Flashlight", "A heavy-duty tactical flashlight.", flashSpr, Palette.BrassHighlight, 3.4f, true, "Flashlight Collected! Toggle ON to shine shadows.");
 
             // Three movable/rotatable objects in front of target wall
-            Vector3[] slots = { new Vector3(-1.15f, 0f, 2.25f), new Vector3(-0.35f, 0f, 2.25f), new Vector3(0.45f, 0f, 2.25f) };
+            Vector3[] slots = { new Vector3(-1.23f, 0f, 2.25f), new Vector3(-0.35f, 0f, 2.25f), new Vector3(0.53f, 0f, 2.25f) };
 
             GameObject chairObj = SpawnModel("Armchair", slots[2], Quaternion.identity, Vector3.one * 0.85f, mats);
             AddBoxColliderToBounds(chairObj);
             var sChair = chairObj.AddComponent<Stage12ShadowObject>();
-            sChair.ConfigureShadowObject(shadowCtrl, "Wooden Chair", 2, 0, 1, 0, slots);
+            sChair.ConfigureShadowObject(shadowCtrl, "Wooden Chair", 2, 0, 1, 0, slots, castChair);
 
             GameObject statueObj = SpawnModel("SmallStatue", slots[0], Quaternion.identity, Vector3.one * 1.45f, mats);
             AddBoxColliderToBounds(statueObj);
             var sStatue = statueObj.AddComponent<Stage12ShadowObject>();
-            sStatue.ConfigureShadowObject(shadowCtrl, "Small Statue", 0, 1, 2, 0, slots);
+            sStatue.ConfigureShadowObject(shadowCtrl, "Small Statue", 0, 1, 2, 0, slots, castStatue);
 
             GameObject relicObj = SpawnModel("MetalRelic", slots[1], Quaternion.identity, Vector3.one * 1.45f, mats);
             AddBoxColliderToBounds(relicObj);
             var sRelic = relicObj.AddComponent<Stage12ShadowObject>();
-            sRelic.ConfigureShadowObject(shadowCtrl, "Metal Relic", 1, 2, 3, 0, slots);
+            sRelic.ConfigureShadowObject(shadowCtrl, "Metal Relic", 1, 2, 3, 0, slots, castRelic);
 
-            shadowCtrl.ConfigureShadowPuzzle(new[] { sChair, sStatue, sRelic }, wallCodeTmp);
+            shadowCtrl.ConfigureShadowPuzzle(new[] { sChair, sStatue, sRelic }, wallCodeTmp, shadowWall.transform, slotLeds);
 
             var locker = CreatePasswordLocker(12, new Vector3(2.20f, 0f, 2.20f), 200f, mats, "4826", "____", "Enter 4-Digit Shadow Code", "Incorrect Password. Try Again.");
 

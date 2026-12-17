@@ -93,20 +93,29 @@ namespace MysteryRoomPuzzle.Tests
             Assert.IsFalse(pass.SubmitPassword("1111", out string wrong));
             Assert.AreEqual("Incorrect Password. Try Again.", wrong);
 
-            // Cannot solve before flashlight ON
+            // Cannot solve before flashlight ON (and live cast shadow stencils stay hidden until Flashlight ON)
             Stage12ShadowObject[] objs = Object.FindObjectsByType<Stage12ShadowObject>(FindObjectsSortMode.None);
             foreach (var o in objs)
             {
+                if (o.LiveCastShadow != null) Assert.IsFalse(o.LiveCastShadow.gameObject.activeSelf, "Live shadow stencil hidden before flashlight ON");
                 if (o.ItemLabel.Contains("Chair")) { o.SetSlot(0); while (!o.IsAligned) o.RotateStep(1); }
                 else if (o.ItemLabel.Contains("Statue")) { o.SetSlot(1); while (!o.IsAligned) o.RotateStep(1); }
                 else { o.SetSlot(2); while (!o.IsAligned) o.RotateStep(1); }
             }
+            // Verify swapping never stacked two objects in the same slot
+            var uniqueSlots = new System.Collections.Generic.HashSet<int>();
+            foreach (var o in objs) uniqueSlots.Add(o.CurrentSlotIndex);
+            Assert.AreEqual(3, uniqueSlots.Count, "All 3 shadow objects must occupy distinct non-overlapping slots!");
             Assert.IsFalse(ctrl.IsSolved, "Shadow puzzle must NOT solve before flashlight collected and switched ON");
 
             flash.Interact(InteractionManager.Instance);
             Assert.IsTrue(ctrl.IsFlashlightCollected);
             ctrl.SetFlashlightOn(true);
             Assert.IsTrue(ctrl.IsFlashlightOn);
+            foreach (var o in objs)
+            {
+                if (o.LiveCastShadow != null) Assert.IsTrue(o.LiveCastShadow.gameObject.activeSelf, "Live shadow stencil must project onto wall when Flashlight is ON");
+            }
             Assert.IsTrue(ctrl.IsSolved, "Shadow puzzle should solve once objects aligned & flashlight ON");
             StringAssert.Contains("4826", ClueManager.Instance.EvaluateSmartClue(12));
 
@@ -348,8 +357,8 @@ namespace MysteryRoomPuzzle.Tests
             Assert.AreEqual(50, CoinManager.Instance.Balance, "Stage 20 must award 50 gold coins on first clear");
             Assert.IsTrue(SaveManager.Instance.IsStageRewardClaimed(20));
             Assert.IsTrue(SaveManager.Instance.IsStageCompleted(20));
-            Assert.IsNotNull(GameObject.Find("FinalVictoryPanel"), "20-Stage Final Victory Screen must appear!");
-            Assert.IsNotNull(GameObject.Find("StageIcon_20"), "All 20 stage icons must appear on Final Victory Screen!");
+            Assert.IsTrue(SaveManager.Instance.IsStageUnlocked(21), "Stage 21 must unlock after completing Stage 20");
+            Assert.IsNotNull(GameObject.Find("StageCompletePanel"), "Stage Complete Panel unlocking Stage 21 must appear!");
 
             // Replay Stage 20 -> empty locker & no duplicate coins!
             yield return LoadAndCheckScene("Stage20_Room");

@@ -27,7 +27,17 @@ namespace MysteryRoomPuzzle
         WaterFlow,
         LaserBeam,
         StoneGrind,
-        SecurityBeep
+        SecurityBeep,
+        TrapSnap,
+        ExplosionBoom,
+        AlarmSiren,
+        CraneMove,
+        HologramLock,
+        GravityShift,
+        MirrorRotate = StoneGrind,
+        DoorUnlock = LockerUnlock,
+        ErrorBuzz = WrongAction,
+        KeyPickup = PickupKey
     }
 
     /// <summary>
@@ -186,6 +196,12 @@ namespace MysteryRoomPuzzle
             generatedClips[SfxType.LaserBeam]      = CreateToneClip("SFX_Laser", 1200f, 1480f, 0.16f, 0.34f);
             generatedClips[SfxType.StoneGrind]     = CreateToneClip("SFX_Stone", 130f, 105f, 0.24f, 0.38f);
             generatedClips[SfxType.SecurityBeep]   = CreateChimeClip("SFX_Security", new[] { 784f, 987.77f, 1318.51f }, 0.32f);
+            generatedClips[SfxType.TrapSnap]       = CreateToneClip("SFX_Trap", 240f, 90f, 0.22f, 0.45f);
+            generatedClips[SfxType.ExplosionBoom]  = CreateToneClip("SFX_Boom", 95f, 45f, 0.55f, 0.55f);
+            generatedClips[SfxType.AlarmSiren]     = CreateChimeClip("SFX_Alarm", new[] { 880f, 660f, 880f, 660f }, 0.48f);
+            generatedClips[SfxType.CraneMove]      = CreateToneClip("SFX_Crane", 160f, 210f, 0.24f, 0.32f);
+            generatedClips[SfxType.HologramLock]   = CreateChimeClip("SFX_Holo", new[] { 587.33f, 880f, 1318.51f }, 0.35f);
+            generatedClips[SfxType.GravityShift]   = CreateToneClip("SFX_Gravity", 420f, 140f, 0.38f, 0.42f);
         }
 
         private static AudioClip CreateToneClip(string name, float startHz, float endHz, float duration, float amp)

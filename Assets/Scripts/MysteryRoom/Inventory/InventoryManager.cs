@@ -13,6 +13,17 @@ namespace MysteryRoomPuzzle
         public Sprite icon;
         public Color tintColor = Color.white;
         public bool isUsed;
+
+        public KeyData() { }
+
+        public KeyData(string id, string name, string desc, Sprite ic, Color tint)
+        {
+            keyId = id;
+            displayName = name;
+            description = desc;
+            icon = ic;
+            tintColor = tint;
+        }
     }
 
     /// <summary>

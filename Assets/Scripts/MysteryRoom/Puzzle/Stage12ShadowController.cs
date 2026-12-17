@@ -9,6 +9,8 @@ namespace MysteryRoomPuzzle
         public const string FlashlightKeyId = "item_stage12_flashlight";
 
         [SerializeField] private Stage12ShadowObject[] shadowObjects = new Stage12ShadowObject[3];
+        [SerializeField] private Transform shadowBoardTransform;
+        [SerializeField] private Renderer[] slotStatusIndicators = new Renderer[3];
         [SerializeField] private TextMeshPro wallCodeRevealText;
         [SerializeField] private GameObject shadowMatchGlow;
 
@@ -25,11 +27,16 @@ namespace MysteryRoomPuzzle
         public bool IsFlashlightOn => isFlashlightOn;
         public bool IsSolved => isSolved;
 
-        public void ConfigureShadowPuzzle(Stage12ShadowObject[] objs, TextMeshPro wallCodeTmp, GameObject glowObj = null)
+        public void ConfigureShadowPuzzle(Stage12ShadowObject[] objs, TextMeshPro wallCodeTmp, Transform boardTransform = null, Renderer[] slotIndicators = null, GameObject glowObj = null)
         {
-            shadowObjects = objs; wallCodeRevealText = wallCodeTmp; shadowMatchGlow = glowObj;
+            shadowObjects = objs;
+            wallCodeRevealText = wallCodeTmp;
+            shadowBoardTransform = boardTransform;
+            slotStatusIndicators = slotIndicators;
+            shadowMatchGlow = glowObj;
             if (wallCodeRevealText != null) wallCodeRevealText.gameObject.SetActive(false);
             if (shadowMatchGlow != null) shadowMatchGlow.SetActive(false);
+            RefreshLiveCastShadows();
         }
 
         private void Start()
@@ -37,11 +44,31 @@ namespace MysteryRoomPuzzle
             if (InventoryManager.Instance != null) InventoryManager.Instance.OnInventoryChanged += OnInventoryChanged;
             AttachCameraFlashlight();
             EnsureHudFlashlightToggle();
+            RefreshLiveCastShadows();
         }
 
         private void OnDestroy()
         {
             if (InventoryManager.Instance != null) InventoryManager.Instance.OnInventoryChanged -= OnInventoryChanged;
+        }
+
+        public void MoveObjectToSlotWithSwap(Stage12ShadowObject movingObj, int targetSlot)
+        {
+            if (movingObj == null || shadowObjects == null) return;
+            int prevSlot = movingObj.CurrentSlotIndex;
+            if (prevSlot != targetSlot)
+            {
+                for (int i = 0; i < shadowObjects.Length; i++)
+                {
+                    if (shadowObjects[i] != null && shadowObjects[i] != movingObj && shadowObjects[i].CurrentSlotIndex == targetSlot)
+                    {
+                        shadowObjects[i].AssignSlotSilent(prevSlot);
+                        break;
+                    }
+                }
+                movingObj.AssignSlotSilent(targetSlot);
+            }
+            EvaluateAlignment();
         }
 
         private void AttachCameraFlashlight()
@@ -54,7 +81,7 @@ namespace MysteryRoomPuzzle
             cameraFlashlight = go.AddComponent<Light>();
             cameraFlashlight.type = LightType.Spot;
             cameraFlashlight.color = new Color(1f, 0.96f, 0.85f);
-            cameraFlashlight.intensity = 6.5f; cameraFlashlight.range = 12f; cameraFlashlight.spotAngle = 48f;
+            cameraFlashlight.intensity = 7.5f; cameraFlashlight.range = 14f; cameraFlashlight.spotAngle = 52f;
             cameraFlashlight.shadows = LightShadows.Soft; cameraFlashlight.enabled = false;
         }
 
@@ -108,8 +135,57 @@ namespace MysteryRoomPuzzle
             EvaluateAlignment();
         }
 
+        public void RefreshLiveCastShadows()
+        {
+            if (shadowObjects == null) return;
+            // Frame rotated 180 deg Y: local +X = World Left (Slot 0), 0 = Center (Slot 1), local -X = World Right (Slot 2)
+            float[] boardSlotLocalX = { 0.80f, 0.0f, -0.80f };
+            bool[] slotMatched = { false, false, false };
+
+            for (int i = 0; i < shadowObjects.Length; i++)
+            {
+                Stage12ShadowObject obj = shadowObjects[i];
+                if (obj == null) continue;
+
+                if (obj.IsAligned && isFlashlightOn && obj.TargetSlotIndex >= 0 && obj.TargetSlotIndex < 3)
+                {
+                    slotMatched[obj.TargetSlotIndex] = true;
+                }
+
+                Transform shadowT = obj.LiveCastShadow;
+                if (shadowT == null) continue;
+
+                shadowT.gameObject.SetActive(isFlashlightOn);
+                if (!isFlashlightOn) continue;
+
+                int sIdx = Mathf.Clamp(obj.CurrentSlotIndex, 0, 2);
+                int rot = obj.CurrentRotSteps % 4;
+                // Offset forward cleanly in front of target outline (+0.025z local on ShadowWallFrame)
+                float sx = rot == 0 ? 1.0f : (rot == 2 ? -0.92f : 0.45f);
+                float tiltZ = rot == 0 ? 0f : (rot == 1 ? 7f : (rot == 3 ? -7f : 4f));
+                shadowT.localPosition = new Vector3(boardSlotLocalX[sIdx], 0f, 0.022f);
+                shadowT.localScale = new Vector3(sx, 1.0f, 1.0f);
+                shadowT.localRotation = Quaternion.Euler(0f, 0f, tiltZ);
+            }
+
+            if (slotStatusIndicators != null)
+            {
+                for (int s = 0; s < slotStatusIndicators.Length && s < 3; s++)
+                {
+                    if (slotStatusIndicators[s] == null) continue;
+                    Color c = slotMatched[s] ? Palette.EmeraldSuccess : Palette.CrimsonAlert;
+                    Material m = slotStatusIndicators[s].sharedMaterial;
+                    if (Application.isPlaying) m = slotStatusIndicators[s].material;
+                    m.color = c;
+                    m.EnableKeyword("_EMISSION");
+                    m.SetColor("_EmissionColor", c * 0.8f);
+                }
+            }
+        }
+
         public void EvaluateAlignment()
         {
+            RefreshLiveCastShadows();
             if (isSolved || !isFlashlightOn || shadowObjects == null || shadowObjects.Length < 3) return;
             for (int i = 0; i < shadowObjects.Length; i++) if (shadowObjects[i] == null || !shadowObjects[i].IsAligned) return;
 
@@ -145,8 +221,8 @@ namespace MysteryRoomPuzzle
         private void RefreshModal()
         {
             if (modalStatus == null || activeObj == null) return;
-            string[] slotNames = { "Left", "Center", "Right" };
-            modalStatus.text = $"{activeObj.ItemLabel}\nPosition: {slotNames[activeObj.CurrentSlotIndex]}   |   Angle: {activeObj.CurrentRotSteps * 90}°";
+            string[] slotNames = { "Left (Chair)", "Center (Statue)", "Right (Relic)" };
+            modalStatus.text = $"{activeObj.ItemLabel}\nSlot: {slotNames[activeObj.CurrentSlotIndex]}   |   Angle: {activeObj.CurrentRotSteps * 90}°\n{(activeObj.IsAligned && isFlashlightOn ? "[ MATCHED SILHOUETTE! ]" : "Move & rotate until dark shadow fits outline at 0°")}";
         }
 
         private void EnsureModal()
@@ -163,25 +239,25 @@ namespace MysteryRoomPuzzle
 
             var card = new GameObject("Card", typeof(RectTransform), typeof(UnityEngine.UI.Image));
             card.transform.SetParent(adjustModal.transform, false);
-            card.GetComponent<RectTransform>().sizeDelta = new Vector2(680f, 420f);
+            card.GetComponent<RectTransform>().sizeDelta = new Vector2(720f, 440f);
             card.GetComponent<UnityEngine.UI.Image>().color = Palette.CharcoalCard;
 
             var stGo = new GameObject("Status", typeof(RectTransform), typeof(TextMeshProUGUI));
             stGo.transform.SetParent(card.transform, false);
             var stRt = stGo.GetComponent<RectTransform>();
-            stRt.anchorMin = new Vector2(0.06f, 0.65f); stRt.anchorMax = new Vector2(0.94f, 0.92f); stRt.offsetMin = Vector2.zero; stRt.offsetMax = Vector2.zero;
+            stRt.anchorMin = new Vector2(0.06f, 0.63f); stRt.anchorMax = new Vector2(0.94f, 0.93f); stRt.offsetMin = Vector2.zero; stRt.offsetMax = Vector2.zero;
             modalStatus = stGo.GetComponent<TextMeshProUGUI>();
-            modalStatus.fontSize = 24f; modalStatus.color = Palette.BrassHighlight; modalStatus.alignment = TextAlignmentOptions.Center;
+            modalStatus.fontSize = 22f; modalStatus.color = Palette.BrassHighlight; modalStatus.alignment = TextAlignmentOptions.Center;
 
-            string[] posLabels = { "MOVE LEFT", "MOVE CENTER", "MOVE RIGHT" };
+            string[] posLabels = { "SWAP LEFT", "SWAP CENTER", "SWAP RIGHT" };
             for (int s = 0; s < 3; s++)
             {
                 int slotIdx = s;
-                MakeModalBtn(card.transform, posLabels[s], new Vector2((s - 1) * 205f, 10f), new Vector2(185f, 60f), Palette.SlateSurface, () => { activeObj?.SetSlot(slotIdx); RefreshModal(); });
+                MakeModalBtn(card.transform, posLabels[s], new Vector2((s - 1) * 215f, 8f), new Vector2(195f, 60f), Palette.SlateSurface, () => { activeObj?.SetSlot(slotIdx); RefreshModal(); });
             }
-            MakeModalBtn(card.transform, "ROTATE 90°", new Vector2(-115f, -78f), new Vector2(210f, 60f), Palette.BrassAccent, () => { activeObj?.RotateStep(1); RefreshModal(); });
-            MakeModalBtn(card.transform, "FLASHLIGHT", new Vector2(115f, -78f), new Vector2(210f, 60f), Palette.EmeraldSuccess, () => { ToggleFlashlight(); RefreshModal(); });
-            MakeModalBtn(card.transform, "CLOSE", new Vector2(0f, -158f), new Vector2(220f, 54f), Palette.ObsidianBg, CloseModal);
+            MakeModalBtn(card.transform, "ROTATE 90°", new Vector2(-120f, -80f), new Vector2(215f, 60f), Palette.BrassAccent, () => { activeObj?.RotateStep(1); RefreshModal(); });
+            MakeModalBtn(card.transform, "FLASHLIGHT", new Vector2(120f, -80f), new Vector2(215f, 60f), Palette.EmeraldSuccess, () => { ToggleFlashlight(); RefreshModal(); });
+            MakeModalBtn(card.transform, "CLOSE", new Vector2(0f, -162f), new Vector2(220f, 54f), Palette.ObsidianBg, CloseModal);
         }
 
         private static void MakeModalBtn(Transform parent, string text, Vector2 pos, Vector2 size, Color bg, UnityEngine.Events.UnityAction onClick)

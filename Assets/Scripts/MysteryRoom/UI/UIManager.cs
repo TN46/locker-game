@@ -34,11 +34,14 @@ namespace MysteryRoomPuzzle
         [SerializeField] private UnityEngine.UI.Button exitButton;
 
         [Header("Stage Select UI")]
-        [SerializeField] private UnityEngine.UI.Button[] stageButtons = new UnityEngine.UI.Button[20];
-        [SerializeField] private GameObject[] stageLockOverlays = new GameObject[20];
-        [SerializeField] private GameObject[] stageCompletedBadges = new GameObject[20];
-        [SerializeField] private TextMeshProUGUI[] stageStatusTexts = new TextMeshProUGUI[20];
+        [SerializeField] private UnityEngine.UI.Button[] stageButtons = new UnityEngine.UI.Button[40];
+        [SerializeField] private GameObject[] stageLockOverlays = new GameObject[40];
+        [SerializeField] private GameObject[] stageCompletedBadges = new GameObject[40];
+        [SerializeField] private TextMeshProUGUI[] stageStatusTexts = new TextMeshProUGUI[40];
         [SerializeField] private UnityEngine.UI.Button stageSelectBackButton;
+        [SerializeField] private UnityEngine.UI.Button stageSelectPage1Button;
+        [SerializeField] private UnityEngine.UI.Button stageSelectPage2Button;
+        [SerializeField] private TextMeshProUGUI stageSelectPageLabel;
 
         [Header("HUD Elements")]
         [SerializeField] private TextMeshProUGUI stageHeaderText;
@@ -117,9 +120,10 @@ namespace MysteryRoomPuzzle
         [SerializeField] private UnityEngine.UI.Button wireResetButton;
         [SerializeField] private UnityEngine.UI.Button wireCloseButton;
 
-        [Header("Final Victory UI (Stage 20)")]
-        [SerializeField] private RectTransform[] victoryStageIcons = new RectTransform[20];
+        [Header("Final Victory UI (Stage 40)")]
+        [SerializeField] private RectTransform[] victoryStageIcons = new RectTransform[40];
         [SerializeField] private TextMeshProUGUI victoryCoinsText;
+        [SerializeField] private TextMeshProUGUI victoryStagesText;
         [SerializeField] private RectTransform victoryConfettiRoot;
         [SerializeField] private UnityEngine.UI.Button victoryReplayButton;
         [SerializeField] private UnityEngine.UI.Button victoryMainMenuButton;
@@ -135,6 +139,7 @@ namespace MysteryRoomPuzzle
         private Coroutine confettiCoroutine;
         private bool settingsOpenedFromPause;
         private bool inventoryExpanded = true;
+        private int currentStagePage = 0;
 
         public MobileJoystick Joystick => mobileJoystick;
         public CoinCounterUI CoinCounter => coinCounterUI;
@@ -185,6 +190,8 @@ namespace MysteryRoomPuzzle
             BindClick(profileButton, () => OpenProfile());
             BindClick(exitButton, () => GameManager.Instance?.QuitGame());
             BindClick(stageSelectBackButton, () => ShowRootContext(true));
+            BindClick(stageSelectPage1Button, () => SetStageSelectPage(0));
+            BindClick(stageSelectPage2Button, () => SetStageSelectPage(1));
 
             for (int i = 0; i < stageButtons.Length; i++)
             {
@@ -300,6 +307,12 @@ namespace MysteryRoomPuzzle
             if (inventoryDrawer != null) inventoryDrawer.SetActive(inventoryExpanded);
         }
 
+        public void SetStageSelectPage(int page)
+        {
+            currentStagePage = Mathf.Clamp(page, 0, 1);
+            RefreshProgressionUI();
+        }
+
         private void OpenStageSelect()
         {
             SetActiveSafe(mainMenuPanel, false);
@@ -310,13 +323,21 @@ namespace MysteryRoomPuzzle
         private void RefreshProgressionUI()
         {
             if (SaveManager.Instance == null) return;
+            if (stageSelectPageLabel != null)
+                stageSelectPageLabel.text = currentStagePage == 0 ? "STAGES 1 – 20" : "STAGES 21 – 40";
+
             for (int i = 0; i < stageButtons.Length; i++)
             {
                 int stageNum = i + 1;
                 bool unlocked = SaveManager.Instance.IsStageUnlocked(stageNum);
                 bool completed = SaveManager.Instance.IsStageCompleted(stageNum);
+                bool visibleInPage = (i >= currentStagePage * 20) && (i < (currentStagePage + 1) * 20);
 
-                if (stageButtons[i] != null) stageButtons[i].interactable = unlocked;
+                if (stageButtons[i] != null)
+                {
+                    stageButtons[i].gameObject.SetActive(visibleInPage);
+                    stageButtons[i].interactable = unlocked;
+                }
                 if (stageLockOverlays != null && i < stageLockOverlays.Length && stageLockOverlays[i] != null)
                     stageLockOverlays[i].SetActive(!unlocked);
                 if (stageCompletedBadges != null && i < stageCompletedBadges.Length && stageCompletedBadges[i] != null)
@@ -399,10 +420,14 @@ namespace MysteryRoomPuzzle
             UnityEngine.UI.Button btn = slotGo.AddComponent<UnityEngine.UI.Button>();
             btn.interactable = !key.isUsed;
             string capturedId = key.keyId;
+            string capturedName = key.displayName;
+            string capturedDesc = key.description;
             btn.onClick.AddListener(() =>
             {
                 AudioManager.Instance?.PlaySfx(SfxType.UiClick);
                 InventoryManager.Instance?.ToggleKeySelection(capturedId);
+                if (InventoryManager.Instance != null && InventoryManager.Instance.SelectedKeyId == capturedId && !string.IsNullOrEmpty(capturedDesc))
+                    ShowToast($"{capturedName}: {capturedDesc}", false, 2.2f);
             });
 
             // Icon
@@ -814,12 +839,18 @@ namespace MysteryRoomPuzzle
                 victoryCoinsText.text = $"Total Gold Coins: {coins}";
             }
 
+            int doneCount = 0;
             for (int i = 0; i < victoryStageIcons.Length; i++)
             {
-                if (victoryStageIcons[i] == null) continue;
                 bool done = SaveManager.Instance == null || SaveManager.Instance.IsStageCompleted(i + 1);
+                if (done) doneCount++;
+                if (victoryStageIcons[i] == null) continue;
                 UnityEngine.UI.Image img = victoryStageIcons[i].GetComponent<UnityEngine.UI.Image>();
                 if (img != null) img.color = done ? Palette.BrassAccent : Palette.SlateSurface;
+            }
+            if (victoryStagesText != null)
+            {
+                victoryStagesText.text = $"Stages Completed: {doneCount} / {SaveManager.MaxSupportedStages}   |   BADGE UNLOCKED: 40 STAGES COMPLETED";
             }
 
             if (victoryConfettiRoot != null)

@@ -130,6 +130,12 @@ namespace MysteryRoomPuzzle
         public static readonly Color Stage20Trim      = Hex("#0E131B");
         public static readonly Color Stage20KeyLight  = Hex("#BFE0FF");
 
+        // Stages 21-40 Room & Puzzle Accents
+        public static readonly Color UvViolet         = Hex("#9A4DFF");
+        public static readonly Color HoloCyan         = new Color(0.28f, 0.88f, 1.0f, 0.56f);
+        public static readonly Color DangerRed        = Hex("#E63B3B");
+        public static readonly Color MansionGold      = Hex("#D4A13E");
+
         // Stage 7-20 Puzzle Accents
         public static readonly Color BookRed          = Hex("#B93B3B");
         public static readonly Color BookBlue         = Hex("#32679E");
@@ -160,6 +166,9 @@ namespace MysteryRoomPuzzle
         public static readonly Color KeySilver        = Hex("#C5D3E3");
         public static readonly Color KeyBrass         = Hex("#CF8D46");
         public static readonly Color ShadowTint       = Hex("#1F2633");
+        public static readonly Color MutedSlate       = Hex("#4B5568");
+        public static readonly Color GoldAccent       = Hex("#E5B34E");
+        public static readonly Color SilverChrome     = Hex("#C5D3E3");
 
         public static Color Hex(string hex)
         {

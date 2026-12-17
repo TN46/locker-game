@@ -68,6 +68,66 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Stage20_Room.unity
     guid: d1e84b1b4d4152f4585eebe97496f273
+  - enabled: 1
+    path: Assets/Scenes/Stage21_Room.unity
+    guid: e571f94255c887c45b79a472efd43f22
+  - enabled: 1
+    path: Assets/Scenes/Stage22_Room.unity
+    guid: 6bef8b41fcb2b534c90ae5fa2fd33afc
+  - enabled: 1
+    path: Assets/Scenes/Stage23_Room.unity
+    guid: 4ef3d6364d05faf45a6f979c390c18c4
+  - enabled: 1
+    path: Assets/Scenes/Stage24_Room.unity
+    guid: 5c5c19726be448f4aa459bda8e7c083f
+  - enabled: 1
+    path: Assets/Scenes/Stage25_Room.unity
+    guid: e536396b898253740b0506c9404854ab
+  - enabled: 1
+    path: Assets/Scenes/Stage26_Room.unity
+    guid: 2e81a0636b60d524fa13a6534a43ad9e
+  - enabled: 1
+    path: Assets/Scenes/Stage27_Room.unity
+    guid: f0d187a47c76b8a45acebe735483cc04
+  - enabled: 1
+    path: Assets/Scenes/Stage28_Room.unity
+    guid: fe78ac776dac553468552766ad37a343
+  - enabled: 1
+    path: Assets/Scenes/Stage29_Room.unity
+    guid: 0da7322535bf5ca4a9555094f4314098
+  - enabled: 1
+    path: Assets/Scenes/Stage30_Room.unity
+    guid: 98c61e44fed5f5f40914573ec65c5ce0
+  - enabled: 1
+    path: Assets/Scenes/Stage31_Room.unity
+    guid: 0a0e933e506ba4d44834c9ae13cdd725
+  - enabled: 1
+    path: Assets/Scenes/Stage32_Room.unity
+    guid: 04034b5db5168914b93ca930bb0fc658
+  - enabled: 1
+    path: Assets/Scenes/Stage33_Room.unity
+    guid: ac63be78c1a116b4dad1aba838205913
+  - enabled: 1
+    path: Assets/Scenes/Stage34_Room.unity
+    guid: 8a3de7c8a2037f44fbb8f7096f53764d
+  - enabled: 1
+    path: Assets/Scenes/Stage35_Room.unity
+    guid: fe831f22134dd8a43ae3395652e2b515
+  - enabled: 1
+    path: Assets/Scenes/Stage36_Room.unity
+    guid: f73604896fb9fd34eb6f8e93b8e05373
+  - enabled: 1
+    path: Assets/Scenes/Stage37_Room.unity
+    guid: 7b5d7abd0656e69449e604095f19a96e
+  - enabled: 1
+    path: Assets/Scenes/Stage38_Room.unity
+    guid: 32e5c9653217872479b9f4d244cc7c08
+  - enabled: 1
+    path: Assets/Scenes/Stage39_Room.unity
+    guid: 82d6f2970e5e1f741be6ee0ecdb2bd31
+  - enabled: 1
+    path: Assets/Scenes/Stage40_Room.unity
+    guid: ca7840c10c1b21147bf6daf89936f57e
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

@@ -11,33 +11,52 @@ namespace MysteryRoomPuzzle
         [SerializeField] private int currentRotSteps = 1;
         [SerializeField] private int targetRotSteps = 0;
         [SerializeField] private Vector3[] slotWorldPositions;
+        [SerializeField] private Transform liveCastShadow;
 
         public string ItemLabel => itemLabel;
         public int CurrentSlotIndex => currentSlotIndex;
+        public int TargetSlotIndex => targetSlotIndex;
         public int CurrentRotSteps => currentRotSteps;
+        public Transform LiveCastShadow => liveCastShadow;
         public bool IsAligned => currentSlotIndex == targetSlotIndex && (currentRotSteps % 4) == (targetRotSteps % 4);
 
         public override string ActionLabel => controller != null && controller.IsSolved ? $"{itemLabel} (Aligned)" : $"Adjust {itemLabel}";
 
-        public void ConfigureShadowObject(Stage12ShadowController ctrl, string label, int startSlot, int goalSlot, int startRot, int goalRot, Vector3[] positions)
+        public void ConfigureShadowObject(Stage12ShadowController ctrl, string label, int startSlot, int goalSlot, int startRot, int goalRot, Vector3[] positions, Transform castShadow = null)
         {
             controller = ctrl; itemLabel = label; objectName = label;
             currentSlotIndex = startSlot; targetSlotIndex = goalSlot;
             currentRotSteps = startRot % 4; targetRotSteps = goalRot % 4;
-            slotWorldPositions = positions; canInspect = false; maxInteractDistance = 3.8f;
+            slotWorldPositions = positions;
+            liveCastShadow = castShadow;
+            canInspect = false; maxInteractDistance = 3.8f;
+            ApplyPose();
+        }
+
+        public void AssignSlotSilent(int slot)
+        {
+            if (slotWorldPositions == null || slot < 0 || slot >= slotWorldPositions.Length) return;
+            currentSlotIndex = slot;
             ApplyPose();
         }
 
         public void SetSlot(int slot)
         {
             if (slotWorldPositions == null || slot < 0 || slot >= slotWorldPositions.Length) return;
-            currentSlotIndex = slot; ApplyPose(); controller?.EvaluateAlignment();
+            if (controller != null)
+            {
+                controller.MoveObjectToSlotWithSwap(this, slot);
+                return;
+            }
+            currentSlotIndex = slot;
+            ApplyPose();
         }
 
         public void RotateStep(int delta = 1)
         {
             currentRotSteps = (currentRotSteps + delta + 4) % 4;
-            ApplyPose(); controller?.EvaluateAlignment();
+            ApplyPose();
+            controller?.EvaluateAlignment();
         }
 
         private void ApplyPose()

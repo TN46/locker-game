@@ -217,6 +217,86 @@ namespace MysteryRoomPuzzle
                     if (sec20 != null) return sec20.GetNextSecurityHint();
                     return BuildPasswordClue(cfg, "4729");
 
+                case 21:
+                    Stage21FloorTrapController trap21 = FindAnyObjectByType<Stage21FloorTrapController>();
+                    return trap21 != null ? trap21.GetNextFloorHint() : EvaluateGenericFallbackClue(cfg, inv);
+
+                case 22:
+                    Stage22TimeBombController bomb22 = FindAnyObjectByType<Stage22TimeBombController>();
+                    return bomb22 != null ? bomb22.GetNextBombHint() : EvaluateGenericFallbackClue(cfg, inv);
+
+                case 23:
+                    Stage23InvisibleInkController uv23 = FindAnyObjectByType<Stage23InvisibleInkController>();
+                    return uv23 != null ? uv23.GetNextUvHint() : BuildPasswordClue(cfg, "7391");
+
+                case 24:
+                    Stage24RotatingRoomController rot24 = FindAnyObjectByType<Stage24RotatingRoomController>();
+                    return rot24 != null ? rot24.GetNextRotationHint() : EvaluateGenericFallbackClue(cfg, inv);
+
+                case 25:
+                    Stage25MirrorCloneController mir25 = FindAnyObjectByType<Stage25MirrorCloneController>();
+                    return mir25 != null ? mir25.GetNextMirrorCloneHint() : BuildPasswordClue(cfg, "6419");
+
+                case 26:
+                    Stage26SoundDetectiveController snd26 = FindAnyObjectByType<Stage26SoundDetectiveController>();
+                    return snd26 != null ? snd26.GetNextSoundHint() : EvaluateGenericFallbackClue(cfg, inv);
+
+                case 27:
+                    Stage27ShadowManController sm27 = FindAnyObjectByType<Stage27ShadowManController>();
+                    return sm27 != null ? sm27.GetNextShadowManHint() : EvaluateGenericFallbackClue(cfg, inv);
+
+                case 28:
+                    Stage28ChemicalLabController chem28 = FindAnyObjectByType<Stage28ChemicalLabController>();
+                    return chem28 != null ? chem28.GetNextChemHint() : EvaluateGenericFallbackClue(cfg, inv);
+
+                case 29:
+                    Stage29TrainController train29 = FindAnyObjectByType<Stage29TrainController>();
+                    return train29 != null ? train29.GetNextTrainHint() : EvaluateGenericFallbackClue(cfg, inv);
+
+                case 30:
+                    Stage30GuardianController guard30 = FindAnyObjectByType<Stage30GuardianController>();
+                    return guard30 != null ? guard30.GetNextGuardianHint() : EvaluateGenericFallbackClue(cfg, inv);
+
+                case 31:
+                    Stage31TimeLoopController loop31 = FindAnyObjectByType<Stage31TimeLoopController>();
+                    return loop31 != null ? loop31.GetNextTimeLoopHint() : BuildPasswordClue(cfg, "3852");
+
+                case 32:
+                    Stage32LaserCorridorController laser32 = FindAnyObjectByType<Stage32LaserCorridorController>();
+                    return laser32 != null ? laser32.GetNextLaserMazeHint() : EvaluateGenericFallbackClue(cfg, inv);
+
+                case 33:
+                    Stage33CraneController crane33 = FindAnyObjectByType<Stage33CraneController>();
+                    return crane33 != null ? crane33.GetNextCraneHint() : EvaluateGenericFallbackClue(cfg, inv);
+
+                case 34:
+                    Stage34PrisonController prison34 = FindAnyObjectByType<Stage34PrisonController>();
+                    return prison34 != null ? prison34.GetNextPrisonHint() : EvaluateGenericFallbackClue(cfg, inv);
+
+                case 35:
+                    Stage35UnderwaterController uw35 = FindAnyObjectByType<Stage35UnderwaterController>();
+                    return uw35 != null ? uw35.GetNextUnderwaterHint() : EvaluateGenericFallbackClue(cfg, inv);
+
+                case 36:
+                    Stage36HologramController holo36 = FindAnyObjectByType<Stage36HologramController>();
+                    return holo36 != null ? holo36.GetNextHologramHint() : BuildPasswordClue(cfg, "6184");
+
+                case 37:
+                    Stage37CrimeBoardController crime37 = FindAnyObjectByType<Stage37CrimeBoardController>();
+                    return crime37 != null ? crime37.GetNextCrimeHint() : EvaluateGenericFallbackClue(cfg, inv);
+
+                case 38:
+                    Stage38GravityController grav38 = FindAnyObjectByType<Stage38GravityController>();
+                    return grav38 != null ? grav38.GetNextGravityHint() : EvaluateGenericFallbackClue(cfg, inv);
+
+                case 39:
+                    Stage39MultiRoomController mr39 = FindAnyObjectByType<Stage39MultiRoomController>();
+                    return mr39 != null ? mr39.GetNextMultiRoomHint() : BuildPasswordClue(cfg, "3974");
+
+                case 40:
+                    Stage40MansionController m40 = FindAnyObjectByType<Stage40MansionController>();
+                    return m40 != null ? m40.GetNextMansionHint() : EvaluateGenericFallbackClue(cfg, inv);
+
                 default:
                     return EvaluateGenericFallbackClue(cfg, inv);
             }
