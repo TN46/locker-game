@@ -21,4 +21,4 @@ MonoBehaviour:
   targetPassword: 
   objectiveText: 
   hintText: Obtain all 4 Mansion Artifacts across the 4 wings and unlock the Grand Vault Locker.
-  completionMessage: CONGRATULATIONS! You Have Completed All 40 Stages!
+  completionMessage: Stage 40 Cleared! Stage 41 is now unlocked.

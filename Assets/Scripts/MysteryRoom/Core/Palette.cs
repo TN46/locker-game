@@ -170,6 +170,33 @@ namespace MysteryRoomPuzzle
         public static readonly Color GoldAccent       = Hex("#E5B34E");
         public static readonly Color SilverChrome     = Hex("#C5D3E3");
 
+        // Stage 41-70 Theme Accents
+        public static readonly Color MuseumSandstone  = Hex("#C9AE7E");
+        public static readonly Color VelvetCurtain    = Hex("#7E2434");
+        public static readonly Color GreenhouseMoss   = Hex("#3B6942");
+        public static readonly Color PostOfficeTan    = Hex("#B59369");
+        public static readonly Color VaultSteel       = Hex("#3B4554");
+        public static readonly Color CinemaSepia      = Hex("#5B4330");
+        public static readonly Color OceanTeal        = Hex("#257A8D");
+        public static readonly Color CourtroomMahog   = Hex("#683226");
+        public static readonly Color CathedralViolet  = Hex("#623F7B");
+        public static readonly Color ParallelCyan     = Hex("#38D6EE");
+
+        // Stage 71-100 Theme Accents
+        public static readonly Color DetectiveAmber   = Hex("#C88A3B");
+        public static readonly Color RangeSteel       = Hex("#424E5E");
+        public static readonly Color LabEmerald       = Hex("#23B584");
+        public static readonly Color TempleGold       = Hex("#D4A13E");
+        public static readonly Color PirateRum        = Hex("#6E3D22");
+        public static readonly Color MagicianPlum     = Hex("#5E2B7A");
+        public static readonly Color RailwayRust      = Hex("#6B4230");
+        public static readonly Color SubmarineNavy    = Hex("#1A4B6E");
+        public static readonly Color CyberNeon        = Hex("#15E6CD");
+        public static readonly Color PharaohSand      = Hex("#C99E54");
+        public static readonly Color CrystalMagenta   = Hex("#D948BA");
+        public static readonly Color CastleCrimson    = Hex("#7D2234");
+        public static readonly Color OriginObsidian   = Hex("#241F36");
+
         public static Color Hex(string hex)
         {
             return ColorUtility.TryParseHtmlString(hex, out Color c) ? c : Color.magenta;

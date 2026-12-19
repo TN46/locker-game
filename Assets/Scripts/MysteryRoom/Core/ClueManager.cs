@@ -1,11 +1,12 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace MysteryRoomPuzzle
 {
     /// <summary>
     /// Evaluates live puzzle progress in the active room and handles 100-coin clue purchases
-    /// for all stages (1-20) without duplicating per-stage clue logic.
+    /// for all stages (1-70), including 3-level graduated hints on Stages 41-70.
     /// </summary>
     public class ClueManager : MonoBehaviour
     {
@@ -15,7 +16,10 @@ namespace MysteryRoomPuzzle
 
         public event Action<int, string> OnCluePurchased; // (stageId, evaluatedClueText)
 
+        private readonly Dictionary<int, int> stageHintTiers = new Dictionary<int, int>();
         private bool isPurchaseInFlight;
+
+        public void ClearAllClueCache() => stageHintTiers.Clear();
 
         private void Awake()
         {
@@ -67,6 +71,7 @@ namespace MysteryRoomPuzzle
                     return false;
                 }
 
+                StageManager.Instance?.RequestHint();
                 clueText = evaluated;
                 OnCluePurchased?.Invoke(stageId, clueText);
                 return true;
@@ -298,8 +303,27 @@ namespace MysteryRoomPuzzle
                     return m40 != null ? m40.GetNextMansionHint() : EvaluateGenericFallbackClue(cfg, inv);
 
                 default:
+                    if (activeStage >= 41)
+                    {
+                        int nextTier = stageHintTiers.TryGetValue(activeStage, out int t) ? ((t % 3) + 1) : 1;
+                        stageHintTiers[activeStage] = nextTier;
+                        return EvaluateGraduatedStageHint(activeStage, nextTier, cfg, inv);
+                    }
                     return EvaluateGenericFallbackClue(cfg, inv);
             }
+        }
+
+        public string EvaluateGraduatedStageHint(int stageId, int level, StageConfig cfg = null, InventoryManager inv = null)
+        {
+            int clamped = Mathf.Clamp(level, 1, 3);
+            foreach (MonoBehaviour mb in FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None))
+            {
+                if (mb is IThreeLevelHintProvider provider)
+                {
+                    return $"[Hint {clamped}/3] {provider.GetGraduatedHint(clamped)}";
+                }
+            }
+            return EvaluateGenericFallbackClue(cfg ?? (StageManager.Instance != null ? StageManager.Instance.Config : null), inv ?? InventoryManager.Instance);
         }
 
         private static string EvaluateStage3Clue(InventoryManager inv)

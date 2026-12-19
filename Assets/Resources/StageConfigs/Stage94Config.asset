@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd24fcd2e65efc64fad2f48df49dde53, type: 3}
+  m_Name: Stage94Config
+  m_EditorClassIdentifier: MysteryRoom.Runtime::MysteryRoomPuzzle.StageConfig
+  stageNumber: 94
+  stageTitle: Stage 94 - Pharaoh's Revenge
+  sceneName: Stage94_Room
+  puzzleType: 3
+  requiredKeyIds:
+  - key_stage94_k1
+  - key_stage94_k2
+  - key_stage94_k3
+  keyholeMappings:
+  - keyholeId: hole_s94_1
+    slotLabel: Keyhole #1
+    requiredKeyId: key_stage94_k1
+  - keyholeId: hole_s94_2
+    slotLabel: Keyhole #2
+    requiredKeyId: key_stage94_k2
+  - keyholeId: hole_s94_3
+    slotLabel: Keyhole #3
+    requiredKeyId: key_stage94_k3
+  targetPassword: 
+  objectiveText: 
+  hintText: Sweep buried desert sand, decode hieroglyphs, and slide stone blocks.
+  completionMessage: Stage 94 Cleared! Stage 95 is now unlocked.

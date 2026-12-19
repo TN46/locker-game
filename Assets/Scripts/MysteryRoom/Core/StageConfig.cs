@@ -7,7 +7,9 @@ namespace MysteryRoomPuzzle
     {
         SingleKey,
         Password,
-        TwoKeys
+        TwoKeys,
+        ThreeKeys,
+        FourKeys
     }
 
     [Serializable]

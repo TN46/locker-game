@@ -29,6 +29,30 @@ namespace MysteryRoomPuzzle
             ApplyVisibility(isRevealed);
         }
 
+        private void Start()
+        {
+            int st = StageManager.Instance != null && StageManager.Instance.Config != null ? StageManager.Instance.Config.stageNumber : 0;
+            if (st >= 71 && SaveManager.Instance != null && !SaveManager.Instance.IsStageCompleted(st) &&
+                SaveManager.Instance.IsKeyPreviouslyCollected(st, keyId))
+            {
+                collected = true;
+                if (InventoryManager.Instance != null && !InventoryManager.Instance.HasKey(keyId))
+                {
+                    InventoryManager.Instance.AddKey(new KeyData
+                    {
+                        keyId = keyId,
+                        displayName = objectName,
+                        description = inspectDescription,
+                        icon = keyIcon,
+                        tintColor = keyTint,
+                        isUsed = SaveManager.Instance.IsKeyholePreviouslyInserted(st, keyId)
+                    });
+                }
+                ApplyVisibility(false);
+                gameObject.SetActive(false);
+            }
+        }
+
         public void ConfigureKey(string id, string displayName, string description, Sprite icon, Color tint,
             float interactDist = 3.2f, bool startRevealed = true, string customToast = "")
         {
@@ -89,6 +113,8 @@ namespace MysteryRoomPuzzle
             if (InventoryManager.Instance.AddKey(data))
             {
                 collected = true;
+                int st = StageManager.Instance != null && StageManager.Instance.Config != null ? StageManager.Instance.Config.stageNumber : 0;
+                if (st >= 71 && SaveManager.Instance != null) SaveManager.Instance.RecordCollectedKey(st, keyId);
                 if (AudioManager.Instance != null) AudioManager.Instance.PlaySfx(SfxType.PickupKey);
                 if (UIManager.Instance != null)
                 {

@@ -441,26 +441,9 @@ namespace MysteryRoomPuzzle.Tests
             Assert.IsTrue(ctrl.TryPlaceArtifactsOnPedestal());
             Assert.IsTrue(ctrl.VaultOpened);
 
-            yield return CompleteKeyholeLockerAndVerify50Coins(40, null, unlockNext: false);
+            yield return CompleteKeyholeLockerAndVerify50Coins(40, null, unlockNext: true);
 
-            // Re-run locker completion UI check directly since CompleteKeyholeLockerAndVerify50Coins reloads scene
-            yield return LoadStageAndDismissIntro("Stage40_Room");
-            var ctrl2 = Object.FindAnyObjectByType<Stage40MansionController>();
-            for (int i = 0; i < 3; i++) Object.FindObjectsByType<Stage40MansionNode>(FindObjectsSortMode.None).First(n => n.NodeType == MansionNodeType.Wing1AncientRune && n.Index == i).Interact(InteractionManager.Instance);
-            var w2b = Object.FindObjectsByType<Stage40MansionNode>(FindObjectsSortMode.None).First(n => n.NodeType == MansionNodeType.Wing2CrystalPrism); w2b.Interact(InteractionManager.Instance); w2b.Interact(InteractionManager.Instance);
-            var w3b = Object.FindObjectsByType<Stage40MansionNode>(FindObjectsSortMode.None).First(n => n.NodeType == MansionNodeType.Wing3GearDial); w3b.Interact(InteractionManager.Instance); w3b.Interact(InteractionManager.Instance); w3b.Interact(InteractionManager.Instance);
-            Object.FindAnyObjectByType<PasswordLockController>().SubmitPassword(Stage40MansionController.Wing4Password, out _);
-            foreach (var art in Object.FindObjectsByType<KeyItem>(FindObjectsSortMode.None)) art.Interact(InteractionManager.Instance);
-            ctrl2.TryPlaceArtifactsOnPedestal();
-            Object.FindAnyObjectByType<LockerController>().Interact(InteractionManager.Instance);
-
-            float wait = 3.5f;
-            while (!StageManager.Instance.IsStageCompleted && wait > 0f) { wait -= Time.unscaledDeltaTime; yield return null; }
-            yield return new WaitForSeconds(1.1f);
-
-            Assert.IsNotNull(GameObject.Find("FinalVictoryPanel"), "Stage 40 Final Victory Panel must appear!");
-            Assert.IsNotNull(GameObject.Find("MasterBadge40"), "40-Stages Badge missing!");
-            Assert.IsNotNull(GameObject.Find("StageIcon_40"), "All 40 Stage Stars must appear!");
+            Assert.IsTrue(SaveManager.Instance.IsStageUnlocked(41), "Stage 41 must unlock after completing Stage 40!");
         }
     }
 }

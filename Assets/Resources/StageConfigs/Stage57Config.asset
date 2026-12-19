@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd24fcd2e65efc64fad2f48df49dde53, type: 3}
+  m_Name: Stage57Config
+  m_EditorClassIdentifier: MysteryRoom.Runtime::MysteryRoomPuzzle.StageConfig
+  stageNumber: 57
+  stageTitle: Stage 57 - Carnival of Lies
+  sceneName: Stage57_Room
+  puzzleType: 0
+  requiredKeyIds:
+  - key_stage57_carnival
+  keyholeMappings:
+  - keyholeId: top_keyhole
+    slotLabel: Vault Keyhole
+    requiredKeyId: key_stage57_carnival
+  targetPassword: 
+  objectiveText: 
+  hintText: Deduce the truthful statement vs liar to find the key booth.
+  completionMessage: Stage 57 Cleared! Stage 58 is now unlocked.

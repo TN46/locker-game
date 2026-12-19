@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd24fcd2e65efc64fad2f48df49dde53, type: 3}
+  m_Name: Stage96Config
+  m_EditorClassIdentifier: MysteryRoom.Runtime::MysteryRoomPuzzle.StageConfig
+  stageNumber: 96
+  stageTitle: Stage 96 - Four Master Locks
+  sceneName: Stage96_Room
+  puzzleType: 4
+  requiredKeyIds:
+  - key_stage96_k1
+  - key_stage96_k2
+  - key_stage96_k3
+  - key_stage96_k4
+  keyholeMappings:
+  - keyholeId: hole_s96_1
+    slotLabel: Keyhole #1
+    requiredKeyId: key_stage96_k1
+  - keyholeId: hole_s96_2
+    slotLabel: Keyhole #2
+    requiredKeyId: key_stage96_k2
+  - keyholeId: hole_s96_3
+    slotLabel: Keyhole #3
+    requiredKeyId: key_stage96_k3
+  - keyholeId: hole_s96_4
+    slotLabel: Keyhole #4
+    requiredKeyId: key_stage96_k4
+  targetPassword: 
+  objectiveText: 
+  hintText: Solve math panel, shoot targets, search cabinets, and trace 4 linked clues.
+  completionMessage: Stage 96 Cleared! Stage 97 is now unlocked.

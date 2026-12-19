@@ -18,6 +18,7 @@ namespace MysteryRoomPuzzle
         public int TargetSlotIndex => targetSlotIndex;
         public int CurrentRotSteps => currentRotSteps;
         public Transform LiveCastShadow => liveCastShadow;
+        // Exact 4-step orientation check (0/90/180/270 deg) so backwards (180 deg) does NOT count as aligned.
         public bool IsAligned => currentSlotIndex == targetSlotIndex && (currentRotSteps % 4) == (targetRotSteps % 4);
 
         public override string ActionLabel => controller != null && controller.IsSolved ? $"{itemLabel} (Aligned)" : $"Adjust {itemLabel}";

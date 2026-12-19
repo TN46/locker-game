@@ -20,6 +20,9 @@ namespace MysteryRoomPuzzle
         [SerializeField] private PasswordLockController passwordLock;
         [SerializeField] private bool externalMechanismLock;
         [SerializeField] private string externalLockMessage = "Complete the room mechanism first to unlock this locker!";
+        [SerializeField] private bool requireFinalPasswordAfterKeys;
+        [SerializeField] private Renderer[] keyholeIndicators;
+        [SerializeField] private Transform secretExitDoor;
 
         private bool isUnlocked;
         private bool isOpen;
@@ -48,6 +51,26 @@ namespace MysteryRoomPuzzle
             externalMechanismLock = true;
             externalMechanismSolved = false;
             if (!string.IsNullOrEmpty(lockedMsg)) externalLockMessage = lockedMsg;
+        }
+
+        public void ConfigurePostKeyCombination(bool required, Transform exitDoor = null, Renderer[] indicators = null)
+        {
+            requireFinalPasswordAfterKeys = required;
+            secretExitDoor = exitDoor;
+            keyholeIndicators = indicators;
+        }
+
+        public void RefreshKeyholeIndicator(string keyholeId, bool unlocked)
+        {
+            if (keyholeIndicators == null) return;
+            for (int i = 0; i < keyholes.Count && i < keyholeIndicators.Length; i++)
+            {
+                if (keyholes[i] != null && keyholes[i].KeyholeId == keyholeId && keyholeIndicators[i] != null)
+                {
+                    Material m = Application.isPlaying ? keyholeIndicators[i].material : keyholeIndicators[i].sharedMaterial;
+                    m.color = unlocked ? Palette.EmeraldSuccess : Palette.DangerRed;
+                }
+            }
         }
 
         public void SetExternalMechanismSolved(bool solved)
@@ -100,17 +123,29 @@ namespace MysteryRoomPuzzle
             int remaining = CountLockedKeyholes();
             if (remaining == 0 && keyholes.Count > 0)
             {
+                if (requireFinalPasswordAfterKeys && passwordLock != null && !passwordLock.IsUnlocked)
+                {
+                    passwordLock.SetKeypadEnabled(true);
+                    AudioManager.Instance?.PlaySfx(SfxType.PowerActivated);
+                    UIManager.Instance?.ShowToast("All keys inserted! Final Master Combination panel ACTIVATED!", false, 3.6f);
+                    return;
+                }
                 UnlockAndOpen();
             }
-            else if (puzzleMode == PuzzleType.TwoKeys)
+            else if (remaining > 0)
             {
-                UIManager.Instance?.ShowToast($"{keyhole.ObjectName} unlocked! Now unlock the remaining keyhole.", false);
+                UIManager.Instance?.ShowToast($"{keyhole.ObjectName} unlocked! {remaining} keyhole(s) remaining.", false);
             }
         }
 
         public void NotifyPasswordUnlocked()
         {
             if (isOpen) return;
+            if (requireFinalPasswordAfterKeys && CountLockedKeyholes() > 0)
+            {
+                UIManager.Instance?.ShowToast($"Insert all {keyholes.Count} required keys before entering the final combination!", true);
+                return;
+            }
             if (passwordLock != null && passwordLock.IsUnlocked)
             {
                 UnlockAndOpen();
@@ -152,6 +187,11 @@ namespace MysteryRoomPuzzle
                     yield return null;
                 }
                 doorPivot.localRotation = endRot;
+            }
+
+            if (secretExitDoor != null)
+            {
+                secretExitDoor.localPosition += new Vector3(1.6f, 0f, 0f);
             }
 
             OnLockerOpened?.Invoke();

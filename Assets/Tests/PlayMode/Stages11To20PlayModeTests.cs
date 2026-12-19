@@ -117,6 +117,10 @@ namespace MysteryRoomPuzzle.Tests
                 if (o.LiveCastShadow != null) Assert.IsTrue(o.LiveCastShadow.gameObject.activeSelf, "Live shadow stencil must project onto wall when Flashlight is ON");
             }
             Assert.IsTrue(ctrl.IsSolved, "Shadow puzzle should solve once objects aligned & flashlight ON");
+            Assert.IsNotNull(ctrl.WallCodeRevealText, "WallCodeRevealText must be wired");
+            Assert.IsTrue(ctrl.WallCodeRevealText.gameObject.activeInHierarchy, "Wall code 4826 must activate visibly when solved");
+            Assert.AreEqual("4826", ctrl.WallCodeRevealText.text);
+            StringAssert.Contains("4826", GameObject.Find("Stage12ShadowHudCard")?.GetComponentInChildren<TMPro.TextMeshProUGUI>()?.text);
             StringAssert.Contains("4826", ClueManager.Instance.EvaluateSmartClue(12));
 
             Assert.IsTrue(pass.SubmitPassword("4826", out _));

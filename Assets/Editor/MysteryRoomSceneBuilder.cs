@@ -130,27 +130,76 @@ namespace MysteryRoomPuzzle.Editor
             Debug.Log("[MysteryRoomSceneBuilder] Stages 21-40 built successfully.");
         }
 
-        [MenuItem("MysteryRoom/Build All (Stages 1-40 + MainMenu)")]
+        [MenuItem("MysteryRoom/8. Build Stages 41-70")]
+        public static void BuildStages41To70()
+        {
+            Stage41To70AssetGenerator.EnsureStage41To70Assets();
+            EnsureFolders();
+            ConfigureImportSettings();
+            var mats = CreateOrUpdateMaterials();
+            CreateStageConfigs();
+            BuildStage41Scene(mats); BuildStage42Scene(mats); BuildStage43Scene(mats); BuildStage44Scene(mats); BuildStage45Scene(mats);
+            BuildStage46Scene(mats); BuildStage47Scene(mats); BuildStage48Scene(mats); BuildStage49Scene(mats); BuildStage50Scene(mats);
+            BuildStage51Scene(mats); BuildStage52Scene(mats); BuildStage53Scene(mats); BuildStage54Scene(mats); BuildStage55Scene(mats);
+            BuildStage56Scene(mats); BuildStage57Scene(mats); BuildStage58Scene(mats); BuildStage59Scene(mats); BuildStage60Scene(mats);
+            BuildStage61Scene(mats); BuildStage62Scene(mats); BuildStage63Scene(mats); BuildStage64Scene(mats); BuildStage65Scene(mats);
+            BuildStage66Scene(mats); BuildStage67Scene(mats); BuildStage68Scene(mats); BuildStage69Scene(mats); BuildStage70Scene(mats);
+            UpdateBuildSettings(70);
+            AssetDatabase.SaveAssets();
+            Debug.Log("[MysteryRoomSceneBuilder] Stages 41-70 built successfully.");
+        }
+
+        [MenuItem("MysteryRoom/9. Build Stages 71-100")]
+        public static void BuildStages71To100()
+        {
+            Stage71To100AssetGenerator.EnsureStage71To100Assets();
+            EnsureFolders();
+            ConfigureImportSettings();
+            var mats = CreateOrUpdateMaterials();
+            CreateStageConfigs();
+            BuildStage71Scene(mats); BuildStage72Scene(mats); BuildStage73Scene(mats); BuildStage74Scene(mats); BuildStage75Scene(mats);
+            BuildStage76Scene(mats); BuildStage77Scene(mats); BuildStage78Scene(mats); BuildStage79Scene(mats); BuildStage80Scene(mats);
+            BuildStage81Scene(mats); BuildStage82Scene(mats); BuildStage83Scene(mats); BuildStage84Scene(mats); BuildStage85Scene(mats);
+            BuildStage86Scene(mats); BuildStage87Scene(mats); BuildStage88Scene(mats); BuildStage89Scene(mats); BuildStage90Scene(mats);
+            BuildStage91Scene(mats); BuildStage92Scene(mats); BuildStage93Scene(mats); BuildStage94Scene(mats); BuildStage95Scene(mats);
+            BuildStage96Scene(mats); BuildStage97Scene(mats); BuildStage98Scene(mats); BuildStage99Scene(mats); BuildStage100Scene(mats);
+            UpdateBuildSettings(100);
+            AssetDatabase.SaveAssets();
+            Debug.Log("[MysteryRoomSceneBuilder] Stages 71-100 built successfully.");
+        }
+
+        [MenuItem("MysteryRoom/Build All (Stages 1-100 + MainMenu)")]
         public static void BuildAll()
         {
+            Stage71To100AssetGenerator.EnsureStage71To100Assets();
             EnsureFolders();
             ConfigureImportSettings();
             var mats = CreateOrUpdateMaterials();
             CreateStageConfigs();
             BuildMainMenuScene(mats);
-            BuildStage1Scene(mats); BuildStage2Scene(mats); BuildStage3Scene(mats); BuildStage4Scene(mats);
-            BuildStage5Scene(mats); BuildStage6Scene(mats); BuildStage7Scene(mats); BuildStage8Scene(mats);
-            BuildStage9Scene(mats); BuildStage10Scene(mats); BuildStage11Scene(mats); BuildStage12Scene(mats);
-            BuildStage13Scene(mats); BuildStage14Scene(mats); BuildStage15Scene(mats); BuildStage16Scene(mats);
-            BuildStage17Scene(mats); BuildStage18Scene(mats); BuildStage19Scene(mats); BuildStage20Scene(mats);
-            BuildStage21Scene(mats); BuildStage22Scene(mats); BuildStage23Scene(mats); BuildStage24Scene(mats);
-            BuildStage25Scene(mats); BuildStage26Scene(mats); BuildStage27Scene(mats); BuildStage28Scene(mats);
-            BuildStage29Scene(mats); BuildStage30Scene(mats); BuildStage31Scene(mats); BuildStage32Scene(mats);
-            BuildStage33Scene(mats); BuildStage34Scene(mats); BuildStage35Scene(mats); BuildStage36Scene(mats);
-            BuildStage37Scene(mats); BuildStage38Scene(mats); BuildStage39Scene(mats); BuildStage40Scene(mats);
-            UpdateBuildSettings(40);
+            BuildStage1Scene(mats); BuildStage2Scene(mats); BuildStage3Scene(mats); BuildStage4Scene(mats); BuildStage5Scene(mats);
+            BuildStage6Scene(mats); BuildStage7Scene(mats); BuildStage8Scene(mats); BuildStage9Scene(mats); BuildStage10Scene(mats);
+            BuildStage11Scene(mats); BuildStage12Scene(mats); BuildStage13Scene(mats); BuildStage14Scene(mats); BuildStage15Scene(mats);
+            BuildStage16Scene(mats); BuildStage17Scene(mats); BuildStage18Scene(mats); BuildStage19Scene(mats); BuildStage20Scene(mats);
+            BuildStage21Scene(mats); BuildStage22Scene(mats); BuildStage23Scene(mats); BuildStage24Scene(mats); BuildStage25Scene(mats);
+            BuildStage26Scene(mats); BuildStage27Scene(mats); BuildStage28Scene(mats); BuildStage29Scene(mats); BuildStage30Scene(mats);
+            BuildStage31Scene(mats); BuildStage32Scene(mats); BuildStage33Scene(mats); BuildStage34Scene(mats); BuildStage35Scene(mats);
+            BuildStage36Scene(mats); BuildStage37Scene(mats); BuildStage38Scene(mats); BuildStage39Scene(mats); BuildStage40Scene(mats);
+            BuildStage41Scene(mats); BuildStage42Scene(mats); BuildStage43Scene(mats); BuildStage44Scene(mats); BuildStage45Scene(mats);
+            BuildStage46Scene(mats); BuildStage47Scene(mats); BuildStage48Scene(mats); BuildStage49Scene(mats); BuildStage50Scene(mats);
+            BuildStage51Scene(mats); BuildStage52Scene(mats); BuildStage53Scene(mats); BuildStage54Scene(mats); BuildStage55Scene(mats);
+            BuildStage56Scene(mats); BuildStage57Scene(mats); BuildStage58Scene(mats); BuildStage59Scene(mats); BuildStage60Scene(mats);
+            BuildStage61Scene(mats); BuildStage62Scene(mats); BuildStage63Scene(mats); BuildStage64Scene(mats); BuildStage65Scene(mats);
+            BuildStage66Scene(mats); BuildStage67Scene(mats); BuildStage68Scene(mats); BuildStage69Scene(mats); BuildStage70Scene(mats);
+            BuildStage71Scene(mats); BuildStage72Scene(mats); BuildStage73Scene(mats); BuildStage74Scene(mats); BuildStage75Scene(mats);
+            BuildStage76Scene(mats); BuildStage77Scene(mats); BuildStage78Scene(mats); BuildStage79Scene(mats); BuildStage80Scene(mats);
+            BuildStage81Scene(mats); BuildStage82Scene(mats); BuildStage83Scene(mats); BuildStage84Scene(mats); BuildStage85Scene(mats);
+            BuildStage86Scene(mats); BuildStage87Scene(mats); BuildStage88Scene(mats); BuildStage89Scene(mats); BuildStage90Scene(mats);
+            BuildStage91Scene(mats); BuildStage92Scene(mats); BuildStage93Scene(mats); BuildStage94Scene(mats); BuildStage95Scene(mats);
+            BuildStage96Scene(mats); BuildStage97Scene(mats); BuildStage98Scene(mats); BuildStage99Scene(mats); BuildStage100Scene(mats);
+            UpdateBuildSettings(100);
             AssetDatabase.SaveAssets();
-            Debug.Log("[MysteryRoomSceneBuilder] All 40 stages and MainMenu built successfully.");
+            Debug.Log("[MysteryRoomSceneBuilder] All 100 stages and MainMenu built successfully.");
         }
 
         private static void EnsureFolders()
@@ -478,6 +527,65 @@ namespace MysteryRoomPuzzle.Editor
             MakeMat("ChemViolet", Palette.Hex("#8E4CE6"), 0.1f, 0.65f);
             MakeMat("ChemCrimson", Palette.Hex("#CF3344"), 0.1f, 0.65f);
 
+            // Stage 41-70 New Asset Materials
+            MakeMat("MuseumSandstone", Palette.MuseumSandstone, 0f, 0.25f, "tex_plaster_cream.png", 2f);
+            MakeMat("VelvetCurtain", Palette.VelvetCurtain, 0f, 0.18f);
+            MakeMat("GreenhouseMoss", Palette.GreenhouseMoss, 0f, 0.22f);
+            MakeMat("PostOfficeTan", Palette.PostOfficeTan, 0f, 0.30f, "tex_wood_oak.png", 2f);
+            MakeMat("VaultSteel", Palette.VaultSteel, 0.72f, 0.65f);
+            MakeMat("CinemaSepia", Palette.CinemaSepia, 0f, 0.26f, "tex_wood_mahogany.png", 2f);
+            MakeMat("OceanTeal", Palette.OceanTeal, 0.12f, 0.68f);
+            MakeMat("CourtroomMahog", Palette.CourtroomMahog, 0f, 0.38f, "tex_wood_mahogany.png", 2f);
+            MakeMat("CathedralViolet", Palette.CathedralViolet, 0.08f, 0.45f);
+            MakeMat("ParallelCyan", Palette.ParallelCyan, 0.35f, 0.78f, null, 1f, Palette.ParallelCyan * 0.45f);
+            MakeMat("HoloCyan", Palette.HoloCyan, 0.3f, 0.72f);
+            MakeMat("SilverChrome", Palette.SilverChrome, 0.90f, 0.84f);
+            MakeMat("GoldAccent", Palette.GoldAccent, 0.85f, 0.75f);
+
+            // Stages 41-70 Distinct Room Themes
+            Color[] themeColors =
+            {
+                Palette.MuseumSandstone, Palette.VelvetCurtain, Palette.Hex("#5E462C"), Palette.GreenhouseMoss, Palette.PostOfficeTan,
+                Palette.Hex("#5E2936"), Palette.Hex("#283948"), Palette.Hex("#734E2E"), Palette.Hex("#363D49"), Palette.VaultSteel,
+                Palette.Hex("#8B6F4B"), Palette.Hex("#2B485A"), Palette.Hex("#3F352E"), Palette.OceanTeal, Palette.Hex("#2F3340"),
+                Palette.Hex("#3E4A5C"), Palette.Hex("#6B2D48"), Palette.Hex("#3A251E"), Palette.Hex("#4B4134"), Palette.Hex("#2D353C"),
+                Palette.Hex("#4A2932"), Palette.CinemaSepia, Palette.Hex("#2E4A3F"), Palette.Hex("#1E4658"), Palette.CourtroomMahog,
+                Palette.Hex("#1E2D3D"), Palette.CathedralViolet, Palette.Hex("#523C2C"), Palette.Hex("#2B3442"), Palette.Hex("#3C281E")
+            };
+            for (int st = 41; st <= 70; st++)
+            {
+                Color c = themeColors[st - 41];
+                string floorTex = (st % 2 == 0) ? "tex_slate_floor.png" : "tex_wood_mahogany.png";
+                string wallTex = (st % 3 == 0) ? "tex_wall_slate_teal.png" : "tex_plaster_cream.png";
+                MakeMat($"Stage{st}_Floor", Color.Lerp(c, Color.black, 0.28f), 0.08f, 0.44f, floorTex, 4f);
+                MakeMat($"Stage{st}_Wall", Color.Lerp(c, Palette.IvoryText, 0.16f), 0.04f, 0.24f, wallTex, 3f);
+                MakeMat($"Stage{st}_Ceiling", Color.Lerp(c, Color.black, 0.45f), 0.04f, 0.18f);
+                MakeMat($"Stage{st}_Trim", Color.Lerp(c, Palette.BrassAccent, 0.45f), 0.42f, 0.56f);
+            }
+
+            // Stages 71-100 Distinct Material & Color Themes
+            MakeMat("VelvetCurtain", Palette.VelvetCurtain, 0.05f, 0.30f);
+            MakeMat("BookPurple", Palette.BookPurple, 0f, 0.32f);
+            Color[] theme71To100 =
+            {
+                Palette.DetectiveAmber, Palette.RangeSteel, Palette.LabEmerald, Palette.TempleGold, Palette.PirateRum,
+                Palette.MagicianPlum, Palette.RailwayRust, Palette.MuseumSandstone, Palette.SubmarineNavy, Palette.VaultSteel,
+                Palette.Hex("#39274D"), Palette.RangeSteel, Palette.PharaohSand, Palette.Hex("#472C22"), Palette.LabEmerald,
+                Palette.Hex("#3A352E"), Palette.CrystalMagenta, Palette.SubmarineNavy, Palette.CathedralViolet, Palette.RangeSteel,
+                Palette.CastleCrimson, Palette.CyberNeon, Palette.Hex("#1E3C45"), Palette.PharaohSand, Palette.Hex("#253D4D"),
+                Palette.VaultSteel, Palette.Hex("#2B382D"), Palette.Hex("#2C5546"), Palette.CyberNeon, Palette.OriginObsidian
+            };
+            for (int st = 71; st <= 100; st++)
+            {
+                Color c = theme71To100[st - 71];
+                string floorTex = (st % 2 == 0) ? "tex_slate_floor.png" : "tex_wood_mahogany.png";
+                string wallTex = (st % 3 == 0) ? "tex_wall_slate_teal.png" : "tex_plaster_cream.png";
+                MakeMat($"Stage{st}_Floor", Color.Lerp(c, Color.black, 0.30f), 0.10f, 0.48f, floorTex, 4f);
+                MakeMat($"Stage{st}_Wall", Color.Lerp(c, Palette.IvoryText, 0.18f), 0.04f, 0.28f, wallTex, 3f);
+                MakeMat($"Stage{st}_Ceiling", Color.Lerp(c, Color.black, 0.48f), 0.05f, 0.20f);
+                MakeMat($"Stage{st}_Trim", Color.Lerp(c, Palette.BrassAccent, 0.50f), 0.46f, 0.60f);
+            }
+
             // Stage 7-20 special props
             MakeMat("BookRed", Palette.BookRed, 0f, 0.32f);
             MakeMat("BookBlue", Palette.BookBlue, 0f, 0.32f);
@@ -781,7 +889,104 @@ namespace MysteryRoomPuzzle.Editor
 
             CreateCfg("Stage40Config", 40, "Stage 40 - Ultimate Mystery Mansion", "Stage40_Room", PuzzleType.SingleKey,
                 new string[0], new KeyholeRequirement[0],
-                "", "", "Obtain all 4 Mansion Artifacts across the 4 wings and unlock the Grand Vault Locker.", "CONGRATULATIONS! You Have Completed All 40 Stages!");
+                "", "", "Obtain all 4 Mansion Artifacts across the 4 wings and unlock the Grand Vault Locker.", "Stage 40 Cleared! Stage 41 is now unlocked.");
+
+            (string title, PuzzleType pt, string keyId, string pwd, string hint, string win)[] cfg41To70 =
+            {
+                ("Stage 41 - The Forgotten Museum", PuzzleType.SingleKey, "key_stage41_museum", "", "Order 5 artifacts chronologically.", "Stage 41 Cleared! Stage 42 is now unlocked."),
+                ("Stage 42 - The Puppet Master", PuzzleType.SingleKey, "key_stage42_puppet", "", "Pull the 3 puppet levers to match target poses.", "Stage 42 Cleared! Stage 43 is now unlocked."),
+                ("Stage 43 - Clockmaker's Workshop", PuzzleType.SingleKey, "", "", "Install missing gears and synchronize directions.", "Stage 43 Cleared! Stage 44 is now unlocked."),
+                ("Stage 44 - Secret Greenhouse", PuzzleType.SingleKey, "key_stage44_green", "", "Grow the mysterious plant step by step to unearth the key.", "Stage 44 Cleared! Stage 45 is now unlocked."),
+                ("Stage 45 - Postman's Secret", PuzzleType.Password, "", "7359", "Deliver each letter to its rightful mailbox to decode 7359.", "Stage 45 Cleared! Stage 46 is now unlocked."),
+                ("Stage 46 - The Tailor's Secret", PuzzleType.Password, "", "6294", "Stitch the pattern order to reveal code 6294.", "Stage 46 Cleared! Stage 47 is now unlocked."),
+                ("Stage 47 - Lost Transmission", PuzzleType.Password, "", "5173", "Tune frequencies 88.5, 102.3, and 144.0 to decode 5173.", "Stage 47 Cleared! Stage 48 is now unlocked."),
+                ("Stage 48 - Broken Toy Factory", PuzzleType.SingleKey, "key_stage48_toy", "", "Assemble the 3 toy parts and run the conveyor.", "Stage 48 Cleared! Stage 49 is now unlocked."),
+                ("Stage 49 - The Fake Masterpiece", PuzzleType.Password, "", "4920", "Identify the authentic painting to uncover the wall safe.", "Stage 49 Cleared! Stage 50 is now unlocked."),
+                ("Stage 50 - Impossible Bank Vault", PuzzleType.Password, "", "7384", "Disable both auxiliary security locks, then unlock the vault.", "Stage 50 Cleared! Stage 51 is now unlocked."),
+                ("Stage 51 - The Buried Temple", PuzzleType.SingleKey, "key_stage51_temple", "", "Brush sand mounds, reconstruct map fragments, and dig.", "Stage 51 Cleared! Stage 52 is now unlocked."),
+                ("Stage 52 - The Frozen Secret", PuzzleType.SingleKey, "key_stage52_ice", "", "Set heater temperature and water channel to melt the key block.", "Stage 52 Cleared! Stage 53 is now unlocked."),
+                ("Stage 53 - Chessmaster's Room", PuzzleType.SingleKey, "key_stage53_chess", "", "Deliver checkmate in 2 moves under the move cap.", "Stage 53 Cleared! Stage 54 is now unlocked."),
+                ("Stage 54 - The Aquarium Keeper", PuzzleType.SingleKey, "key_stage54_aqua", "", "Feed all fish their diet and align tank valves.", "Stage 54 Cleared! Stage 55 is now unlocked."),
+                ("Stage 55 - The Endless Elevator", PuzzleType.SingleKey, "key_stage55_elev", "", "Visit deduced floors to unlock Secret Floor B9.", "Stage 55 Cleared! Stage 56 is now unlocked."),
+                ("Stage 56 - The Last Lighthouse", PuzzleType.SingleKey, "", "", "Install lens & filter and sweep beam to all 3 coastal markers.", "Stage 56 Cleared! Stage 57 is now unlocked."),
+                ("Stage 57 - Carnival of Lies", PuzzleType.SingleKey, "key_stage57_carnival", "", "Deduce the truthful statement vs liar to find the key booth.", "Stage 57 Cleared! Stage 58 is now unlocked."),
+                ("Stage 58 - Blacksmith's Trial", PuzzleType.SingleKey, "key_stage58_forged", "", "Load ore + mold, heat furnace HIGH, hammer 3x, and quench.", "Stage 58 Cleared! Stage 59 is now unlocked."),
+                ("Stage 59 - Language of Secrets", PuzzleType.Password, "", "8436", "Decode the 3 inscriptions into passphrase order.", "Stage 59 Cleared! Stage 60 is now unlocked."),
+                ("Stage 60 - The Factory Shutdown", PuzzleType.SingleKey, "", "", "Route crate onto plate and shut down breakers in sequence.", "Stage 60 Cleared! Stage 61 is now unlocked."),
+                ("Stage 61 - The Living Portraits", PuzzleType.SingleKey, "key_stage61_portrait", "", "Match all 5 props to portraits to reveal behind Portrait #3.", "Stage 61 Cleared! Stage 62 is now unlocked."),
+                ("Stage 62 - The Silent Cinema", PuzzleType.Password, "", "8147", "Collect 4 reels, order Acts I-IV, and project the hidden code.", "Stage 62 Cleared! Stage 63 is now unlocked."),
+                ("Stage 63 - Alchemist's Balance", PuzzleType.SingleKey, "key_stage63_alch", "", "Balance all 3 alchemy scales to synthesize the key.", "Stage 63 Cleared! Stage 64 is now unlocked."),
+                ("Stage 64 - Mechanical Ocean", PuzzleType.SingleKey, "key_stage64_mech", "", "Adjust pipe valves to flood chambers A/B/C and float the key.", "Stage 64 Cleared! Stage 65 is now unlocked."),
+                ("Stage 65 - The Final Verdict", PuzzleType.SingleKey, "key_stage65_verdict", "", "Link the contradiction & evidence to accuse the culprit.", "Stage 65 Cleared! Stage 66 is now unlocked."),
+                ("Stage 66 - The Parallel Room", PuzzleType.Password, "", "4692", "Switch between Reality A & B to unlock bridge & combine digits.", "Stage 66 Cleared! Stage 67 is now unlocked."),
+                ("Stage 67 - Cathedral of Codes", PuzzleType.SingleKey, "key_stage67_cathedral", "", "Set solar angle & align prisms onto the 3 floor symbols.", "Stage 67 Cleared! Stage 68 is now unlocked."),
+                ("Stage 68 - Collector's Secret", PuzzleType.SingleKey, "", "", "Chain all 4 mansion artifacts across the 4 room alcoves.", "Stage 68 Cleared! Stage 69 is now unlocked."),
+                ("Stage 69 - The Master Locksmith", PuzzleType.SingleKey, "key_stage69_master", "", "Unlock Mechanical, Symbol, Sequence, and Key locks in order.", "Stage 69 Cleared! Final Stage 70 is now unlocked."),
+                ("Stage 70 - The Origin of Mystery", PuzzleType.SingleKey, "", "", "Conquer all 4 chambers, claim the 4 Artifacts, and open the Legendary Vault!", "Stage 70 Cleared! Stage 71 is now unlocked.")
+            };
+            for (int idx = 0; idx < cfg41To70.Length; idx++)
+            {
+                int sNum = 41 + idx;
+                var info = cfg41To70[idx];
+                string[] reqKeys = string.IsNullOrEmpty(info.keyId) ? new string[0] : new[] { info.keyId };
+                KeyholeRequirement[] reqHoles = string.IsNullOrEmpty(info.keyId)
+                    ? new KeyholeRequirement[0]
+                    : new[] { new KeyholeRequirement { keyholeId = "top_keyhole", slotLabel = "Vault Keyhole", requiredKeyId = info.keyId } };
+                CreateCfg($"Stage{sNum}Config", sNum, info.title, $"Stage{sNum}_Room", info.pt, reqKeys, reqHoles, info.pwd, "", info.hint, info.win);
+            }
+
+            (string title, int keyCount, string pwd, string hint, string win)[] cfg71To100 =
+            {
+                ("Stage 71 - The Detective's Room", 2, "", "Inspect the suspicious photo with the loupe and trace all 4 case clues.", "Stage 71 Cleared! Stage 72 is now unlocked."),
+                ("Stage 72 - The Secret Shooting Room", 2, "", "Hit the target order on the control panel and search storage crates.", "Stage 72 Cleared! Stage 73 is now unlocked."),
+                ("Stage 73 - The Mad Scientist", 2, "", "Solve the 4 blackboard equations and mix the 3 chemicals in order.", "Stage 73 Cleared! Stage 74 is now unlocked."),
+                ("Stage 74 - The Temple Trap", 2, "", "Step on the 12 floor tiles in sequence and align the statue shadow.", "Stage 74 Cleared! Stage 75 is now unlocked."),
+                ("Stage 75 - The Pirate's Treasure", 2, "", "Assemble the torn treasure map and fire the cannon at 3 targets.", "Stage 75 Cleared! Stage 76 is now unlocked."),
+                ("Stage 76 - The Magician's Room", 2, "", "Memorize the 5 playing cards and track the key across 3 magic boxes.", "Stage 76 Cleared! Stage 77 is now unlocked."),
+                ("Stage 77 - The Last Railway", 2, "", "Configure railway signal switches and solve the train number pattern.", "Stage 77 Cleared! Stage 78 is now unlocked."),
+                ("Stage 78 - The Museum Heist", 2, "", "Bounce the laser into the glass sensor and certify the original painting.", "Stage 78 Cleared! Stage 79 is now unlocked."),
+                ("Stage 79 - The Submarine Escape", 2, "", "Connect the submarine water pipes and compute oxygen + time code.", "Stage 79 Cleared! Stage 80 is now unlocked."),
+                ("Stage 80 - The Double Vault", 2, "", "Combine Clock/Calendar/Calculator digits and guide the ball through the maze.", "Stage 80 Cleared! Stage 81 is now unlocked."),
+                ("Stage 81 - Three Haunted Doors", 3, "", "Extinguish 5 candles in order, reverse the mirror door, and time the ghost shadow.", "Stage 81 Cleared! Stage 82 is now unlocked."),
+                ("Stage 82 - The Target Master", 3, "", "Shoot the target symbol, math order, and align laser mirrors.", "Stage 82 Cleared! Stage 83 is now unlocked."),
+                ("Stage 83 - Four Ancient Clues", 3, "8392", "Decode Scroll -> Book -> Statue for 3 keys, then enter final combo 8392.", "Stage 83 Cleared! Stage 84 is now unlocked."),
+                ("Stage 84 - The Key Maker", 3, "", "Assemble metal shards, set furnace heat, and hammer the anvil in order.", "Stage 84 Cleared! Stage 85 is now unlocked."),
+                ("Stage 85 - The Mathematics Lab", 3, "", "Solve the 3-step equation, number sequence, and mechanical scale balance.", "Stage 85 Cleared! Stage 86 is now unlocked."),
+                ("Stage 86 - Mechanical Nightmare", 3, "", "Install missing gears, sort conveyor crates, and pull timed levers.", "Stage 86 Cleared! Stage 87 is now unlocked."),
+                ("Stage 87 - The Crazy Carnival", 3, "", "Pop target balloon colors, land the 3 ring tosses, and stop the prize wheel.", "Stage 87 Cleared! Stage 88 is now unlocked."),
+                ("Stage 88 - The Space Mission", 3, "", "Order the planets, zero-G dock the cores, and repair the circuit board.", "Stage 88 Cleared! Stage 89 is now unlocked."),
+                ("Stage 89 - The Crystal Mystery", 3, "", "Tap crystal colors, reflect crystal beams, and replay the chime sequence.", "Stage 89 Cleared! Stage 90 is now unlocked."),
+                ("Stage 90 - The Ultimate Prison", 3, "", "Spot CCTV blind spots, trace 4 clues, and cross the moving laser grid.", "Stage 90 Cleared! Stage 91 is now unlocked."),
+                ("Stage 91 - King's Secret Castle", 4, "", "Solve chess mate, inspect paintings, slide stone blocks, and socket crown jewels.", "Stage 91 Cleared! Stage 92 is now unlocked."),
+                ("Stage 92 - Cyber Security Vault", 3, "", "Decode 4 network clues, bridge the circuit board, and read CCTV code.", "Stage 92 Cleared! Stage 93 is now unlocked."),
+                ("Stage 93 - Ghost Ship Mystery", 4, "", "Plot coordinates, turn ship helm, drain flooded engine pipes, and play sea notes.", "Stage 93 Cleared! Stage 94 is now unlocked."),
+                ("Stage 94 - Pharaoh's Revenge", 3, "", "Sweep buried desert sand, decode hieroglyphs, and slide stone blocks.", "Stage 94 Cleared! Stage 95 is now unlocked."),
+                ("Stage 95 - The Clone Experiment", 4, "", "Mirror shadow moves, activate clone switches, sync pods, and inspect storage.", "Stage 95 Cleared! Stage 96 is now unlocked."),
+                ("Stage 96 - Four Master Locks", 4, "", "Solve math panel, shoot targets, search cabinets, and trace 4 linked clues.", "Stage 96 Cleared! Stage 97 is now unlocked."),
+                ("Stage 97 - The Deadly Maze", 3, "", "Cross shifting maze walls, safe floor plates, and mirror route.", "Stage 97 Cleared! Stage 98 is now unlocked."),
+                ("Stage 98 - Alchemist's Final Test", 4, "", "Balance scale, mix 4 elixirs, decode wall runes, and align 4 rotating rings.", "Stage 98 Cleared! Stage 99 is now unlocked."),
+                ("Stage 99 - The AI Mastermind", 4, "", "Repeat AI numbers, shoot holo targets, wire grid, and solve 4 terminals.", "Stage 99 Cleared! Final Stage 100 is now unlocked."),
+                ("Stage 100 - The Ultimate Escape", 4, "1947", "Claim all 4 Master Keys across the room, insert them, and unlock Master Code 1947!", "LEGENDARY ESCAPE! Congratulations! You have successfully completed all 100 stages.")
+            };
+            for (int idx = 0; idx < cfg71To100.Length; idx++)
+            {
+                int sNum = 71 + idx;
+                var info = cfg71To100[idx];
+                PuzzleType pt = info.keyCount switch { 2 => PuzzleType.TwoKeys, 3 => PuzzleType.ThreeKeys, _ => PuzzleType.FourKeys };
+                var reqKeys = new string[info.keyCount];
+                var reqHoles = new KeyholeRequirement[info.keyCount];
+                for (int k = 0; k < info.keyCount; k++)
+                {
+                    reqKeys[k] = $"key_stage{sNum}_k{k + 1}";
+                    reqHoles[k] = new KeyholeRequirement
+                    {
+                        keyholeId = $"hole_s{sNum}_{k + 1}",
+                        slotLabel = $"Keyhole #{k + 1}",
+                        requiredKeyId = reqKeys[k]
+                    };
+                }
+                CreateCfg($"Stage{sNum}Config", sNum, info.title, $"Stage{sNum}_Room", pt, reqKeys, reqHoles, info.pwd, "", info.hint, info.win);
+            }
         }
 
         private static GameObject SpawnModel(string modelName, Vector3 pos, Quaternion rot, Vector3 scale,
@@ -997,8 +1202,10 @@ namespace MysteryRoomPuzzle.Editor
             Sprite lockSpr = AssetDatabase.LoadAssetAtPath<Sprite>($"{IconsRoot}/icon_lock.png");
             Sprite starSpr = AssetDatabase.LoadAssetAtPath<Sprite>($"{IconsRoot}/icon_star.png");
             Sprite trophySpr = AssetDatabase.LoadAssetAtPath<Sprite>($"{IconsRoot}/icon_trophy.png");
-            Sprite badge40Spr = AssetDatabase.LoadAssetAtPath<Sprite>($"{IconsRoot}/icon_badge_40.png");
-            if (badge40Spr == null) badge40Spr = AssetDatabase.LoadAssetAtPath<Sprite>($"{IconsRoot}/icon_badge_20.png");
+            Sprite badge70Spr = AssetDatabase.LoadAssetAtPath<Sprite>($"{IconsRoot}/icon_badge_100.png");
+            if (badge70Spr == null) badge70Spr = AssetDatabase.LoadAssetAtPath<Sprite>($"{IconsRoot}/icon_badge_70.png");
+            if (badge70Spr == null) badge70Spr = AssetDatabase.LoadAssetAtPath<Sprite>($"{IconsRoot}/icon_badge_40.png");
+            if (badge70Spr == null) badge70Spr = AssetDatabase.LoadAssetAtPath<Sprite>($"{IconsRoot}/icon_badge_20.png");
             Sprite coinSpr = AssetDatabase.LoadAssetAtPath<Sprite>($"{IconsRoot}/icon_coin.png");
             Sprite bulbSpr = AssetDatabase.LoadAssetAtPath<Sprite>($"{IconsRoot}/icon_clue_bulb.png");
             Sprite joyBgSpr = AssetDatabase.LoadAssetAtPath<Sprite>($"{IconsRoot}/icon_joystick_bg.png");
@@ -1128,18 +1335,30 @@ namespace MysteryRoomPuzzle.Editor
                 "STAGE 30\nGuardian", "STAGE 31\nTime Loop", "STAGE 32\nLaser Maze",
                 "STAGE 33\nMagnet Crane", "STAGE 34\nPrison Escape", "STAGE 35\nUnderwater",
                 "STAGE 36\nHologram", "STAGE 37\nCrime Scene", "STAGE 38\nGravity Switch",
-                "STAGE 39\nMulti-Room", "STAGE 40\nMystery Mansion"
+                "STAGE 39\nMulti-Room", "STAGE 40\nMystery Mansion",
+                "STAGE 41\nOld Museum", "STAGE 42\nPuppet Stage", "STAGE 43\nClockmaker", "STAGE 44\nGreenhouse", "STAGE 45\nPost Office",
+                "STAGE 46\nTailor Room", "STAGE 47\nRadio Code", "STAGE 48\nToy Factory", "STAGE 49\nArt Gallery", "STAGE 50\nBank Vault",
+                "STAGE 51\nBuried Temple", "STAGE 52\nFrozen Secret", "STAGE 53\nChessmaster", "STAGE 54\nAquarium", "STAGE 55\nElevator",
+                "STAGE 56\nLighthouse", "STAGE 57\nCarnival", "STAGE 58\nBlacksmith", "STAGE 59\nRune Library", "STAGE 60\nFactory Stop",
+                "STAGE 61\nPortraits", "STAGE 62\nSilent Cinema", "STAGE 63\nAlchemist", "STAGE 64\nMech Ocean", "STAGE 65\nFinal Verdict",
+                "STAGE 66\nParallel Room", "STAGE 67\nCathedral", "STAGE 68\nCollector", "STAGE 69\nLocksmith", "STAGE 70\nOrigin Boss",
+                "STAGE 71\nDetective", "STAGE 72\nShooting Range", "STAGE 73\nMad Scientist", "STAGE 74\nTemple Trap", "STAGE 75\nPirate Cabin",
+                "STAGE 76\nMagician", "STAGE 77\nLast Railway", "STAGE 78\nMuseum Heist", "STAGE 79\nSubmarine", "STAGE 80\nDouble Vault",
+                "STAGE 81\nHaunted Doors", "STAGE 82\nTarget Master", "STAGE 83\nAncient Clues", "STAGE 84\nKey Maker", "STAGE 85\nMath Lab",
+                "STAGE 86\nMech Room", "STAGE 87\nCrazy Carnival", "STAGE 88\nSpace Mission", "STAGE 89\nCrystal Cave", "STAGE 90\nUltimate Prison",
+                "STAGE 91\nKing's Castle", "STAGE 92\nCyber Vault", "STAGE 93\nGhost Ship", "STAGE 94\nPharaoh", "STAGE 95\nClone Lab",
+                "STAGE 96\nFour Locks", "STAGE 97\nDeadly Maze", "STAGE 98\nAlchemist", "STAGE 99\nAI Mastermind", "STAGE 100\nUltimate Escape"
             };
             SerializedProperty stageBtnsProp = so.FindProperty("stageButtons");
             SerializedProperty stageLocksProp = so.FindProperty("stageLockOverlays");
             SerializedProperty stageBadgesProp = so.FindProperty("stageCompletedBadges");
             SerializedProperty stageStatusProp = so.FindProperty("stageStatusTexts");
-            stageBtnsProp.arraySize = 40;
-            stageLocksProp.arraySize = 40;
-            stageBadgesProp.arraySize = 40;
-            stageStatusProp.arraySize = 40;
+            stageBtnsProp.arraySize = 100;
+            stageLocksProp.arraySize = 100;
+            stageBadgesProp.arraySize = 100;
+            stageStatusProp.arraySize = 100;
 
-            for (int i = 0; i < 40; i++)
+            for (int i = 0; i < 100; i++)
             {
                 int slotIdx = i % 10;
                 int col = slotIdx % 5;
@@ -1238,9 +1457,9 @@ namespace MysteryRoomPuzzle.Editor
             so.FindProperty("interactButton").objectReferenceValue = interBtn;
             so.FindProperty("interactButtonLabel").objectReferenceValue = interBtn.GetComponentInChildren<TextMeshProUGUI>();
 
-            // Toast Notification Banner
+            // Toast Notification Banner (positioned safely below all top-center stage HUD cards)
             var toastBg = MakePanel("ToastBanner", hud.transform, new Color(Palette.CharcoalCard.r, Palette.CharcoalCard.g, Palette.CharcoalCard.b, 0.92f),
-                new Vector2(0.5f, 0.82f), new Vector2(0.5f, 0.82f), Vector2.zero, new Vector2(760f, 64f), false);
+                new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -228f), new Vector2(760f, 64f), false);
             var toastTxt = MakeText("ToastText", toastBg.transform, "", 22f, Palette.IvoryText, TextAlignmentOptions.Center, Vector2.zero, Vector2.one, Vector2.zero, new Vector2(-24f, -8f));
             so.FindProperty("toastBanner").objectReferenceValue = toastBg.gameObject;
             so.FindProperty("toastBackground").objectReferenceValue = toastBg;
@@ -1410,54 +1629,54 @@ namespace MysteryRoomPuzzle.Editor
             so.FindProperty("wireCloseButton").objectReferenceValue = MakeButton("WireCloseBtn", wireCard.transform, "CLOSE", Palette.ObsidianBg, Palette.IvoryText, 22f,
                 new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(120f, -165f), new Vector2(210f, 64f));
 
-            // 11. FINAL VICTORY PANEL (Stage 40)
+            // 11. FINAL VICTORY PANEL (Stage 70)
             var victory = MakePanel("FinalVictoryPanel", canvasGo.transform, Palette.ScrimOverlay, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, true);
             so.FindProperty("finalVictoryPanel").objectReferenceValue = victory.gameObject;
             var confettiRoot = MakeRect("VictoryConfettiRoot", victory.transform, Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
             so.FindProperty("victoryConfettiRoot").objectReferenceValue = confettiRoot;
 
-            var vicCard = MakePanel("VictoryCard", victory.transform, Palette.CharcoalCard, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1320f, 840f), true);
-            MakeText("VicTitle", vicCard.transform, "CONGRATULATIONS!", 48f, Palette.BrassAccent, TextAlignmentOptions.Center,
-                new Vector2(0.06f, 0.86f), new Vector2(0.94f, 0.96f), Vector2.zero, Vector2.zero);
-            MakeText("VicSubtitle", vicCard.transform, "You Have Completed All 40 Stages!", 26f, Palette.IvoryText, TextAlignmentOptions.Center,
-                new Vector2(0.06f, 0.78f), new Vector2(0.94f, 0.85f), Vector2.zero, Vector2.zero);
-            so.FindProperty("victoryCoinsText").objectReferenceValue = MakeText("VicCoins", vicCard.transform, "Total Gold Coins: 0", 22f, Palette.BrassHighlight, TextAlignmentOptions.Center,
-                new Vector2(0.06f, 0.72f), new Vector2(0.94f, 0.78f), Vector2.zero, Vector2.zero);
-            so.FindProperty("victoryStagesText").objectReferenceValue = MakeText("VicStages", vicCard.transform, "Stages Completed: 40 / 40   |   BADGE UNLOCKED: 40 STAGES COMPLETED", 19f, Palette.EmeraldSuccess, TextAlignmentOptions.Center,
-                new Vector2(0.06f, 0.66f), new Vector2(0.94f, 0.72f), Vector2.zero, Vector2.zero);
+            var vicCard = MakePanel("VictoryCard", victory.transform, Palette.CharcoalCard, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1540f, 920f), true);
+            MakeText("VicTitle", vicCard.transform, "LEGENDARY ESCAPE!", 46f, Palette.BrassAccent, TextAlignmentOptions.Center,
+                new Vector2(0.06f, 0.88f), new Vector2(0.94f, 0.97f), Vector2.zero, Vector2.zero);
+            MakeText("VicSubtitle", vicCard.transform, "Congratulations! You have successfully completed all 100 stages.", 24f, Palette.IvoryText, TextAlignmentOptions.Center,
+                new Vector2(0.06f, 0.81f), new Vector2(0.94f, 0.88f), Vector2.zero, Vector2.zero);
+            so.FindProperty("victoryCoinsText").objectReferenceValue = MakeText("VicCoins", vicCard.transform, "Total Gold Coins: 0", 20f, Palette.BrassHighlight, TextAlignmentOptions.Center,
+                new Vector2(0.06f, 0.75f), new Vector2(0.94f, 0.81f), Vector2.zero, Vector2.zero);
+            so.FindProperty("victoryStagesText").objectReferenceValue = MakeText("VicStages", vicCard.transform, "Stages Completed: 100 / 100   |   BADGE UNLOCKED: LEGENDARY ESCAPE BADGE", 18f, Palette.EmeraldSuccess, TextAlignmentOptions.Center,
+                new Vector2(0.06f, 0.69f), new Vector2(0.94f, 0.75f), Vector2.zero, Vector2.zero);
 
             var trophyImg = MakePanel("FinalRewardTrophy", vicCard.transform, Palette.BrassAccent,
-                new Vector2(0.5f, 0.56f), new Vector2(0.5f, 0.56f), new Vector2(-80f, 0f), new Vector2(96f, 96f), false);
+                new Vector2(0.5f, 0.62f), new Vector2(0.5f, 0.62f), new Vector2(-84f, 0f), new Vector2(76f, 76f), false);
             trophyImg.sprite = trophySpr;
             trophyImg.preserveAspect = true;
 
-            var badge40Img = MakePanel("MasterBadge40", vicCard.transform, Color.white,
-                new Vector2(0.5f, 0.56f), new Vector2(0.5f, 0.56f), new Vector2(80f, 0f), new Vector2(96f, 96f), false);
-            badge40Img.sprite = badge40Spr;
-            badge40Img.preserveAspect = true;
-            MakeText("Badge40Num", badge40Img.transform, "40", 26f, Palette.BrassHighlight, TextAlignmentOptions.Center, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+            var badge100Img = MakePanel("MasterBadge100", vicCard.transform, Color.white,
+                new Vector2(0.5f, 0.62f), new Vector2(0.5f, 0.62f), new Vector2(84f, 0f), new Vector2(76f, 76f), false);
+            badge100Img.sprite = badge70Spr;
+            badge100Img.preserveAspect = true;
+            MakeText("Badge100Num", badge100Img.transform, "100", 22f, Palette.ObsidianBg, TextAlignmentOptions.Center, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero).fontStyle = FontStyles.Bold;
 
             SerializedProperty vicIconsProp = so.FindProperty("victoryStageIcons");
-            vicIconsProp.arraySize = 40;
-            for (int v = 0; v < 40; v++)
+            vicIconsProp.arraySize = 100;
+            for (int v = 0; v < 100; v++)
             {
                 int col = v % 10;
                 int row = v / 10;
-                float x = (col - 4.5f) * 98f;
-                float y = -28f - row * 56f;
+                float x = (col - 4.5f) * 108f;
+                float y = 26f - row * 38f;
                 var stIcon = MakePanel($"StageIcon_{v + 1}", vicCard.transform, Palette.BrassAccent,
-                    new Vector2(0.5f, 0.44f), new Vector2(0.5f, 0.44f), new Vector2(x, y), new Vector2(52f, 52f), false);
+                    new Vector2(0.5f, 0.50f), new Vector2(0.5f, 0.50f), new Vector2(x, y), new Vector2(36f, 34f), false);
                 stIcon.sprite = starSpr;
                 stIcon.preserveAspect = true;
-                MakeText("Num", stIcon.transform, (v + 1).ToString(), 16f, Palette.ObsidianBg, TextAlignmentOptions.Center,
-                    Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+                MakeText("Num", stIcon.transform, (v + 1).ToString(), 12f, Palette.ObsidianBg, TextAlignmentOptions.Center,
+                    Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero).fontStyle = FontStyles.Bold;
                 vicIconsProp.GetArrayElementAtIndex(v).objectReferenceValue = stIcon.rectTransform;
             }
 
-            so.FindProperty("victoryReplayButton").objectReferenceValue = MakeButton("VictoryReplayBtn", vicCard.transform, "REPLAY GAME", Palette.EmeraldSuccess, Palette.ObsidianBg, 24f,
-                new Vector2(0.5f, 0.10f), new Vector2(0.5f, 0.10f), new Vector2(-175f, 0f), new Vector2(280f, 68f));
-            so.FindProperty("victoryMainMenuButton").objectReferenceValue = MakeButton("VictoryMenuBtn", vicCard.transform, "MAIN MENU", Palette.BrassAccent, Palette.ObsidianBg, 24f,
-                new Vector2(0.5f, 0.10f), new Vector2(0.5f, 0.10f), new Vector2(175f, 0f), new Vector2(280f, 68f));
+            so.FindProperty("victoryReplayButton").objectReferenceValue = MakeButton("VictoryReplayBtn", vicCard.transform, "REPLAY GAME", Palette.EmeraldSuccess, Palette.ObsidianBg, 26f,
+                new Vector2(0.5f, 0.08f), new Vector2(0.5f, 0.08f), new Vector2(-190f, 0f), new Vector2(300f, 74f));
+            so.FindProperty("victoryMainMenuButton").objectReferenceValue = MakeButton("VictoryMenuBtn", vicCard.transform, "MAIN MENU", Palette.BrassAccent, Palette.ObsidianBg, 26f,
+                new Vector2(0.5f, 0.08f), new Vector2(0.5f, 0.08f), new Vector2(190f, 0f), new Vector2(300f, 74f));
 
             // 12. CLUE PURCHASE CONFIRM & REVEAL POPUPS (All Stages)
             var clueConfirm = MakePanel("ClueConfirmPanel", canvasGo.transform, Palette.ScrimOverlay, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, true);
@@ -2506,7 +2725,7 @@ namespace MysteryRoomPuzzle.Editor
         public static void BuildAndroidApk()
         {
             Directory.CreateDirectory("Builds");
-            UpdateBuildSettings(40);
+            UpdateBuildSettings(100);
 
             PlayerSettings.productName = "Mystery Room Locker Puzzle";
             PlayerSettings.companyName = "MysteryRoomStudio";
@@ -2519,14 +2738,14 @@ namespace MysteryRoomPuzzle.Editor
 
             PlayerSettings.SetScriptingBackend(UnityEditor.Build.NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
-            PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel24;
+            PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel26;
             PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.Android, false);
             PlayerSettings.SetGraphicsAPIs(BuildTarget.Android, new[] { GraphicsDeviceType.OpenGLES3 });
             EditorUserBuildSettings.buildAppBundle = false;
             EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Android, BuildTarget.Android);
 
             var scenePaths = new List<string> { $"{ScenesRoot}/MainMenu.unity" };
-            for (int s = 1; s <= 40; s++) scenePaths.Add($"{ScenesRoot}/Stage{s}_Room.unity");
+            for (int s = 1; s <= 100; s++) scenePaths.Add($"{ScenesRoot}/Stage{s}_Room.unity");
 
             string apkPath = "Builds/MysteryRoom_LockerPuzzle.apk";
             var opts = new BuildPlayerOptions

@@ -6,18 +6,28 @@ using UnityEngine;
 namespace MysteryRoomPuzzle
 {
     [Serializable]
+    public class StageProgressSnapshot
+    {
+        public int stageNumber;
+        public System.Collections.Generic.List<string> solvedPuzzles = new System.Collections.Generic.List<string>();
+        public System.Collections.Generic.List<string> collectedKeys = new System.Collections.Generic.List<string>();
+        public System.Collections.Generic.List<string> insertedKeyholes = new System.Collections.Generic.List<string>();
+    }
+
+    [Serializable]
     public class PlayerSaveData
     {
         public string playerId = "local_player";
         public string playerName = "Detective";
         public int highestUnlockedStage = 1;
-        public bool[] completedStages = new bool[40];
-        public float[] bestCompletionTimes = new float[40];
+        public bool[] completedStages = new bool[100];
+        public float[] bestCompletionTimes = new float[100];
         public int coinBalance = 0;
-        public bool[] stageRewardsClaimed = new bool[40];
-        public StageRewardData[] stageRewardRecords = new StageRewardData[40];
+        public bool[] stageRewardsClaimed = new bool[100];
+        public StageRewardData[] stageRewardRecords = new StageRewardData[100];
         public int totalCluesPurchased = 0;
-        public string[] persistentClueNotes = new string[40];
+        public string[] persistentClueNotes = new string[100];
+        public System.Collections.Generic.List<StageProgressSnapshot> stageSnapshots = new System.Collections.Generic.List<StageProgressSnapshot>();
         public float musicVolume = 0.7f;
         public float sfxVolume = 0.85f;
         public float lookSensitivity = 1.0f;
@@ -123,9 +133,9 @@ namespace MysteryRoomPuzzle
     /// </summary>
     public class SaveManager : MonoBehaviour
     {
-        public const int MaxSupportedStages = 40;
-        public const int MaxTrackableUnlockStage = 40;
-        public const int MaxRewardStages = 40;
+        public const int MaxSupportedStages = 100;
+        public const int MaxTrackableUnlockStage = 100;
+        public const int MaxRewardStages = 100;
         private const string SaveFileName = "mystery_room_save.json";
         private const string PrefsFallbackKey = "MysteryRoom_SaveJson";
 
@@ -218,6 +228,8 @@ namespace MysteryRoomPuzzle
                 if (Data.stageRewardRecords[i].rewardClaimed) Data.stageRewardsClaimed[i] = true;
                 else Data.stageRewardRecords[i].rewardClaimed = Data.stageRewardsClaimed[i];
             }
+            if (Data.stageSnapshots == null)
+                Data.stageSnapshots = new System.Collections.Generic.List<StageProgressSnapshot>();
             Data.coinBalance = Mathf.Max(0, Data.coinBalance);
             Data.totalCluesPurchased = Mathf.Max(0, Data.totalCluesPurchased);
 
@@ -281,7 +293,64 @@ namespace MysteryRoomPuzzle
             {
                 Data.highestUnlockedStage = Mathf.Max(Data.highestUnlockedStage, stageNumber + 1);
             }
+            ClearStageSnapshot(stageNumber);
             Save();
+        }
+
+        public StageProgressSnapshot GetStageSnapshot(int stageNumber)
+        {
+            if (Data == null) return null;
+            if (Data.stageSnapshots == null) Data.stageSnapshots = new System.Collections.Generic.List<StageProgressSnapshot>();
+            for (int i = 0; i < Data.stageSnapshots.Count; i++)
+                if (Data.stageSnapshots[i].stageNumber == stageNumber) return Data.stageSnapshots[i];
+            var snap = new StageProgressSnapshot { stageNumber = stageNumber };
+            Data.stageSnapshots.Add(snap);
+            return snap;
+        }
+
+        public void RecordPuzzleSolved(int stageNumber, string puzzleId)
+        {
+            if (string.IsNullOrEmpty(puzzleId)) return;
+            var s = GetStageSnapshot(stageNumber);
+            if (s != null && !s.solvedPuzzles.Contains(puzzleId)) { s.solvedPuzzles.Add(puzzleId); Save(); }
+        }
+
+        public void RecordCollectedKey(int stageNumber, string keyId)
+        {
+            if (string.IsNullOrEmpty(keyId)) return;
+            var s = GetStageSnapshot(stageNumber);
+            if (s != null && !s.collectedKeys.Contains(keyId)) { s.collectedKeys.Add(keyId); Save(); }
+        }
+
+        public void RecordInsertedKeyhole(int stageNumber, string keyholeId)
+        {
+            if (string.IsNullOrEmpty(keyholeId)) return;
+            var s = GetStageSnapshot(stageNumber);
+            if (s != null && !s.insertedKeyholes.Contains(keyholeId)) { s.insertedKeyholes.Add(keyholeId); Save(); }
+        }
+
+        public bool IsPuzzlePreviouslySolved(int stageNumber, string puzzleId)
+        {
+            var s = GetStageSnapshot(stageNumber);
+            return s != null && s.solvedPuzzles.Contains(puzzleId);
+        }
+
+        public bool IsKeyPreviouslyCollected(int stageNumber, string keyId)
+        {
+            var s = GetStageSnapshot(stageNumber);
+            return s != null && s.collectedKeys.Contains(keyId);
+        }
+
+        public bool IsKeyholePreviouslyInserted(int stageNumber, string keyholeId)
+        {
+            var s = GetStageSnapshot(stageNumber);
+            return s != null && s.insertedKeyholes.Contains(keyholeId);
+        }
+
+        public void ClearStageSnapshot(int stageNumber)
+        {
+            if (Data == null || Data.stageSnapshots == null) return;
+            Data.stageSnapshots.RemoveAll(x => x.stageNumber == stageNumber);
         }
 
         public int GetCoinBalance()

@@ -149,11 +149,11 @@ namespace MysteryRoomPuzzle.Editor
 
             GameObject revealGo = new GameObject("ShadowWallCode");
             revealGo.transform.SetParent(shadowWall.transform, false);
-            revealGo.transform.localPosition = new Vector3(0f, 0.56f, 0.035f);
+            revealGo.transform.localPosition = new Vector3(0f, 0.48f, 0.042f);
             revealGo.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
             TextMeshPro wallCodeTmp = revealGo.AddComponent<TextMeshPro>();
-            wallCodeTmp.fontSize = 1.6f; wallCodeTmp.fontStyle = FontStyles.Bold; wallCodeTmp.alignment = TextAlignmentOptions.Center;
-            wallCodeTmp.color = Palette.BrassHighlight; wallCodeTmp.rectTransform.sizeDelta = new Vector2(1.4f, 0.5f);
+            wallCodeTmp.fontSize = 2.4f; wallCodeTmp.fontStyle = FontStyles.Bold; wallCodeTmp.alignment = TextAlignmentOptions.Center;
+            wallCodeTmp.color = Palette.BrassHighlight; wallCodeTmp.rectTransform.sizeDelta = new Vector2(1.8f, 0.6f);
 
             // Labels (Chair / Statue / Relic) + LED match dots along the 3 board slots
             string[] slotTitles = { "CHAIR", "STATUE", "RELIC" };
@@ -204,7 +204,7 @@ namespace MysteryRoomPuzzle.Editor
             GameObject statueObj = SpawnModel("SmallStatue", slots[0], Quaternion.identity, Vector3.one * 1.45f, mats);
             AddBoxColliderToBounds(statueObj);
             var sStatue = statueObj.AddComponent<Stage12ShadowObject>();
-            sStatue.ConfigureShadowObject(shadowCtrl, "Small Statue", 0, 1, 2, 0, slots, castStatue);
+            sStatue.ConfigureShadowObject(shadowCtrl, "Small Statue", 0, 1, 1, 0, slots, castStatue);
 
             GameObject relicObj = SpawnModel("MetalRelic", slots[1], Quaternion.identity, Vector3.one * 1.45f, mats);
             AddBoxColliderToBounds(relicObj);

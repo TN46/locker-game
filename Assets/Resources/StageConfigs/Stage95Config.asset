@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd24fcd2e65efc64fad2f48df49dde53, type: 3}
+  m_Name: Stage95Config
+  m_EditorClassIdentifier: MysteryRoom.Runtime::MysteryRoomPuzzle.StageConfig
+  stageNumber: 95
+  stageTitle: Stage 95 - The Clone Experiment
+  sceneName: Stage95_Room
+  puzzleType: 4
+  requiredKeyIds:
+  - key_stage95_k1
+  - key_stage95_k2
+  - key_stage95_k3
+  - key_stage95_k4
+  keyholeMappings:
+  - keyholeId: hole_s95_1
+    slotLabel: Keyhole #1
+    requiredKeyId: key_stage95_k1
+  - keyholeId: hole_s95_2
+    slotLabel: Keyhole #2
+    requiredKeyId: key_stage95_k2
+  - keyholeId: hole_s95_3
+    slotLabel: Keyhole #3
+    requiredKeyId: key_stage95_k3
+  - keyholeId: hole_s95_4
+    slotLabel: Keyhole #4
+    requiredKeyId: key_stage95_k4
+  targetPassword: 
+  objectiveText: 
+  hintText: Mirror shadow moves, activate clone switches, sync pods, and inspect storage.
+  completionMessage: Stage 95 Cleared! Stage 96 is now unlocked.

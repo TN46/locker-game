@@ -25,6 +25,39 @@ namespace MysteryRoomPuzzle
 
         public override string ActionLabel => isUnlocked ? $"{objectName} (Unlocked)" : $"Insert Key ({objectName})";
 
+        private void Start()
+        {
+            int st = StageManager.Instance != null && StageManager.Instance.Config != null ? StageManager.Instance.Config.stageNumber : 0;
+            if (st >= 71 && SaveManager.Instance != null && !SaveManager.Instance.IsStageCompleted(st) &&
+                SaveManager.Instance.IsKeyholePreviouslyInserted(st, keyholeId))
+            {
+                isUnlocked = true;
+                if (InventoryManager.Instance != null) InventoryManager.Instance.MarkKeyUsed(requiredKeyId);
+                ApplyHighlight(Palette.EmeraldSuccess * 0.35f);
+                parentLocker?.RefreshKeyholeIndicator(keyholeId, true);
+            }
+        }
+
+        public bool TryInsertKeyById(string keyId)
+        {
+            if (isUnlocked || isAnimating) return false;
+            InventoryManager inv = InventoryManager.Instance;
+            if (inv == null || !inv.HasKey(keyId)) return false;
+            KeyData kd = null;
+            for (int i = 0; i < inv.CollectedKeys.Count; i++)
+                if (inv.CollectedKeys[i].keyId == keyId) { kd = inv.CollectedKeys[i]; break; }
+            if (kd == null || kd.isUsed) return false;
+            if (kd.keyId != requiredKeyId)
+            {
+                AudioManager.Instance?.PlaySfx(SfxType.WrongAction);
+                UIManager.Instance?.ShowToast($"Wrong key! '{kd.displayName}' does not fit {objectName}.", true);
+                return false;
+            }
+            inv.MarkKeyUsed(kd.keyId);
+            StartCoroutine(InsertKeyAnimationRoutine(kd));
+            return true;
+        }
+
         public void ConfigureKeyhole(string id, string label, string reqKeyId, LockerController locker, Transform insertAnchor, GameObject keyPrefab)
         {
             keyholeId = id;
@@ -130,10 +163,13 @@ namespace MysteryRoomPuzzle
             isUnlocked = true;
             isAnimating = false;
             ApplyHighlight(Palette.EmeraldSuccess * 0.35f);
+            int st = StageManager.Instance != null && StageManager.Instance.Config != null ? StageManager.Instance.Config.stageNumber : 0;
+            if (st >= 71 && SaveManager.Instance != null) SaveManager.Instance.RecordInsertedKeyhole(st, keyholeId);
 
             UIManager.Instance?.ShowToast($"{objectName} unlocked with {usedKey.displayName}!", false);
             if (parentLocker != null)
             {
+                parentLocker.RefreshKeyholeIndicator(keyholeId, true);
                 parentLocker.NotifyKeyholeUnlocked(this);
             }
         }

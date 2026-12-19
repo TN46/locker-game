@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd24fcd2e65efc64fad2f48df49dde53, type: 3}
+  m_Name: Stage79Config
+  m_EditorClassIdentifier: MysteryRoom.Runtime::MysteryRoomPuzzle.StageConfig
+  stageNumber: 79
+  stageTitle: Stage 79 - The Submarine Escape
+  sceneName: Stage79_Room
+  puzzleType: 2
+  requiredKeyIds:
+  - key_stage79_k1
+  - key_stage79_k2
+  keyholeMappings:
+  - keyholeId: hole_s79_1
+    slotLabel: Keyhole #1
+    requiredKeyId: key_stage79_k1
+  - keyholeId: hole_s79_2
+    slotLabel: Keyhole #2
+    requiredKeyId: key_stage79_k2
+  targetPassword: 
+  objectiveText: 
+  hintText: Connect the submarine water pipes and compute oxygen + time code.
+  completionMessage: Stage 79 Cleared! Stage 80 is now unlocked.

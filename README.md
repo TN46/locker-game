@@ -1,6 +1,6 @@
 # Mystery Room – Hidden Key & Locker Puzzle (Unity 3D)
 
-A 3D first-person mystery room puzzle game built in **Unity 6 (6000.7.0f1, URP)** and **C#** for **Android** and **iOS**, featuring **40 playable stages**, paginated Stage Select (Pages 1–20 & 21–40), mobile SafeArea HUD & cinematic Stage Objective overlays on Stages 21–40, touch/swipe mobile controls, an inventory & inspection system, custom 3D `.obj` assets, audio, 50-coin locker rewards / 100-coin Smart Clues, and local + Firebase-ready save progression.
+A 3D first-person mystery room puzzle game built in **Unity 6 (6000.7.0f1, URP)** and **C#** for **Android** and **iOS**, featuring **100 playable stages**, 10-stages-per-page Stage Select (Pages 1–10), mobile SafeArea HUD & clean top-left stage headers, graduated 3-level Smart Clues on Stages 41–100, touch/swipe + drag-and-drop key insertion mobile controls, custom 3D `.obj` assets, per-theme procedural ambient audio, 50-coin locker rewards / 100-coin Clues, and local + Firebase-ready save progression with per-stage puzzle/key restore.
 
 ---
 
@@ -85,7 +85,74 @@ A 3D first-person mystery room puzzle game built in **Unity 6 (6000.7.0f1, URP)*
 - **Stage 37 – Detective Crime Scene (`Stage37_Room.unity`)**: Catalog evidence and connect `Dr. Vance + Clocktower + 11:45 PM` on the interactive Evidence Board (`Stage37CrimeBoardController.cs`).
 - **Stage 38 – Gravity Switch Room (`Stage38_Room.unity`)**: Shift directional gravity (`Left → Ceiling → Right → Floor`; `Stage38GravityController.cs`).
 - **Stage 39 – Multi-Room Mystery (`Stage39_Room.unity`)**: Clear Room 1 Symbols (`"39"`), Room 2 Mirrors (`"74"`), and Room 3 Master Lock (`"3974"`) sequentially (`Stage39MultiRoomController.cs`).
-- **Stage 40 – Ultimate Mystery Mansion (`Stage40_Room.unity`)**: Complete all 4 Mansion Wings (`Ancient Key`, `Crystal`, `Golden Symbol`, `Secret Medallion`), place them on the Central Pedestal (`Stage40MansionController.cs`), open the Grand Vault Locker, and trigger the **40-Stage Final Victory Screen** (`"CONGRATULATIONS! You Have Completed All 40 Stages!"`, 40 stage stars, `MasterBadge40`, coin balance, confetti & victory music).
+- **Stage 40 – Ultimate Mystery Mansion (`Stage40_Room.unity`)**: Complete all 4 Mansion Wings (`Ancient Key`, `Crystal`, `Golden Symbol`, `Secret Medallion`), place them on the Central Pedestal (`Stage40MansionController.cs`), open the Grand Vault Locker, and unlock **Stage 41**.
+
+### Stages 41–70 (Hard → Legendary Mastery + 3-Level Graduated Hints)
+- **Stage 41 – The Forgotten Museum (`Stage41_Room.unity`)**: Record all 5 ancient artifacts in chronological BCE → CE order (`Stage41MuseumController.cs`).
+- **Stage 42 – The Puppet Master (`Stage42_Room.unity`)**: Adjust the 3 puppet levers to match the silhouette heights `MID / HIGH / LOW` (`Stage42PuppetController.cs`).
+- **Stage 43 – The Clockmaker's Workshop (`Stage43_Room.unity`)**: Collect Large, Medium, and Small gears, mount them on Shafts 1–3, and sync `CW / CCW / CW` rotations (`Stage43ClockworkController.cs`).
+- **Stage 44 – The Secret Greenhouse (`Stage44_Room.unity`)**: Collect Rare Bulb Seed and cultivate in order: `Seed → Water → Fertilizer → Sun Lamp` (`Stage44GreenhouseController.cs`).
+- **Stage 45 – The Postman's Secret (`Stage45_Room.unity`)**: Match and deliver 3 letters to Clara, Victor, and Elena's mailboxes for passcode `7359` (`Stage45PostmanController.cs`).
+- **Stage 46 – The Tailor's Secret (`Stage46_Room.unity`)**: Sew `Red/Horizontal`, `Gold/Diagonal`, `Blue/Vertical` on Slots 1–3 to reveal code `6294` (`Stage46TailorController.cs`).
+- **Stage 47 – The Lost Transmission (`Stage47_Room.unity`)**: Tune and lock `88.5 → 102.3 → 144.0 MHz` to decode broadcast PIN `5173` (`Stage47RadioController.cs`).
+- **Stage 48 – The Broken Toy Factory (`Stage48_Room.unity`)**: Collect Wind-up Key, Brass Wheel, Crimson Paint, assemble at bench, and run conveyor `RIGHT + FAST` (`Stage48ToyFactoryController.cs`).
+- **Stage 49 – The Fake Masterpiece (`Stage49_Room.unity`)**: Inspect all 5 paintings, certify authentic Painting #4 (`V. Moreau / Oak #4`), and crack safe code `4920` (`Stage49GalleryController.cs`).
+- **Stage 50 – The Impossible Bank Vault (`Stage50_Room.unity`)**: Disengage Tumbler `38` + Breakers `1 & 3 ON (2 OFF)` before entering Master PIN `7384` (`Stage50BankVaultController.cs`).
+- **Stage 51 – The Buried Temple (`Stage51_Room.unity`)**: Collect Excavation Brush, sweep 4 sand mounds, assemble 3 map fragments, and dig Vault Marker #3 (`Stage51TempleSandController.cs`).
+- **Stage 52 – The Frozen Secret (`Stage52_Room.unity`)**: Raise Heater to `MELT (HIGH)`, direct Channel `RIGHT`, and melt the Key Ice Block (`Stage52FrozenSecretController.cs`).
+- **Stage 53 – The Chessmaster's Room (`Stage53_Room.unity`)**: Deliver forced Mate-in-2 (`Rook H5 → Queen G7#`) within 3 moves (`Stage53ChessmasterController.cs`).
+- **Stage 54 – The Aquarium Keeper (`Stage54_Room.unity`)**: Feed all 3 tanks (`Seaweed / Pellets / Brine`) and set Valves `OPEN / OPEN / DIVERT` (`Stage54AquariumController.cs`).
+- **Stage 55 – The Endless Elevator (`Stage55_Room.unity`)**: Ride symbol floors `7 → 3 → 12` to unlock Secret Floor `B9` (`Stage55ElevatorController.cs`).
+- **Stage 56 – The Last Lighthouse (`Stage56_Room.unity`)**: Install Lens & Amber Filter and transmit beacons `45° → 135° → 180°` (`Stage56LighthouseController.cs`).
+- **Stage 57 – The Carnival of Lies (`Stage57_Room.unity`)**: Deduce the always-truthful Gold Ringmaster Booth #3 among Liar/Alternator booths (`Stage57CarnivalController.cs`).
+- **Stage 58 – The Blacksmith's Trial (`Stage58_Room.unity`)**: Collect Ore & Mold, raise Furnace Heat `HIGH`, smelt, hammer Anvil `3x`, and quench (`Stage58BlacksmithController.cs`).
+- **Stage 59 – The Language of Secrets (`Stage59_Room.unity`)**: Translate tablets in order `SUN → RISES → UNDER MOON` to reveal cipher PIN `8436` (`Stage59LanguageController.cs`).
+- **Stage 60 – The Factory Shutdown (`Stage60_Room.unity`)**: Route crate onto plate and shut down `Press → Turbine → Reactor Core` (`Stage60FactoryController.cs`).
+- **Stage 61 – The Living Portraits (`Stage61_Room.unity`)**: Pair all 5 gallery keepsakes with Portraits 1–5 to swing open Portrait #3 (`Stage61PortraitsController.cs`).
+- **Stage 62 – The Silent Cinema (`Stage62_Room.unity`)**: Collect Acts I–IV reels, splice chronologically on Projector for code `8147` (`Stage62CinemaController.cs`).
+- **Stage 63 – The Alchemist's Balance (`Stage63_Room.unity`)**: Balance all 3 elixir scales simultaneously (`A=12g, B=15g, C=9g`; `Stage63AlchemyController.cs`).
+- **Stage 64 – The Mechanical Ocean (`Stage64_Room.unity`)**: Adjust Floodgates to `A=100%, B=50%, C=100%` to float the key capsule (`Stage64MechOceanController.cs`).
+- **Stage 65 – The Final Verdict (`Stage65_Room.unity`)**: Accuse `Accountant + Forged Receipt + 10:15 Watch` and strike Judge's Gavel (`Stage65VerdictController.cs`).
+- **Stage 66 – The Parallel Room (`Stage66_Room.unity`)**: Shift Reality A block + collect Reality Key, shift to Reality B to unlock Chest, and enter `4692` (`Stage66ParallelRoomController.cs`).
+- **Stage 67 – The Stained Cathedral (`Stage67_Room.unity`)**: Align Sun Mirror to `Noon` and Prisms `Cross → Chalice → Crown` (`Stage67CathedralController.cs`).
+- **Stage 68 – The Grand Estate (`Stage68_Room.unity`)**: Conquer compass alcoves `North → East → South → West` and unite 4 relics (`Stage68CollectorController.cs`).
+- **Stage 69 – The Locksmith's Gauntlet (`Stage69_Room.unity`)**: Clear Mechanical (`529`) → Celestial (`Moon-Star-Sun`) → Pins (`2-4-1-3`) (`Stage69LocksmithController.cs`).
+- **Stage 70 – The Origin Chamber (`Stage70_Room.unity`)**: Conquer all 4 Ancient Chambers (`Obsidian Seal`, `Celestial Prism`, `Chrono Gear`, `Origin Crown`), activate the Grand Origin Pedestal (`Stage70OriginBossController.cs`), open the Stage 70 Vault, and unlock **Stage 71**.
+
+### Stages 71–100 (Multi-Key Master Lockers: 2, 3 & 4 Keys + Finale)
+- **Stages 71–80 (2 Keys Per Stage)**:
+  - **Stage 71 – The Detective's Room (`Stage71_Room.unity`)**: Photo magnifying loupe investigation + 4-step case clue chain (`Stage71DetectiveController.cs`).
+  - **Stage 72 – The Secret Shooting Room (`Stage72_Room.unity`)**: Electronic moving targets (`4 → 7 → 9`) + storage search (`Stage72ShootingController.cs`).
+  - **Stage 73 – The Mad Scientist (`Stage73_Room.unity`)**: 4 blackboard equations (`5837`) + reagent sequence (`Blue → Green → Red`, `Stage73ScientistController.cs`).
+  - **Stage 74 – The Temple Trap (`Stage74_Room.unity`)**: 12-tile serpent floor path + rotating statue shadow alignment (`180°`, `Stage74TempleTrapController.cs`).
+  - **Stage 75 – The Pirate's Treasure (`Stage75_Room.unity`)**: 4 torn treasure map pieces + deck cannon sequence (`Anchor → Compass → Crown`, `Stage75PirateController.cs`).
+  - **Stage 76 – The Magician's Room (`Stage76_Room.unity`)**: 5-card Queen memory shuffle + shell-game magic hat boxes (`Stage76MagicianController.cs`).
+  - **Stage 77 – The Last Railway (`Stage77_Room.unity`)**: Signal levers (`GREEN-AMBER-GREEN-RED`) + train pattern (`#30`, `Stage77RailwayController.cs`).
+  - **Stage 78 – The Museum Heist (`Stage78_Room.unity`)**: Mirror laser reflection (`45° / 135°`) + authentic Valmont painting check (`Stage78MuseumHeistController.cs`).
+  - **Stage 79 – The Submarine Escape (`Stage79_Room.unity`)**: 4 ballast pipes + oxygen/depth calculation (`6524`, `Stage79SubmarineController.cs`).
+  - **Stage 80 – The Double Vault (`Stage80_Room.unity`)**: Clock/Calendar/Calculator (`0945`) + 3D glass-covered metal ball maze (`Stage80DoubleVaultController.cs`).
+- **Stages 81–90 (3 Keys Per Stage)**:
+  - **Stage 81 – Three Haunted Doors (`Stage81_Room.unity`)**: 5 candles + reversed mirror door `317` + timed ghost shadow seal (`Stage81HauntedController.cs`).
+  - **Stage 82 – The Target Master (`Stage82_Room.unity`)**: Symbol shooting (`STAR`), math shooting (`3 → 6 → 8`), and laser mirrors (`Stage82TargetMasterController.cs`).
+  - **Stage 83 – Four Ancient Clues (`Stage83_Room.unity`)**: Scroll `725` → Book #4 → Statue → 3 keys + final combination `8392` (`Stage83ArchiveController.cs`).
+  - **Stage 84 – The Key Maker (`Stage84_Room.unity`)**: Metal fragments (`0°`) + `950°C` molten mold + anvil hammering (`Tip → Blade → Bow`, `Stage84KeyMakerController.cs`).
+  - **Stage 85 – The Mathematics Lab (`Stage85_Room.unity`)**: 3-step equation (`z=28`), Fibonacci (`8`), and 18kg mechanical balance (`Stage85MathLabController.cs`).
+  - **Stage 86 – Mechanical Nightmare (`Stage86_Room.unity`)**: Install missing gears, sort conveyor bins, and timed levers (`Stage86MechanicalController.cs`).
+  - **Stage 87 – The Crazy Carnival (`Stage87_Room.unity`)**: Red/Gold balloon shooting, Star/Crown ring toss, and spinning Jackpot wheel (`Stage87CarnivalController.cs`).
+  - **Stage 88 – The Space Mission (`Stage88_Room.unity`)**: Planetary order (`Earth → Mars → Saturn`), Zero-G dock, and circuit grid (`Stage88SpaceController.cs`).
+  - **Stage 89 – The Crystal Mystery (`Stage89_Room.unity`)**: Color crystal order, light prism reflection, and musical crystal pattern (`Stage89CrystalController.cs`).
+  - **Stage 90 – The Ultimate Prison (`Stage90_Room.unity`)**: CCTV blind spot (`#2`), 4-clue security drawer (`9042`), and moving laser maze (`Stage90PrisonController.cs`).
+- **Stages 91–100 (3–4 Keys Per Stage + Legendary Escape Finale)**:
+  - **Stage 91 – King's Secret Castle (`Stage91_Room.unity`, 4 Keys)**: Royal chess, portrait crest, stone blocks, and 4 crown jewels (`Stage91CastleController.cs`).
+  - **Stage 92 – Cyber Security Vault (`Stage92_Room.unity`, 3 Keys)**: Workstation PIN (`4815`), cyber circuit grid, and CCTV override (`Stage92CyberController.cs`).
+  - **Stage 93 – Ghost Ship Mystery (`Stage93_Room.unity`, 4 Keys)**: Coordinates (`42°N, 19°W`), ship helm (`270°`), engine valves, and sea notes (`Stage93GhostShipController.cs`).
+  - **Stage 94 – Pharaoh's Revenge (`Stage94_Room.unity`, 3 Keys)**: Sand excavation (`#2`), hieroglyph decoder, and tomb stone blocks (`Stage94PharaohController.cs`).
+  - **Stage 95 – The Clone Experiment (`Stage95_Room.unity`, 4 Keys)**: Shadow moves, clone switches, dual pod sync, and cryo search (`Stage95CloneController.cs`).
+  - **Stage 96 – Four Master Locks (`Stage96_Room.unity`, 4 Keys)**: Math screen (`52`), targets (`10 → 20 → 30`), storage search, and 4-clue chain (`Stage96MasterLocksController.cs`).
+  - **Stage 97 – The Deadly Maze (`Stage97_Room.unity`, 3 Keys)**: Shifting maze walls, pressure tiles, and mirror route (`Stage97MazeController.cs`).
+  - **Stage 98 – Alchemist's Final Test (`Stage98_Room.unity`, 4 Keys)**: 24g scale balance, 4-elixir sequence, wall runes, and 4 rings (`Stage98AlchemistController.cs`).
+  - **Stage 99 – The AI Mastermind (`Stage99_Room.unity`, 4 Keys)**: Number memory (`6-2-9-4`), holo shooting, digital circuit, and 4 AI terminals (`Stage99AIMastermindController.cs`).
+  - **Stage 100 – The Ultimate Escape (`Stage100_Room.unity`, 4 Keys + Final Master Code `1947`)**: Secret floor search, 4-step clue chain, targets + laser mirrors, and combined master cipher (`Stage100UltimateController.cs`) unlocking the 4-key Vault + Final Code `1947` + Secret Exit Door + **LEGENDARY ESCAPE!** 100-Stage Victory Screen (`MasterBadge100`, 100 stage stars, confetti & epic finale soundtrack).
 
 ---
 
@@ -99,19 +166,19 @@ A 3D first-person mystery room puzzle game built in **Unity 6 (6000.7.0f1, URP)*
 ## Project Architecture (`Assets/Scripts/MysteryRoom/`)
 - `Core/Palette.cs` – Centralized color tokens for materials, lighting, and UI.
 - `Core/GameManager.cs` – Game state machine (`MainMenu`, `StageSelect`, `Playing`, `Paused`, `Inspecting`, `Keypad`, `WirePuzzle`, `StageCompleted`) & scene transitions.
-- `Core/StageConfig.cs` – Per-stage `ScriptableObject` (`Assets/Resources/StageConfigs/Stage1Config..Stage40Config.asset`).
+- `Core/StageConfig.cs` – Per-stage `ScriptableObject` (`Assets/Resources/StageConfigs/Stage1Config..Stage100Config.asset`).
 - `Core/StageManager.cs` – Tracks stage progress, hints, completion timing, and unlocks.
-- `Core/CoinManager.cs` – Global reusable 50-coin locker reward & 100-coin clue spending manager (tracks claim flags across stages 1–40).
-- `Core/ClueManager.cs` – Progress-aware Smart Clue evaluator that inspects missing keys, passwords, and multi-step puzzle state before revealing only the next incomplete step.
-- `Core/AudioManager.cs` – Mystery background music + SFX playback (including coin rewards & clue reveals) & saved volume controls.
+- `Core/CoinManager.cs` – Global reusable 50-coin locker reward & 100-coin clue spending manager (tracks claim flags across stages 1–100).
+- `Core/ClueManager.cs` – Progress-aware Smart Clue evaluator with 3-level graduated hints (`IThreeLevelHintProvider`) across Stages 41–100.
+- `Core/AudioManager.cs` – Stage-themed procedural background music + SFX playback & saved volume controls.
 - `Player/PlayerController.cs` – `CharacterController` movement with joystick + keyboard support.
 - `Player/CameraController.cs` – Multi-touch look swipe + smooth camera zoom for Object Inspection.
 - `Interaction/InteractiveObject.cs` & `InteractionManager.cs` – Raycasting, highlight feedback, and close-up inspection.
-- `Inventory/InventoryManager.cs` – Key collection, selection state, icon/name/description display, and used-key tracking.
-- `Puzzle/*` – Modular stage controllers for Stages 1–40 plus reusable `KeyItem`, `KeyholeController`, `PasswordLockController`, `LockerController`, `CoinRewardController`, `ClueObject`.
-- `Save/SaveManager.cs`, `Save/StageRewardData.cs`, `Save/FirebaseSyncService.cs` – Local JSON + `PlayerPrefs` persistence for stages 1–40, coin balance, claimed stage rewards (`stageRewardsClaimed[40]`), persistent Time Loop clue notes, clue history, and Firebase Auth + Firestore integration hook.
+- `Inventory/InventoryManager.cs` – Key collection, selection state, icon/name/description display, tap & drag-to-insert keyholes, and used-key tracking.
+- `Puzzle/*` – Modular stage controllers for Stages 1–100 plus reusable `KeyItem`, `KeyholeController`, `PasswordLockController`, `LockerController`, `CoinRewardController`, `ClueObject`.
+- `Save/SaveManager.cs`, `Save/StageRewardData.cs`, `Save/FirebaseSyncService.cs` – Local JSON + `PlayerPrefs` persistence for stages 1–100, coin balance, claimed stage rewards (`stageRewardsClaimed[100]`), per-stage puzzle/key/keyhole snapshots (`stageSnapshots`), persistent Time Loop clue notes, clue history, and Firebase Auth + Firestore integration hook.
 - `UI/UIManager.cs`, `UI/SafeAreaFitter.cs`, `UI/StageObjectiveHUD.cs`, `UI/CoinCounterUI.cs`, `UI/CluePurchaseUI.cs`, `UI/MobileJoystick.cs`, `UI/MenuCameraOrbit.cs`.
-- `Editor/MysteryRoomSceneBuilder*.cs` – Menu items under `MysteryRoom/` to rebuild materials, configs, UI, and all 40 scenes + APK (`BuildAll`, `BuildAndroidApk`).
+- `Editor/MysteryRoomSceneBuilder*.cs` – Menu items under `MysteryRoom/` to rebuild materials, configs, UI, and all 100 scenes + APK (`BuildAll`, `BuildAndroidApk`).
 
 ---
 
@@ -128,7 +195,7 @@ The project uses local saving out of the box and includes `FirebaseSyncService.c
 1. Open this project in **Unity 6000.7.0f1** (Unity Hub → `C:\Users\ADMIN\Desktop\locker game\My project`).
 2. Ensure **Android Build Support** (OpenJDK + SDK/NDK) and/or **iOS Build Support** modules are installed in Unity Hub.
 3. Open **File → Build Profiles**:
-   - Confirm `MainMenu` and `Stage1_Room` through `Stage40_Room` (41 scenes total) are in the Scene List.
+   - Confirm `MainMenu` and `Stage1_Room` through `Stage100_Room` (101 scenes total) are in the Scene List.
    - Select **Android** (or **iOS** on macOS) and click **Switch Platform**.
    - Configure **Package Name** (e.g., `com.studio.mysteryroomlocker`) and **Minimum API Level** (Android 8.0 / API 26+ recommended).
 4. Click **Build** (or **Build And Run** with a USB-connected device).

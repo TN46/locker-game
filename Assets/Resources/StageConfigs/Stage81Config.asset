@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd24fcd2e65efc64fad2f48df49dde53, type: 3}
+  m_Name: Stage81Config
+  m_EditorClassIdentifier: MysteryRoom.Runtime::MysteryRoomPuzzle.StageConfig
+  stageNumber: 81
+  stageTitle: Stage 81 - Three Haunted Doors
+  sceneName: Stage81_Room
+  puzzleType: 3
+  requiredKeyIds:
+  - key_stage81_k1
+  - key_stage81_k2
+  - key_stage81_k3
+  keyholeMappings:
+  - keyholeId: hole_s81_1
+    slotLabel: Keyhole #1
+    requiredKeyId: key_stage81_k1
+  - keyholeId: hole_s81_2
+    slotLabel: Keyhole #2
+    requiredKeyId: key_stage81_k2
+  - keyholeId: hole_s81_3
+    slotLabel: Keyhole #3
+    requiredKeyId: key_stage81_k3
+  targetPassword: 
+  objectiveText: 
+  hintText: Extinguish 5 candles in order, reverse the mirror door, and time the ghost shadow.
+  completionMessage: Stage 81 Cleared! Stage 82 is now unlocked.

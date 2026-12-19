@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd24fcd2e65efc64fad2f48df49dde53, type: 3}
+  m_Name: Stage67Config
+  m_EditorClassIdentifier: MysteryRoom.Runtime::MysteryRoomPuzzle.StageConfig
+  stageNumber: 67
+  stageTitle: Stage 67 - Cathedral of Codes
+  sceneName: Stage67_Room
+  puzzleType: 0
+  requiredKeyIds:
+  - key_stage67_cathedral
+  keyholeMappings:
+  - keyholeId: top_keyhole
+    slotLabel: Vault Keyhole
+    requiredKeyId: key_stage67_cathedral
+  targetPassword: 
+  objectiveText: 
+  hintText: Set solar angle & align prisms onto the 3 floor symbols.
+  completionMessage: Stage 67 Cleared! Stage 68 is now unlocked.

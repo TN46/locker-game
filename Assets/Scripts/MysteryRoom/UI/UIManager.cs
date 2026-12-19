@@ -34,10 +34,10 @@ namespace MysteryRoomPuzzle
         [SerializeField] private UnityEngine.UI.Button exitButton;
 
         [Header("Stage Select UI")]
-        [SerializeField] private UnityEngine.UI.Button[] stageButtons = new UnityEngine.UI.Button[40];
-        [SerializeField] private GameObject[] stageLockOverlays = new GameObject[40];
-        [SerializeField] private GameObject[] stageCompletedBadges = new GameObject[40];
-        [SerializeField] private TextMeshProUGUI[] stageStatusTexts = new TextMeshProUGUI[40];
+        [SerializeField] private UnityEngine.UI.Button[] stageButtons = new UnityEngine.UI.Button[100];
+        [SerializeField] private GameObject[] stageLockOverlays = new GameObject[100];
+        [SerializeField] private GameObject[] stageCompletedBadges = new GameObject[100];
+        [SerializeField] private TextMeshProUGUI[] stageStatusTexts = new TextMeshProUGUI[100];
         [SerializeField] private UnityEngine.UI.Button stageSelectBackButton;
         [SerializeField] private UnityEngine.UI.Button stageSelectPage1Button;
         [SerializeField] private UnityEngine.UI.Button stageSelectPage2Button;
@@ -120,8 +120,8 @@ namespace MysteryRoomPuzzle
         [SerializeField] private UnityEngine.UI.Button wireResetButton;
         [SerializeField] private UnityEngine.UI.Button wireCloseButton;
 
-        [Header("Final Victory UI (Stage 40)")]
-        [SerializeField] private RectTransform[] victoryStageIcons = new RectTransform[40];
+        [Header("Final Victory UI (Stage 100)")]
+        [SerializeField] private RectTransform[] victoryStageIcons = new RectTransform[100];
         [SerializeField] private TextMeshProUGUI victoryCoinsText;
         [SerializeField] private TextMeshProUGUI victoryStagesText;
         [SerializeField] private RectTransform victoryConfettiRoot;
@@ -131,7 +131,23 @@ namespace MysteryRoomPuzzle
         [Header("Inventory Slot Styling")]
         [SerializeField] private Sprite defaultKeyIcon;
 
+        private struct TmpOriginalState
+        {
+            public string text;
+            public bool autoSize;
+            public float fontSize;
+            public float fontSizeMin;
+            public float fontSizeMax;
+        }
+
         private readonly List<GameObject> spawnedInventorySlots = new List<GameObject>();
+        private readonly Dictionary<TextMeshProUGUI, TmpOriginalState> localizedOriginals = new Dictionary<TextMeshProUGUI, TmpOriginalState>();
+        private readonly HashSet<TextMeshProUGUI> localizationExcludedTexts = new HashSet<TextMeshProUGUI>();
+        private UnityEngine.UI.Image langBtnEnImg;
+        private UnityEngine.UI.Image langBtnTaImg;
+        private TextMeshProUGUI langBtnEnTxt;
+        private TextMeshProUGUI langBtnTaTxt;
+        private TextMeshProUGUI mainLangPillTxt;
         private PasswordLockController activePasswordLock;
         private WirePuzzleController activeWirePuzzle;
         private string keypadBuffer = "";
@@ -153,6 +169,8 @@ namespace MysteryRoomPuzzle
         private void Start()
         {
             WireButtons();
+            EnsureToastBannerLayout();
+            EnsureLanguageSelectorUI();
 
             if (InventoryManager.Instance != null)
             {
@@ -162,12 +180,14 @@ namespace MysteryRoomPuzzle
             {
                 SaveManager.Instance.OnProgressChanged += RefreshProgressionUI;
             }
+            LocalizationManager.OnLanguageChanged += OnLanguageChanged;
 
             bool isMainMenu = GameManager.Instance == null || GameManager.Instance.CurrentState == GameState.MainMenu;
             ShowRootContext(isMainMenu);
             RefreshInventoryUI();
             RefreshProgressionUI();
             UpdateInteractionPrompt(null);
+            ApplyLanguageToAllTexts();
         }
 
         private void OnDestroy()
@@ -180,7 +200,16 @@ namespace MysteryRoomPuzzle
             {
                 SaveManager.Instance.OnProgressChanged -= RefreshProgressionUI;
             }
+            LocalizationManager.OnLanguageChanged -= OnLanguageChanged;
             if (Instance == this) Instance = null;
+        }
+
+        private void LateUpdate()
+        {
+            if (LocalizationManager.IsTamil)
+            {
+                ApplyLanguageToAllTexts();
+            }
         }
 
         private void WireButtons()
@@ -286,6 +315,7 @@ namespace MysteryRoomPuzzle
             if (stage == null || stage.Config == null) return;
             if (stageHeaderText != null) stageHeaderText.text = stage.Config.stageTitle;
             if (objectiveText != null) objectiveText.gameObject.SetActive(false);
+            AudioManager.Instance?.PlayStageThemeMusic(stage.Config.stageNumber);
             ShowRootContext(false);
         }
 
@@ -309,7 +339,7 @@ namespace MysteryRoomPuzzle
 
         public void SetStageSelectPage(int page)
         {
-            currentStagePage = Mathf.Clamp(page, 0, 3);
+            currentStagePage = Mathf.Clamp(page, 0, 9);
             RefreshProgressionUI();
         }
 
@@ -330,7 +360,7 @@ namespace MysteryRoomPuzzle
                 stageSelectPageLabel.text = $"STAGES {first} – {last}";
             }
             if (stageSelectPage1Button != null) stageSelectPage1Button.interactable = currentStagePage > 0;
-            if (stageSelectPage2Button != null) stageSelectPage2Button.interactable = currentStagePage < 3;
+            if (stageSelectPage2Button != null) stageSelectPage2Button.interactable = currentStagePage < 9;
 
             for (int i = 0; i < stageButtons.Length; i++)
             {
@@ -465,6 +495,21 @@ namespace MysteryRoomPuzzle
             lbl.alignment = TextAlignmentOptions.Left;
             lbl.raycastTarget = false;
 
+            // Drag-and-drop key insertion onto 3D KeyholeController in viewport
+            var trigger = slotGo.AddComponent<UnityEngine.EventSystems.EventTrigger>();
+            var dropEntry = new UnityEngine.EventSystems.EventTrigger.Entry { eventID = UnityEngine.EventSystems.EventTriggerType.EndDrag };
+            dropEntry.callback.AddListener(evt =>
+            {
+                if (Camera.main == null || !(evt is UnityEngine.EventSystems.PointerEventData ped)) return;
+                Ray r = Camera.main.ScreenPointToRay(ped.position);
+                if (Physics.Raycast(r, out RaycastHit hit, 5f))
+                {
+                    var kh = hit.collider.GetComponentInParent<KeyholeController>();
+                    if (kh != null) kh.TryInsertKeyById(capturedId);
+                }
+            });
+            trigger.triggers.Add(dropEntry);
+
             spawnedInventorySlots.Add(slotGo);
         }
 
@@ -484,8 +529,10 @@ namespace MysteryRoomPuzzle
 
         private IEnumerator ToastRoutine(string message, bool isError, float duration)
         {
+            EnsureToastBannerLayout();
             toastBanner.SetActive(true);
-            toastText.text = message;
+            toastBanner.transform.SetAsLastSibling();
+            toastText.text = LocalizationManager.T(message);
             if (toastBackground != null)
             {
                 toastBackground.color = isError
@@ -854,9 +901,16 @@ namespace MysteryRoomPuzzle
                 UnityEngine.UI.Image img = victoryStageIcons[i].GetComponent<UnityEngine.UI.Image>();
                 if (img != null) img.color = done ? Palette.BrassAccent : Palette.SlateSurface;
             }
+            if (finalVictoryPanel != null)
+            {
+                var vt = finalVictoryPanel.transform.Find("VictoryCard/VicTitle")?.GetComponent<TextMeshProUGUI>();
+                if (vt != null) vt.text = "LEGENDARY ESCAPE!";
+                var vs = finalVictoryPanel.transform.Find("VictoryCard/VicSubtitle")?.GetComponent<TextMeshProUGUI>();
+                if (vs != null) vs.text = "Congratulations! You have successfully completed all 100 stages.";
+            }
             if (victoryStagesText != null)
             {
-                victoryStagesText.text = $"Stages Completed: {doneCount} / {SaveManager.MaxSupportedStages}   |   BADGE UNLOCKED: 40 STAGES COMPLETED";
+                victoryStagesText.text = $"Stages Completed: {doneCount} / {SaveManager.MaxSupportedStages}   |   BADGE UNLOCKED: LEGENDARY ESCAPE BADGE";
             }
 
             if (victoryConfettiRoot != null)
@@ -944,6 +998,231 @@ namespace MysteryRoomPuzzle
         private static void SetActiveSafe(GameObject go, bool active)
         {
             if (go != null) go.SetActive(active);
+        }
+
+        private void EnsureToastBannerLayout()
+        {
+            if (toastBanner == null) return;
+            var rt = toastBanner.GetComponent<RectTransform>();
+            if (rt == null) return;
+            rt.anchorMin = new Vector2(0.5f, 1f);
+            rt.anchorMax = new Vector2(0.5f, 1f);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            // Positioned safely below all stage top-center HUD cards (Stage 46 Loom card bottom is -171)
+            rt.anchoredPosition = new Vector2(0f, -228f);
+        }
+
+        private void EnsureLanguageSelectorUI()
+        {
+            if (settingsPanel != null)
+            {
+                Transform setCard = settingsPanel.transform.Find("SettingsCard");
+                if (setCard != null && setCard.Find("LanguageRow") == null)
+                {
+                    var cardRt = setCard.GetComponent<RectTransform>();
+                    if (cardRt != null) cardRt.sizeDelta = new Vector2(680f, 560f);
+
+                    RepositionChild(setCard, "MusicRow", new Vector2(0f, 100f));
+                    RepositionChild(setCard, "SfxRow", new Vector2(0f, 24f));
+                    RepositionChild(setCard, "SensRow", new Vector2(0f, -52f));
+                    RepositionChild(setCard, "CloseSettings", new Vector2(0f, -220f));
+
+                    var rowGo = new GameObject("LanguageRow", typeof(RectTransform));
+                    rowGo.transform.SetParent(setCard, false);
+                    var rowRt = rowGo.GetComponent<RectTransform>();
+                    rowRt.anchorMin = new Vector2(0.5f, 0.5f);
+                    rowRt.anchorMax = new Vector2(0.5f, 0.5f);
+                    rowRt.anchoredPosition = new Vector2(0f, -130f);
+                    rowRt.sizeDelta = new Vector2(560f, 64f);
+
+                    var lblGo = new GameObject("Title", typeof(RectTransform), typeof(TextMeshProUGUI));
+                    lblGo.transform.SetParent(rowGo.transform, false);
+                    var lblRt = lblGo.GetComponent<RectTransform>();
+                    lblRt.anchorMin = new Vector2(0f, 0f);
+                    lblRt.anchorMax = new Vector2(0.45f, 1f);
+                    lblRt.offsetMin = Vector2.zero;
+                    lblRt.offsetMax = Vector2.zero;
+                    var lblTmp = lblGo.GetComponent<TextMeshProUGUI>();
+                    lblTmp.text = "Language / மொழி";
+                    lblTmp.fontSize = 22f;
+                    lblTmp.color = Palette.IvoryText;
+                    lblTmp.alignment = TextAlignmentOptions.Left;
+                    lblTmp.raycastTarget = false;
+                    localizationExcludedTexts.Add(lblTmp);
+
+                    (langBtnEnImg, langBtnEnTxt) = CreateLangOptionButton(
+                        "LangBtn_EN", rowGo.transform, "ENGLISH",
+                        new Vector2(0.59f, 0.5f), new Vector2(142f, 52f),
+                        () => LocalizationManager.SetLanguage(GameLanguage.English));
+
+                    (langBtnTaImg, langBtnTaTxt) = CreateLangOptionButton(
+                        "LangBtn_TA", rowGo.transform, "தமிழ்",
+                        new Vector2(0.86f, 0.5f), new Vector2(142f, 52f),
+                        () => LocalizationManager.SetLanguage(GameLanguage.Tamil));
+                }
+            }
+
+            if (mainMenuPanel != null && mainMenuPanel.transform.Find("MainLangToggle") == null)
+            {
+                var pillGo = new GameObject("MainLangToggle", typeof(RectTransform), typeof(UnityEngine.UI.Image), typeof(UnityEngine.UI.Button));
+                pillGo.transform.SetParent(mainMenuPanel.transform, false);
+                var pRt = pillGo.GetComponent<RectTransform>();
+                pRt.anchorMin = new Vector2(1f, 1f);
+                pRt.anchorMax = new Vector2(1f, 1f);
+                pRt.pivot = new Vector2(0.5f, 0.5f);
+                pRt.anchoredPosition = new Vector2(-120f, -56f);
+                pRt.sizeDelta = new Vector2(184f, 54f);
+                pillGo.GetComponent<UnityEngine.UI.Image>().color = Palette.CharcoalCard;
+                var outline = pillGo.AddComponent<UnityEngine.UI.Outline>();
+                outline.effectColor = Palette.BrassAccent;
+                outline.effectDistance = new Vector2(2f, -2f);
+
+                var tGo = new GameObject("Lbl", typeof(RectTransform), typeof(TextMeshProUGUI));
+                tGo.transform.SetParent(pillGo.transform, false);
+                var tRt = tGo.GetComponent<RectTransform>();
+                tRt.anchorMin = Vector2.zero;
+                tRt.anchorMax = Vector2.one;
+                tRt.offsetMin = Vector2.zero;
+                tRt.offsetMax = Vector2.zero;
+                mainLangPillTxt = tGo.GetComponent<TextMeshProUGUI>();
+                mainLangPillTxt.fontSize = 20f;
+                mainLangPillTxt.fontStyle = FontStyles.Bold;
+                mainLangPillTxt.color = Palette.BrassHighlight;
+                mainLangPillTxt.alignment = TextAlignmentOptions.Center;
+                mainLangPillTxt.raycastTarget = false;
+                localizationExcludedTexts.Add(mainLangPillTxt);
+
+                BindClick(pillGo.GetComponent<UnityEngine.UI.Button>(), LocalizationManager.ToggleLanguage);
+            }
+
+            RefreshLanguageButtonsVisual();
+        }
+
+        private (UnityEngine.UI.Image, TextMeshProUGUI) CreateLangOptionButton(
+            string name, Transform parent, string label, Vector2 anchor, Vector2 size, UnityEngine.Events.UnityAction onClick)
+        {
+            var go = new GameObject(name, typeof(RectTransform), typeof(UnityEngine.UI.Image), typeof(UnityEngine.UI.Button));
+            go.transform.SetParent(parent, false);
+            var rt = go.GetComponent<RectTransform>();
+            rt.anchorMin = anchor;
+            rt.anchorMax = anchor;
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition = Vector2.zero;
+            rt.sizeDelta = size;
+
+            var img = go.GetComponent<UnityEngine.UI.Image>();
+            img.color = Palette.SlateSurface;
+            var outline = go.AddComponent<UnityEngine.UI.Outline>();
+            outline.effectColor = new Color(Palette.BrassAccent.r, Palette.BrassAccent.g, Palette.BrassAccent.b, 0.65f);
+            outline.effectDistance = new Vector2(2f, -2f);
+
+            var tGo = new GameObject("Lbl", typeof(RectTransform), typeof(TextMeshProUGUI));
+            tGo.transform.SetParent(go.transform, false);
+            var tRt = tGo.GetComponent<RectTransform>();
+            tRt.anchorMin = Vector2.zero;
+            tRt.anchorMax = Vector2.one;
+            tRt.offsetMin = Vector2.zero;
+            tRt.offsetMax = Vector2.zero;
+            var tmp = tGo.GetComponent<TextMeshProUGUI>();
+            tmp.text = label;
+            tmp.fontSize = 20f;
+            tmp.fontStyle = FontStyles.Bold;
+            tmp.color = Palette.IvoryText;
+            tmp.alignment = TextAlignmentOptions.Center;
+            tmp.raycastTarget = false;
+            localizationExcludedTexts.Add(tmp);
+
+            BindClick(go.GetComponent<UnityEngine.UI.Button>(), onClick);
+            return (img, tmp);
+        }
+
+        private static void RepositionChild(Transform parent, string childName, Vector2 pos)
+        {
+            Transform child = parent.Find(childName);
+            if (child == null) return;
+            var rt = child.GetComponent<RectTransform>();
+            if (rt != null) rt.anchoredPosition = pos;
+        }
+
+        private void RefreshLanguageButtonsVisual()
+        {
+            bool ta = LocalizationManager.IsTamil;
+            if (langBtnEnImg != null) langBtnEnImg.color = !ta ? Palette.BrassAccent : Palette.SlateSurface;
+            if (langBtnEnTxt != null) langBtnEnTxt.color = !ta ? Palette.ObsidianBg : Palette.IvoryText;
+            if (langBtnTaImg != null) langBtnTaImg.color = ta ? Palette.BrassAccent : Palette.SlateSurface;
+            if (langBtnTaTxt != null) langBtnTaTxt.color = ta ? Palette.ObsidianBg : Palette.IvoryText;
+            if (mainLangPillTxt != null) mainLangPillTxt.text = ta ? "தமிழ் / EN" : "EN / தமிழ்";
+        }
+
+        private void OnLanguageChanged()
+        {
+            RefreshLanguageButtonsVisual();
+            ApplyLanguageToAllTexts();
+            RefreshInventoryUI();
+            RefreshProgressionUI();
+            RefreshProfileUI();
+        }
+
+        private void ApplyLanguageToAllTexts()
+        {
+            bool toTamil = LocalizationManager.IsTamil;
+            var texts = GetComponentsInChildren<TextMeshProUGUI>(true);
+            for (int i = 0; i < texts.Length; i++)
+            {
+                var tmp = texts[i];
+                if (tmp == null) continue;
+                if (localizationExcludedTexts.Contains(tmp)) continue;
+                if (tmp.GetComponentInParent<TMP_InputField>() != null) continue;
+
+                string current = tmp.text ?? "";
+
+                if (toTamil)
+                {
+                    if (!LocalizationManager.ContainsTamil(current))
+                    {
+                        if (!localizedOriginals.ContainsKey(tmp))
+                        {
+                            localizedOriginals[tmp] = new TmpOriginalState
+                            {
+                                text = current,
+                                autoSize = tmp.enableAutoSizing,
+                                fontSize = tmp.fontSize,
+                                fontSizeMin = tmp.fontSizeMin,
+                                fontSizeMax = tmp.fontSizeMax
+                            };
+                        }
+                        else
+                        {
+                            var st = localizedOriginals[tmp];
+                            st.text = current;
+                            localizedOriginals[tmp] = st;
+                        }
+
+                        string translated = LocalizationManager.T(current);
+                        if (translated != current)
+                        {
+                            if (!tmp.enableAutoSizing && tmp.fontSize > 12f)
+                            {
+                                tmp.enableAutoSizing = true;
+                                tmp.fontSizeMin = Mathf.Min(11f, tmp.fontSize);
+                                tmp.fontSizeMax = tmp.fontSize;
+                            }
+                            tmp.text = translated;
+                        }
+                    }
+                }
+                else
+                {
+                    if (localizedOriginals.TryGetValue(tmp, out TmpOriginalState orig))
+                    {
+                        if (tmp.text != orig.text) tmp.text = orig.text;
+                        tmp.enableAutoSizing = orig.autoSize;
+                        tmp.fontSize = orig.fontSize;
+                        tmp.fontSizeMin = orig.fontSizeMin;
+                        tmp.fontSizeMax = orig.fontSizeMax;
+                    }
+                }
+            }
         }
     }
 }

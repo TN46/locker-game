@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd24fcd2e65efc64fad2f48df49dde53, type: 3}
+  m_Name: Stage70Config
+  m_EditorClassIdentifier: MysteryRoom.Runtime::MysteryRoomPuzzle.StageConfig
+  stageNumber: 70
+  stageTitle: Stage 70 - The Origin of Mystery
+  sceneName: Stage70_Room
+  puzzleType: 0
+  requiredKeyIds: []
+  keyholeMappings: []
+  targetPassword: 
+  objectiveText: 
+  hintText: Conquer all 4 chambers, claim the 4 Artifacts, and open the Legendary Vault!
+  completionMessage: Stage 70 Cleared! Stage 71 is now unlocked.

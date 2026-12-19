@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd24fcd2e65efc64fad2f48df49dde53, type: 3}
+  m_Name: Stage55Config
+  m_EditorClassIdentifier: MysteryRoom.Runtime::MysteryRoomPuzzle.StageConfig
+  stageNumber: 55
+  stageTitle: Stage 55 - The Endless Elevator
+  sceneName: Stage55_Room
+  puzzleType: 0
+  requiredKeyIds:
+  - key_stage55_elev
+  keyholeMappings:
+  - keyholeId: top_keyhole
+    slotLabel: Vault Keyhole
+    requiredKeyId: key_stage55_elev
+  targetPassword: 
+  objectiveText: 
+  hintText: Visit deduced floors to unlock Secret Floor B9.
+  completionMessage: Stage 55 Cleared! Stage 56 is now unlocked.

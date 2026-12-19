@@ -106,14 +106,14 @@ namespace MysteryRoomPuzzle
                 ? CoinManager.Instance.Balance
                 : (SaveManager.Instance != null ? SaveManager.Instance.GetCoinBalance() : 0);
 
-            if (confirmCostText != null) confirmCostText.text = $"Cost: {CoinManager.ClueCostCoins} Coins";
-            if (confirmBalanceText != null) confirmBalanceText.text = $"Your Balance: {balance} Coins";
+            if (confirmCostText != null) confirmCostText.text = LocalizationManager.T($"Cost: {CoinManager.ClueCostCoins} Coins");
+            if (confirmBalanceText != null) confirmBalanceText.text = LocalizationManager.T($"Your Balance: {balance} Coins");
 
             if (confirmErrorText != null)
             {
                 if (balance < CoinManager.ClueCostCoins)
                 {
-                    confirmErrorText.text = ClueManager.InsufficientCoinsMessage;
+                    confirmErrorText.text = LocalizationManager.T(ClueManager.InsufficientCoinsMessage);
                     confirmErrorText.color = Palette.CrimsonAlert;
                 }
                 else
@@ -155,7 +155,7 @@ namespace MysteryRoomPuzzle
 
                 if (confirmPopupPanel != null) confirmPopupPanel.SetActive(false);
                 if (clueResultPanel != null) clueResultPanel.SetActive(true);
-                if (clueResultBodyText != null) clueResultBodyText.text = clueText;
+                if (clueResultBodyText != null) clueResultBodyText.text = LocalizationManager.T(clueText);
 
                 if (GameManager.Instance != null)
                 {
@@ -191,7 +191,7 @@ namespace MysteryRoomPuzzle
         {
             if (confirmErrorText != null)
             {
-                confirmErrorText.text = message;
+                confirmErrorText.text = LocalizationManager.T(message);
                 confirmErrorText.color = Palette.CrimsonAlert;
             }
         }

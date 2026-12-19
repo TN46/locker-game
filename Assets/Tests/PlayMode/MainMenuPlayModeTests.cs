@@ -28,14 +28,14 @@ namespace MysteryRoomPuzzle.Tests
             Assert.IsNotNull(UIManager.Instance, "UIManager missing in MainMenu");
             Assert.AreEqual(GameState.MainMenu, GameManager.Instance.CurrentState);
 
-            // Verify initial lock progression: Stage 1 unlocked, Stages 2-40 locked
+            // Verify initial lock progression: Stage 1 unlocked, Stages 2-100 locked
             Assert.IsTrue(SaveManager.Instance.IsStageUnlocked(1));
-            for (int s = 2; s <= 40; s++)
+            for (int s = 2; s <= 100; s++)
             {
                 Assert.IsFalse(SaveManager.Instance.IsStageUnlocked(s), $"Stage {s} should be locked initially");
             }
 
-            // Verify Main Menu buttons exist and Play opens Stage Select with Stages 1-40 paginated
+            // Verify Main Menu buttons exist and Play opens Stage Select with Stages 1-100 paginated (10/page, 10 pages)
             var playBtnGo = GameObject.Find("PlayButton");
             Assert.IsNotNull(playBtnGo, "PlayButton missing");
             Assert.IsNotNull(GameObject.Find("SettingsButton"), "SettingsButton missing");
@@ -52,27 +52,18 @@ namespace MysteryRoomPuzzle.Tests
             var pageNextBtn = GameObject.Find("Page2Btn")?.GetComponent<UnityEngine.UI.Button>();
             Assert.IsNotNull(pageNextBtn, "Next 10 button (Page2Btn) missing on paginated Stage Select");
 
-            // Page 2 (Stages 11-20)
-            pageNextBtn.onClick.Invoke();
-            yield return null;
-            Assert.IsNull(GameObject.Find("Stage1Button"), "Page 1 cards should be hidden on Page 2");
-            for (int s = 11; s <= 20; s++)
+            // Pages 2..10 (Stages 11-100)
+            for (int page = 1; page <= 9; page++)
             {
-                Assert.IsFalse(GameObject.Find($"Stage{s}Button").GetComponent<UnityEngine.UI.Button>().interactable, $"Stage {s} should be locked");
-            }
-
-            // Page 3 (Stages 21-30) & Page 4 (Stages 31-40)
-            pageNextBtn.onClick.Invoke();
-            yield return null;
-            for (int s = 21; s <= 30; s++)
-            {
-                Assert.IsFalse(GameObject.Find($"Stage{s}Button").GetComponent<UnityEngine.UI.Button>().interactable, $"Stage {s} should be locked");
-            }
-            pageNextBtn.onClick.Invoke();
-            yield return null;
-            for (int s = 31; s <= 40; s++)
-            {
-                Assert.IsFalse(GameObject.Find($"Stage{s}Button").GetComponent<UnityEngine.UI.Button>().interactable, $"Stage {s} should be locked");
+                pageNextBtn.onClick.Invoke();
+                yield return null;
+                if (page == 1) Assert.IsNull(GameObject.Find("Stage1Button"), "Page 1 cards should be hidden on Page 2");
+                int start = page * 10 + 1;
+                int end = start + 9;
+                for (int s = start; s <= end; s++)
+                {
+                    Assert.IsFalse(GameObject.Find($"Stage{s}Button").GetComponent<UnityEngine.UI.Button>().interactable, $"Stage {s} should be locked");
+                }
             }
 
             // Load Stage 1 via GameManager

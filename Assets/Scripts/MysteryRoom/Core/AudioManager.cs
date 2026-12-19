@@ -37,7 +37,27 @@ namespace MysteryRoomPuzzle
         MirrorRotate = StoneGrind,
         DoorUnlock = LockerUnlock,
         ErrorBuzz = WrongAction,
-        KeyPickup = PickupKey
+        KeyPickup = PickupKey,
+        ForgeHammer = StoneGrind,
+        ProjectorWhir = CraneMove,
+        GavelStrike = TrapSnap,
+        RealityShift = GravityShift,
+        ChiselBrush = FanStart,
+        RadioStatic = LaserBeam,
+        ButtonClick = UiClick,
+        ValveTurn = StoneGrind,
+        WaterFill = WaterFlow,
+        ConveyorHum = CraneMove,
+        Gunshot,
+        Splash,
+        SparkZap,
+        CannonBoom,
+        GhostWail,
+        CardFlip,
+        MagicChime,
+        RingToss,
+        LaserHit,
+        TileTrap
     }
 
     /// <summary>
@@ -171,6 +191,45 @@ namespace MysteryRoomPuzzle
             return generatedClips.TryGetValue(type, out AudioClip clip) ? clip : null;
         }
 
+        public void PlayStageThemeMusic(int stageNumber)
+        {
+            if (musicSource == null || backgroundMusicClip != null) return;
+            float[] notes = (stageNumber % 7) switch
+            {
+                1 => new[] { 98.00f, 146.83f, 174.61f, 220.00f }, // Noir/Detective
+                2 => new[] { 87.31f, 130.81f, 155.56f, 196.00f }, // Industrial/Security
+                3 => new[] { 123.47f, 185.00f, 246.94f, 329.63f }, // Science/Space/AI
+                4 => new[] { 110.00f, 164.81f, 207.65f, 277.18f }, // Ancient Temple/Pharaoh
+                5 => new[] { 92.50f, 138.59f, 185.00f, 246.94f }, // Pirate/Submarine/Ghost Ship
+                6 => new[] { 130.81f, 196.00f, 261.63f, 311.13f }, // Magician/Crystal/Carnival
+                _ => new[] { 103.83f, 155.56f, 207.65f, 311.13f }  // Manor/Final Boss
+            };
+            if (stageNumber == 100) notes = new[] { 110.00f, 164.81f, 220.00f, 329.63f, 440.00f };
+            AudioClip clip = BuildCustomAmbientPad($"BGM_Theme_{stageNumber}", notes);
+            musicSource.clip = clip;
+            musicSource.volume = MusicVolume;
+            musicSource.Play();
+        }
+
+        private static AudioClip BuildCustomAmbientPad(string name, float[] freqs)
+        {
+            const int sampleRate = 22050;
+            const float duration = 5f;
+            int count = Mathf.RoundToInt(sampleRate * duration);
+            float[] samples = new float[count];
+            for (int i = 0; i < count; i++)
+            {
+                float sec = (float)i / sampleRate;
+                float mod = 0.72f + 0.28f * Mathf.Sin(2f * Mathf.PI * (sec / duration));
+                float v = 0f;
+                for (int f = 0; f < freqs.Length; f++) v += Mathf.Sin(2f * Mathf.PI * freqs[f] * sec) * 0.055f;
+                samples[i] = Mathf.Clamp(v * mod, -0.8f, 0.8f);
+            }
+            AudioClip clip = AudioClip.Create(name, count, 1, sampleRate, false);
+            clip.SetData(samples, 0);
+            return clip;
+        }
+
         private void BuildFallbackClips()
         {
             generatedClips[SfxType.UiClick]      = CreateToneClip("SFX_UiClick", 680f, 520f, 0.06f, 0.35f);
@@ -202,6 +261,16 @@ namespace MysteryRoomPuzzle
             generatedClips[SfxType.CraneMove]      = CreateToneClip("SFX_Crane", 160f, 210f, 0.24f, 0.32f);
             generatedClips[SfxType.HologramLock]   = CreateChimeClip("SFX_Holo", new[] { 587.33f, 880f, 1318.51f }, 0.35f);
             generatedClips[SfxType.GravityShift]   = CreateToneClip("SFX_Gravity", 420f, 140f, 0.38f, 0.42f);
+            generatedClips[SfxType.Gunshot]        = CreateToneClip("SFX_Gunshot", 520f, 65f, 0.14f, 0.55f);
+            generatedClips[SfxType.Splash]         = CreateToneClip("SFX_Splash", 340f, 680f, 0.24f, 0.36f);
+            generatedClips[SfxType.SparkZap]       = CreateChimeClip("SFX_Spark", new[] { 1480f, 920f, 1680f }, 0.18f);
+            generatedClips[SfxType.CannonBoom]     = CreateToneClip("SFX_Cannon", 110f, 40f, 0.42f, 0.60f);
+            generatedClips[SfxType.GhostWail]      = CreateToneClip("SFX_Ghost", 640f, 380f, 0.48f, 0.32f);
+            generatedClips[SfxType.CardFlip]       = CreateToneClip("SFX_CardFlip", 480f, 760f, 0.09f, 0.32f);
+            generatedClips[SfxType.MagicChime]     = CreateChimeClip("SFX_Magic", new[] { 784f, 1174.66f, 1567.98f }, 0.40f);
+            generatedClips[SfxType.RingToss]       = CreateToneClip("SFX_RingToss", 620f, 480f, 0.15f, 0.35f);
+            generatedClips[SfxType.LaserHit]       = CreateChimeClip("SFX_LaserHit", new[] { 987.77f, 1480f }, 0.24f);
+            generatedClips[SfxType.TileTrap]       = CreateToneClip("SFX_TileTrap", 210f, 75f, 0.28f, 0.45f);
         }
 
         private static AudioClip CreateToneClip(string name, float startHz, float endHz, float duration, float amp)
