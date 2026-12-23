@@ -4,7 +4,7 @@
 **App Name:** Mystery Room Locker Puzzle  
 **Package ID:** `com.mysteryroom.lockerpuzzle`  
 **Developer:** MysteryRoomStudio (`TN46`)  
-**Contact Email:** [kathirkathir1407@gmail.com](mailto:kathirkathir1407@gmail.com)
+**Support Email:** [armssinfotech@gmail.com](mailto:armssinfotech@gmail.com)
 
 ---
 
@@ -57,7 +57,7 @@ Because **Mystery Room Locker Puzzle** operates offline and collects no personal
 
 ---
 
-## 7. Changes to This Privacy Policy
+## 7. Changes to This Policy
 
 We may update this Privacy Policy from time to time. Any updates will be published on this page with a revised Effective Date.
 
@@ -65,5 +65,5 @@ We may update this Privacy Policy from time to time. Any updates will be publish
 
 ## 8. Contact Us
 
-If you have any questions or concerns about this Privacy Policy, please contact us at:  
-**Email:** [kathirkathir1407@gmail.com](mailto:kathirkathir1407@gmail.com)
+If you have any questions or support requests regarding this Privacy Policy, please contact us at:  
+**Support Email:** [armssinfotech@gmail.com](mailto:armssinfotech@gmail.com)
