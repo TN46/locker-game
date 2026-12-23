@@ -1,7 +1,7 @@
-# Privacy Policy — Mystery Room Locker Puzzle
+# Privacy Policy — LockerHeist
 
 **Effective Date:** December 23, 2026  
-**App Name:** Mystery Room Locker Puzzle  
+**App Name:** LockerHeist  
 **Package ID:** `com.mysteryroom.lockerpuzzle`  
 **Developer:** MysteryRoomStudio (`TN46`)  
 **Support Email:** [armssinfotech@gmail.com](mailto:armssinfotech@gmail.com)
@@ -10,7 +10,7 @@
 
 ## 1. Overview
 
-**Mystery Room Locker Puzzle** is an **offline single-player 3D mystery room and locker puzzle game**. Your privacy is important to us. We designed this game to be played completely offline without collecting or transmitting personal data.
+**LockerHeist** is an **offline single-player 3D mystery room and locker puzzle game**. Your privacy is important to us. We designed this game to be played completely offline without collecting or transmitting personal data.
 
 ---
 
@@ -53,7 +53,7 @@ The app does not request access to dangerous/sensitive device permissions such a
 
 ## 6. Children's Privacy
 
-Because **Mystery Room Locker Puzzle** operates offline and collects no personal information from any user, we do not knowingly collect any personal information from children under 13 (or the minimum age required in your jurisdiction).
+Because **LockerHeist** operates offline and collects no personal information from any user, we do not knowingly collect any personal information from children under 13 (or the minimum age required in your jurisdiction).
 
 ---
 
